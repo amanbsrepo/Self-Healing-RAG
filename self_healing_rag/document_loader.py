@@ -1,19 +1,15 @@
 from __future__ import annotations
 
+import hashlib
 import re
 from pathlib import Path
 
 from .config import Settings
-from .logger import get_logger
 from .models import Chunk
 from .sample_data import BUILTIN_DOCUMENTS
 
 
-logger = get_logger(__name__)
-
-
-def _slug(value: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-") or "document"
+CHUNK_ID_VERSION = 2
 
 
 def _split_text(text: str, chunk_size: int, overlap: int) -> list[str]:
@@ -72,27 +68,32 @@ def _split_text(text: str, chunk_size: int, overlap: int) -> list[str]:
     return chunks
 
 
-def _make_chunks(
+def make_document_chunks(
     source: str,
-    text: str,
-    page: int,
+    pages: list[tuple[int, str]],
+    content_sha256: str,
     settings: Settings,
-    start_index: int,
+    *,
+    namespace: str = "local",
 ) -> list[Chunk]:
-    pieces = _split_text(
-        text,
-        chunk_size=settings.chunk_size_words,
-        overlap=settings.chunk_overlap_words,
-    )
-    slug = _slug(source)
+    identity = f"{namespace}\0{source.casefold()}\0{content_sha256}"
+    document_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()
+    chunking = f"w{settings.chunk_size_words}-o{settings.chunk_overlap_words}"
     return [
         Chunk(
-            id=f"{slug}::page-{page:03d}::chunk-{start_index + offset:03d}",
+            id=(f"v{CHUNK_ID_VERSION}::{document_id}::{chunking}"
+                f"::page-{page:03d}::chunk-{ordinal:03d}"),
             text=piece,
             source=source,
             page=page,
+            document_id=document_id,
+            content_sha256=content_sha256,
+            ordinal=ordinal,
         )
-        for offset, piece in enumerate(pieces)
+        for page, text in pages
+        for ordinal, piece in enumerate(
+            _split_text(text, settings.chunk_size_words, settings.chunk_overlap_words)
+        )
     ]
 
 
@@ -100,12 +101,9 @@ def load_builtin_documents(settings: Settings) -> list[Chunk]:
     chunks: list[Chunk] = []
     for source, text in BUILTIN_DOCUMENTS:
         chunks.extend(
-            _make_chunks(
-                source=source,
-                text=text,
-                page=1,
-                settings=settings,
-                start_index=len(chunks),
+            make_document_chunks(
+                source, [(1, text)], hashlib.sha256(text.encode("utf-8")).hexdigest(),
+                settings, namespace="builtin",
             )
         )
     return chunks
@@ -115,43 +113,7 @@ def load_local_documents(
     paths: list[Path],
     settings: Settings,
 ) -> list[Chunk]:
-    chunks: list[Chunk] = []
+    """Keep the original chunk-list API for callers importing this loader."""
+    from .ingestion import ingest_local_paths
 
-    for path in paths:
-        try:
-            suffix = path.suffix.lower()
-            if suffix in {".txt", ".md"}:
-                text = path.read_text(encoding="utf-8")
-                chunks.extend(
-                    _make_chunks(
-                        source=path.name,
-                        text=text,
-                        page=1,
-                        settings=settings,
-                        start_index=len(chunks),
-                    )
-                )
-                continue
-
-            if suffix == ".pdf":
-                from PyPDF2 import PdfReader
-
-                reader = PdfReader(str(path))
-                for page_number, page in enumerate(reader.pages, start=1):
-                    text = page.extract_text() or ""
-                    if not text.strip():
-                        continue
-                    chunks.extend(
-                        _make_chunks(
-                            source=path.name,
-                            text=text,
-                            page=page_number,
-                            settings=settings,
-                            start_index=len(chunks),
-                        )
-                    )
-        except Exception as exc:
-            logger.error("Could not load document %s: %s", path, exc)
-            raise
-
-    return chunks
+    return [chunk for doc in ingest_local_paths(paths, settings).documents for chunk in doc.chunks]

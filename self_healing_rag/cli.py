@@ -2,71 +2,69 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
+from dataclasses import replace
 
-from .logger import configure_logging, get_logger
+from .config import RETRIEVAL_MODES, Settings
+from .logger import configure_logging
+from .model_artifacts import ModelCacheError
 from .runtime import build_runtime
 
 
-logger = get_logger(__name__)
-
-
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        description="Run the self-healing RAG pipeline."
-    )
-    parser.add_argument(
-        "query",
-        nargs="*",
-        help="Question to ask. If omitted, the question is read from stdin.",
-    )
-    parser.add_argument(
-        "--verbose",
-        action="store_true",
-        help="Show the per-run trace.",
-    )
+    parser = argparse.ArgumentParser(description="Run the self-healing RAG pipeline.")
+    parser.add_argument("query", nargs="*", help="Question to ask. Defaults to stdin.")
+    parser.add_argument("--verbose", action="store_true", help="Show the redacted run trace.")
+    parser.add_argument("--retrieval-mode", choices=RETRIEVAL_MODES, help="Override RETRIEVAL_MODE.")
+    parser.add_argument("--workflow", choices=("direct", "routed", "agentic"), help="Override RAG_WORKFLOW.")
     args = parser.parse_args(argv)
     configure_logging()
 
-    query = " ".join(args.query).strip()
-    if not query:
-        query = input("Question: ").strip()
-    if not query:
-        logger.error("A non-empty question is required.")
+    query = " ".join(args.query)
+    if not query.strip():
+        query = input("Question: ")
+    if not query.strip():
+        print("A non-empty question is required.", file=sys.stderr)
         return 2
 
     try:
-        runtime = build_runtime()
-        result = runtime.pipeline.run(query)
-    except Exception as exc:
-        logger.error("Pipeline failed: %s", exc)
+        options = {}
+        if args.retrieval_mode:
+            options["retrieval_mode"] = args.retrieval_mode
+        if args.workflow:
+            options["rag_workflow"] = args.workflow
+        settings = replace(Settings.from_env(), **options) if options else None
+        result = build_runtime(settings).pipeline.run(query)
+    except ModelCacheError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    except Exception:
+        print("The pipeline could not be started or completed.", file=sys.stderr)
         return 1
 
-    logger.info("\nAnswer:\n%s", result.answer)
-    logger.info("\nStatus: %s", result.status)
-    logger.info("Attempts: %s", result.attempts)
-    logger.info("Grounded: %s", result.grounded)
-    logger.info("Fallback: %s", result.fallback)
-    logger.info("Run ID: %s", result.run_id)
-
+    print(f"\nAnswer:\n{result.answer}\n\nStatus: {result.status}")
+    print(f"Attempts: {result.attempts}\nGrounded: {result.grounded}\nFallback: {result.fallback}")
+    print(f"Run ID: {result.run_id}")
+    print(f"Retrieval: {result.retrieval_mode}")
+    if result.reranker_enabled:
+        print("Reranking: enabled")
+        if result.error:
+            print(result.error, file=sys.stderr)
+    elif result.failure_code == "local_embedding_unavailable" and result.error:
+        print(result.error, file=sys.stderr)
+    if result.fallback_reason:
+        print(f"Fallback reason: {result.fallback_reason}")
+    if result.agency:
+        print(f"Workflow: {result.agency.workflow} · Route: {result.agency.category}")
+        if result.agency.clarification:
+            print(result.agency.clarification)
     if result.sources:
-        logger.info("\nSources:")
+        print("\nSources:")
         for source in result.sources:
-            logger.info(
-                "- [%s] %s: %s",
-                source.chunk_id,
-                source.source,
-                source.snippet,
-            )
-
+            print(f"- [{source.chunk_id}] {source.source}: {source.snippet}")
     if args.verbose:
-        logger.info("\nTrace:")
-        logger.info(json.dumps(result.trace, indent=2, default=str))
-        logger.info("\nAttempt trace:")
-        logger.info(
-            json.dumps(
-                result.attempt_trace,
-                indent=2,
-                default=str,
-            )
-        )
+        print("\nTrace:")
+        print(json.dumps(result.trace, indent=2, default=str))
+        print("\nAttempt trace:")
+        print(json.dumps(result.attempt_trace, indent=2, default=str))
     return 0

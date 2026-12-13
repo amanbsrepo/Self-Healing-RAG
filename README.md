@@ -1,276 +1,146 @@
-# Self-Healing RAG Pipeline
+# Self-Healing Agentic RAG
 
-🚀 Live Demo
-[ https://self-healing-rag-dkk8bk9ykl9hgub7cjg9yu.streamlit.app/ ]
+An offline-first retrieval-augmented generation system with bounded
+LangGraph workflows, hybrid search, verified citations, and a local
+FastAPI and Docker service.
 
-💻 GitHub Repository
-[ https://github.com/amanbsrepo/Self-Healing-RAG ]
+A retrieval system can find a relevant passage and still miss half of a
+compound question. This project separates evidence retrieval, claim checking,
+and recovery. It can gather evidence per sub-question, publish supported
+claims with citations, or abstain within a shared request budget.
 
-A stateful, cyclical Retrieval-Augmented Generation system with:
+## What it does
 
-- LangGraph `StateGraph`
-- FAISS `IndexFlatIP`
-- MiniLM sentence-transformer support
-- Fully offline deterministic stub mode
-- Per-claim grounding
-- Evidence-backed sources and citations
-- Query reformulation and controlled re-retrieval
-- A three-generation attempt cap
-- CLI, Streamlit UI, evaluation, and offline tests
-
-## Project status
-
-The required implementation is complete in the generated project. The test suite
-uses fakes and mocks and does not call a hosted LLM or download an embedding
-model.
-
-No evaluation numbers are claimed without running the evaluation command. The
-actual results produced by the completed project are inserted into this README
-by the verification workflow.
+- **Direct and agentic RAG.** The direct graph retrieves, generates, verifies,
+  and retries. The opt-in agentic graph routes queries, decomposes supported
+  compound questions, and synthesizes evidence across task-specific searches.
+- **Hybrid retrieval.** BM25 and native FAISS candidates are fused by reciprocal
+  rank fusion. The lightweight encoder uses hashing. Pinned, cached Hugging
+  Face embeddings and a cross-encoder are available for local CPU inference.
+- **Grounded answers and bounded recovery.** Evidence-span checks verify
+  citations before publication. Missing evidence can trigger a bounded
+  retry. Terminal failures return `I don't have enough information.`
+- **Scoped ingestion and snapshots.** Validated documents are indexed into
+  versioned snapshots. Each request pins a snapshot, and session-owned uploads
+  stay within their corpus.
+- **Local interfaces and diagnostics.** Use the CLI, Streamlit, or FastAPI with
+  offline Swagger UI. Optional redacted telemetry records timing and outcomes.
+  Hosted adapters and LangSmith have mock coverage.
 
 ## Architecture
 
 ```mermaid
-flowchart TD
-    START([Start]) --> Retrieve[retrieve]
-    Retrieve --> Generate[generate]
-    Generate --> Critique[critique]
-    Critique -->|grounded| Final[final]
-    Critique -->|unsupported and attempts remain| Retrieve
-    Critique -->|attempt cap or service failure| Fallback[fallback]
-    Final --> END([END])
-    Fallback --> END
+flowchart LR
+    Input["CLI · Streamlit · FastAPI"] --> Route["Validate, pin snapshot, route"]
+    Route -->|Direct| Search["BM25 · FAISS · RRF · optional rerank"]
+    Route -->|Agentic| Plan["Plan tasks and select retrieval tools"]
+    Plan -->|Search per task| Search
+    Search --> Answer["Generate or synthesize"]
+    Answer --> Verify["Check claims, evidence spans, and task coverage"]
+    Verify -->|Supported| Publish["Answer with citations"]
+    Verify -->|Recoverable| Search
+    Verify -->|Terminal| Abstain["Safe fallback"]
 ```
 
-The final node returns the grounded answer and validated evidence. The fallback node returns exactly:
+**Stack:** Python · LangGraph · FAISS · BM25/RRF · Hugging Face Sentence
+Transformers and MiniLM · FastAPI/Pydantic · Streamlit · Docker · pytest · Ruff.
+[Architecture, storage, and model setup](docs/architecture.md)
 
-```text
-I don't have enough information.
-```
+## Quickstart
 
-Fallback results never contain sources.
-
-## Setup
-
-Python 3.10 or later is required.
+Use Python 3.11. On the tested macOS ARM64 environment, activate the project
+`.venv` or create it if needed:
 
 ```bash
-python -m venv .venv
+python3.11 -m venv .venv  # For a fresh checkout
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
-cp .env.example .env
+python -m pip install --only-binary=:all: -r requirements-offline.lock
+python -m pip install --no-deps --no-build-isolation -e .
 ```
 
-Windows activation:
+See the [deployment guide](docs/deployment.md) for Linux dependency locks.
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+### CLI and Streamlit
 
-`requirements.txt` is the single source of truth for application and development dependencies. `setup.py` reads that file and separates runtime requirements from the `dev` extra.
-
-## Run offline
-
-Stub mode requires no API key and does not download a model. It uses a deterministic hashing embedder and a heuristic critic.
+Start with the isolated synthetic corpus and offline environment from
+[the demo walkthrough](docs/demo.md). Then run:
 
 ```bash
-python main.py "How does the self-healing RAG workflow decide to retry?"
+python main.py --workflow direct "When does the Marlin depot close?"
+python main.py --workflow agentic "When does the Marlin depot close and what handle does the Onyx valve use?"
+streamlit run app.py --server.address=127.0.0.1 --browser.gatherUsageStats=false
 ```
 
-Verbose trace output:
+For the Streamlit compound example, upload only the two synthetic files from
+the walkthrough and rebuild that session's index.
+
+### FastAPI and Docker
 
 ```bash
-python main.py --verbose "What is the retry strategy?"
+python -m pip install --only-binary=:all: -r requirements-api.lock
+python -m self_healing_rag.api.main
 ```
 
-## Run with an LLM
+Open [Swagger UI](http://127.0.0.1:8000/docs). The default API uses the built-in
+demo corpus and stub generation. For the loopback Docker service with a
+persistent data volume:
 
-Set one provider and its key in `.env`:
+```bash
+docker compose --env-file /dev/null up --build
+```
+
+The [deployment guide](docs/deployment.md) covers query examples, authentication,
+ingestion, volumes, and service limits.
+
+## Verification and results
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/test_offline.py -q -m 'not real_models'
+RAG_RUN_REAL_MODELS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/test_offline.py -q -m real_models
+python -m ruff check --no-cache .
+python -m pip check
+```
+
+Install the API additions for HTTP tests, and verify the optional local cache
+before the real-model tests. Phase 9A passed **232 tests**, including **8
+cached-model integration tests**, and the local Linux ARM64 container smoke
+test. The GitHub Actions workflow is configured and awaits a hosted run.
+
+| Frozen synthetic result | Measured outcome |
+| --- | --- |
+| Retrieval, 68 passages and 12 queries | nDCG@5 of **0.738** for hashing vector, **0.963** for BM25, and **1.000** for neural hybrid |
+| Neural hybrid with cross-encoder reranking | nDCG@5 fell to **0.955**, while warm retrieval p95 rose from **5.38 to 69.94 ms** |
+| Synthesis, 13 frozen queries | Multi-document completeness rose from **0/4** with direct RAG to **4/4** with the agentic workflow |
+| Local API, eight concurrent clients | Hashing direct accepted **48/48** requests. Neural-hybrid agentic accepted **6/48** with four admission slots. |
+
+[Benchmark definitions, citation metrics, and reproduction commands](docs/benchmarks.md)
+
+## Limitations and next steps
+
+The evaluations use small synthetic corpora and deterministic stub generation.
+Exact evidence matching can reject valid paraphrases, and current planning
+handles explicit requirements in bounded workflows.
+Neural inference shares a serialized local worker. The deployment has local
+CPU validation. Hosted generation, live LangSmith, remote CI, and production
+capacity remain pending verification.
+
+Future evaluation can expand the relevance and citation fixtures, test
+paraphrase-aware grounding, and measure worker scheduling under concurrency.
+A [controlled hosted smoke plan](docs/hosted-verification.md) is prepared for
+a separately authorized run.
+
+## Project layout
 
 ```text
-LLM_PROVIDER=openai
-OPENAI_API_KEY=your-key
-OPENAI_MODEL=gpt-4o-mini
+self_healing_rag/  Core RAG, specialist workflows, telemetry, and API
+tests/            Offline regression and cached-model integration tests
+eval/datasets/    Frozen synthetic corpora and evaluation cases
+eval/baseline/    Archived offline benchmarks
+docs/             Architecture, benchmarks, demo, deployment, and release notes
+scripts/          Offline test runner, container smoke test, Swagger asset tooling
+data/             Local documents, snapshots, and model cache
 ```
 
-or:
-
-```text
-LLM_PROVIDER=anthropic
-ANTHROPIC_API_KEY=your-key
-ANTHROPIC_MODEL=claude-3-5-haiku-latest
-```
-
-LLM mode uses the configured MiniLM sentence-transformer unless `EMBEDDING_BACKEND=hashing` is explicitly selected. The first MiniLM use may require access to the model cache or network.
-
-## Streamlit
-
-```bash
-streamlit run app.py
-```
-
-The UI displays:
-
-- Answer and final status
-- Attempt count and run ID
-- Evidence-backed sources
-- One expander per attempt
-- Query and top-k for each attempt
-- Retrieved chunks
-- Grounding verdict and critique
-- Unsupported claims
-
-The uploader accepts `.txt`, `.md`, and `.pdf` files. Rebuilding with uploads stores documents under `data/documents/` and rebuilds the FAISS index.
-
-## Attempt and retry semantics
-
-`MAX_ATTEMPTS=3` means three total generations:
-
-- Attempt 1 uses the original query and `TOP_K`.
-- Attempt 2 uses the critic's reformulated query and `TOP_K`.
-- Attempt 3 uses the same reformulated query and `TOP_K * 2`.
-
-If the third answer is still unsupported, the pipeline returns the exact safe fallback.
-
-Thus, three total generations permit at most two re-retrievals. The retry strategy is logged and included in the run trace.
-
-## Critic safety
-
-The critic fails closed:
-
-- API errors are retried once.
-- Invalid JSON is retried once.
-- A second failure sets `critique_status=critic_unavailable` and routes to fallback.
-- Only the exact shared fallback sentence is treated as the fallback.
-- A longer sentence beginning with similar wording is not accepted as fallback.
-- Supported claims must refer to evidence chunk IDs present in the retrieved context.
-
-## Sources and citations
-
-Every successful result exposes:
-
-```json
-{
-  "chunk_id": "document.md::page-001::chunk-000",
-  "source": "document.md",
-  "snippet": "..."
-}
-```
-
-Critic-supported evidence is preferred. If a grounded result has no explicit evidence mapping, the retrieved chunks are used as the source list. Fallback results always have an empty source list.
-
-## Configuration
-
-All settings are centralized in `self_healing_rag/config.py`.
-
-| Environment variable | Default | Purpose |
-|---|---|---|
-| `LLM_PROVIDER` | `auto` | `stub`, `openai`, `anthropic`, or `auto` |
-| `EMBEDDING_BACKEND` | `auto` | `auto`, `hashing`, or `sentence_transformers` |
-| `EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | MiniLM model name |
-| `OPENAI_API_KEY` | empty | OpenAI key |
-| `OPENAI_MODEL` | `gpt-4o-mini` | OpenAI model |
-| `ANTHROPIC_API_KEY` | empty | Anthropic key |
-| `ANTHROPIC_MODEL` | `claude-3-5-haiku-latest` | Anthropic model |
-| `TOP_K` | `5` | Initial retrieval depth |
-| `MAX_TOP_K` | `10` | Configured retrieval safety ceiling |
-| `MAX_ATTEMPTS` | `3` | Total generations |
-| `CHUNK_SIZE_WORDS` | `100` | Maximum words per chunk |
-| `CHUNK_OVERLAP_WORDS` | `20` | Chunk overlap |
-| `DATA_DIR` | `data` | Data directory |
-| `DOCUMENTS_DIR` | `data/documents` | User-document directory |
-| `FAISS_INDEX_PATH` | `data/faiss_index.bin` | FAISS index path |
-| `CHUNKS_METADATA_PATH` | `data/chunks.json` | JSON metadata path |
-| `LOG_LEVEL` | `INFO` | Library log level (`WARNING` hides retry-strategy logs) |
-
-## Tests
-
-```bash
-pytest -q
-```
-
-Tests use fake backends, fake retrievers, and an injected fake embedder. They do not use API keys and do not download a sentence-transformer model.
-
-## Evaluation
-
-The question set contains 25 document-supported questions and 8 out-of-scope questions.
-
-Offline evaluation:
-
-```bash
-python eval/run_eval.py --mode stub
-```
-
-LLM evaluation, after configuring an API key:
-
-```bash
-python eval/run_eval.py --mode llm
-```
-
-The evaluator writes JSON and Markdown to `eval/results/`. It records each question's answer, status, attempts, sources, and claims. Metrics are:
-
-- Claim-support rate
-- Key-fact hit rate
-- Expected-source hit rate
-- Out-of-scope refusal rate
-- Fallback rate
-- Average attempts
-
-Stub results are explicitly labeled `stub mode, heuristic critic` and must not be presented as LLM results.
-
-<!-- BEGIN EVALUATION RESULTS --> <!-- END EVALUATION RESULTS -->
-
-## Storage and cleanup
-
-The FAISS index and generated chunk metadata are local artifacts and are ignored by Git. Chunk metadata is JSON; it is not persisted with pickle.
-
-The following are excluded from the distributable ZIP:
-
-- `.env`
-- `.venv` and `venv`
-- `__pycache__` and `.pyc`
-- pytest and Ruff caches
-- generated FAISS index files
-- generated JSON chunk metadata
-- `.pkl` and `.npy` artifacts
-- `.DS_Store`
-
-`data/documents/` remains trackable so users can intentionally version source documents.
-
-## Project structure
-
-```text
-self-healing-rag/
-├── app.py
-├── main.py
-├── requirements.txt
-├── setup.py
-├── pyproject.toml
-├── .env.example
-├── .gitignore
-├── data/documents/
-├── eval/
-│   ├── questions.json
-│   ├── run_eval.py
-│   └── results/
-├── self_healing_rag/
-│   ├── __init__.py
-│   ├── cli.py
-│   ├── config.py
-│   ├── critic.py
-│   ├── document_loader.py
-│   ├── evaluation.py
-│   ├── llm.py
-│   ├── logger.py
-│   ├── models.py
-│   ├── pipeline.py
-│   ├── retriever.py
-│   ├── runtime.py
-│   └── sample_data.py
-└── tests/
-    ├── test_critic.py
-    ├── test_document_loader.py
-    ├── test_evaluation.py
-    ├── test_pipeline.py
-    └── test_retriever.py
-```
+Keep local data and generated reports out of publication. See the
+[feature inventory](docs/feature-inventory.md), [release checklist](docs/release-checklist.md),
+and [portfolio summary](docs/portfolio.md).

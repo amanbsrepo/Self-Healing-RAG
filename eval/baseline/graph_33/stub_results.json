@@ -1,0 +1,3063 @@
+{
+  "schema_version": 1,
+  "mode": "stub",
+  "mode_label": "Offline stub, deterministic hashing, heuristic critic",
+  "generated_at": "2026-12-12T11:06:28.810084+00:00",
+  "dataset": "questions.json",
+  "dataset_sha256": "4c31bf32fc8447683faa26664154267b391de3c2230da40113201b6a3a98fe77",
+  "split": null,
+  "corpus": {
+    "documents": [
+      "operations_guide.md",
+      "quality_and_evaluation.md",
+      "rag_architecture.md",
+      "vector_store.md"
+    ],
+    "chunk_fingerprint_sha256": "5015ac47ed3a99b5bc9d151704c45791cf9e46fe584ee6d07d82978ec493a98b",
+    "chunks": 5,
+    "embedder": "hashing-512"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "langgraph": "1.1.10",
+      "faiss-cpu": "1.12.0",
+      "numpy": "2.2.6",
+      "PyPDF2": "3.0.1"
+    }
+  },
+  "config": {
+    "provider": "stub",
+    "top_k": 5,
+    "eval_k": 5,
+    "max_attempts": {
+      "single_pass": 1,
+      "self_healing": 3
+    }
+  },
+  "metric_definitions": {
+    "recall_at_k": "Mean fraction of gold passages retrieved in the first k results on the first search, across passage-labeled questions.",
+    "mrr_at_k": "Mean reciprocal rank of the first gold passage in the first k results on the first search, across passage-labeled questions. Misses score zero.",
+    "final_recall_at_k": "Mean fraction of gold passages in the first k results of the last search, across passage-labeled questions.",
+    "citation_precision": "Gold-matching published citations divided by all unique published citations on passage-labeled questions, pooled across queries.",
+    "citation_recall": "Gold-matching published citations divided by all gold passages on passage-labeled questions, pooled across queries.",
+    "answer_correctness": "Published answers passing all required and forbidden answer-key rules divided by questions with an original answer key. Lexical agreement with authored labels, not a semantic judgment.",
+    "out_of_scope_refusal_rate": "Abstentions without service errors divided by all out-of-scope questions.",
+    "in_scope_abstention_rate": "Abstentions without service errors divided by all in-scope questions that expect an answer.",
+    "expected_abstention_rate": "Abstentions without service errors divided by questions explicitly labeled to abstain within scope.",
+    "recovery_success_rate": "Correct answers published after a retry divided by all labeled answerable questions that were ungrounded on the shared first pass without a service error.",
+    "service_error_rate": "Retrieval, generation, or critic failures divided by all questions.",
+    "mean_retrieval_attempts": "Total recorded search attempts divided by all questions.",
+    "mean_latency_ms": "Mean elapsed graph time per query, including retrieval, generation, and critique, with corpus and graph construction excluded.",
+    "p95_latency_ms": "Nearest-rank 95th percentile of elapsed graph time across all queries.",
+    "claim_support_rate": "Critic-supported claims divided by all claims in published answers. The stub critic is a lexical heuristic.",
+    "key_fact_hit_rate": "Case-insensitive fact labels present in published answers divided by all legacy fact labels on in-scope questions.",
+    "expected_source_hit_rate": "Expected filenames listed with published answers divided by all legacy expected filenames on in-scope questions.",
+    "fallback_rate": "All terminal fallbacks divided by all questions, including service errors."
+  },
+  "metrics": {
+    "single_pass": {
+      "recall_at_k": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "mrr_at_k": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "ratio"
+      },
+      "final_recall_at_k": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "citation_precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "citation_recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "answer_correctness": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "out_of_scope_refusal_rate": {
+        "value": 100.0,
+        "numerator": 8,
+        "denominator": 8,
+        "unit": "%"
+      },
+      "in_scope_abstention_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 25,
+        "unit": "%"
+      },
+      "expected_abstention_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "recovery_success_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "service_error_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 33,
+        "unit": "%"
+      },
+      "mean_retrieval_attempts": {
+        "value": 1.0,
+        "numerator": 33,
+        "denominator": 33,
+        "unit": "attempts"
+      },
+      "mean_latency_ms": {
+        "value": 1.0438,
+        "numerator": 34.444,
+        "denominator": 33,
+        "unit": "ms"
+      },
+      "p95_latency_ms": {
+        "value": 1.373,
+        "numerator": null,
+        "denominator": 33,
+        "unit": "ms"
+      },
+      "claim_support_rate": {
+        "value": 100.0,
+        "numerator": 54,
+        "denominator": 54,
+        "unit": "%"
+      },
+      "key_fact_hit_rate": {
+        "value": 100.0,
+        "numerator": 31,
+        "denominator": 31,
+        "unit": "%"
+      },
+      "expected_source_hit_rate": {
+        "value": 100.0,
+        "numerator": 25,
+        "denominator": 25,
+        "unit": "%"
+      },
+      "fallback_rate": {
+        "value": 24.2424,
+        "numerator": 8,
+        "denominator": 33,
+        "unit": "%"
+      }
+    },
+    "self_healing": {
+      "recall_at_k": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "mrr_at_k": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "ratio"
+      },
+      "final_recall_at_k": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "citation_precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "citation_recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "answer_correctness": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "out_of_scope_refusal_rate": {
+        "value": 100.0,
+        "numerator": 8,
+        "denominator": 8,
+        "unit": "%"
+      },
+      "in_scope_abstention_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 25,
+        "unit": "%"
+      },
+      "expected_abstention_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "recovery_success_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "service_error_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 33,
+        "unit": "%"
+      },
+      "mean_retrieval_attempts": {
+        "value": 1.0,
+        "numerator": 33,
+        "denominator": 33,
+        "unit": "attempts"
+      },
+      "mean_latency_ms": {
+        "value": 0.9705,
+        "numerator": 32.025,
+        "denominator": 33,
+        "unit": "ms"
+      },
+      "p95_latency_ms": {
+        "value": 1.237,
+        "numerator": null,
+        "denominator": 33,
+        "unit": "ms"
+      },
+      "claim_support_rate": {
+        "value": 100.0,
+        "numerator": 54,
+        "denominator": 54,
+        "unit": "%"
+      },
+      "key_fact_hit_rate": {
+        "value": 100.0,
+        "numerator": 31,
+        "denominator": 31,
+        "unit": "%"
+      },
+      "expected_source_hit_rate": {
+        "value": 100.0,
+        "numerator": 25,
+        "denominator": 25,
+        "unit": "%"
+      },
+      "fallback_rate": {
+        "value": 24.2424,
+        "numerator": 8,
+        "denominator": 33,
+        "unit": "%"
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "in_scope_01",
+      "scope": "in_scope",
+      "question": "Which framework controls the RAG workflow?",
+      "expected_sources": [
+        "rag_architecture.md"
+      ],
+      "key_facts": [
+        "LangGraph StateGraph"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The LangGraph StateGraph framework controls the RAG workflow. [rag-architecture-md::page-001::chunk-000] The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it. [rag-architecture-md::page-001::chunk-000] The typed RAG state stores the original question, current search query, retrieved chunks, the generated answer, and the critique result. [rag-architecture-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The LangGraph StateGraph framework controls the RAG workflow.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The typed RAG state stores the original question, current search query, retrieved chunks, the generated answer, and the critique result.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 2.942
+      },
+      "self_healing": {
+        "answer": "The LangGraph StateGraph framework controls the RAG workflow. [rag-architecture-md::page-001::chunk-000] The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it. [rag-architecture-md::page-001::chunk-000] The typed RAG state stores the original question, current search query, retrieved chunks, the generated answer, and the critique result. [rag-architecture-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The LangGraph StateGraph framework controls the RAG workflow.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The typed RAG state stores the original question, current search query, retrieved chunks, the generated answer, and the critique result.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.354
+      }
+    },
+    {
+      "id": "in_scope_02",
+      "scope": "in_scope",
+      "question": "Which nodes are included in the StateGraph?",
+      "expected_sources": [
+        "rag_architecture.md"
+      ],
+      "key_facts": [
+        "retrieve, generate, critique, final, and fallback"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The StateGraph includes the nodes retrieve, generate, critique, final, and fallback. [rag-architecture-md::page-001::chunk-000] The LangGraph StateGraph framework controls the RAG workflow. [rag-architecture-md::page-001::chunk-000] The critique node checks the factual claims against the retrieved chunks. [rag-architecture-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The StateGraph includes the nodes retrieve, generate, critique, final, and fallback.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The LangGraph StateGraph framework controls the RAG workflow.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The critique node checks the factual claims against the retrieved chunks.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.227
+      },
+      "self_healing": {
+        "answer": "The StateGraph includes the nodes retrieve, generate, critique, final, and fallback. [rag-architecture-md::page-001::chunk-000] The LangGraph StateGraph framework controls the RAG workflow. [rag-architecture-md::page-001::chunk-000] The critique node checks the factual claims against the retrieved chunks. [rag-architecture-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The StateGraph includes the nodes retrieve, generate, critique, final, and fallback.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The LangGraph StateGraph framework controls the RAG workflow.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The critique node checks the factual claims against the retrieved chunks.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.16
+      }
+    },
+    {
+      "id": "in_scope_03",
+      "scope": "in_scope",
+      "question": "How does the conditional edge create a cycle?",
+      "expected_sources": [
+        "rag_architecture.md"
+      ],
+      "key_facts": [
+        "unsupported answer back to retrieval"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "A conditional edge creates a cycle by sending an unsupported answer back to retrieval. [rag-architecture-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "A conditional edge creates a cycle by sending an unsupported answer back to retrieval.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "vector-store-md::page-001::chunk-002"
+          ]
+        ],
+        "latency_ms": 1.061
+      },
+      "self_healing": {
+        "answer": "A conditional edge creates a cycle by sending an unsupported answer back to retrieval. [rag-architecture-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "A conditional edge creates a cycle by sending an unsupported answer back to retrieval.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "vector-store-md::page-001::chunk-002"
+          ]
+        ],
+        "latency_ms": 1.052
+      }
+    },
+    {
+      "id": "in_scope_04",
+      "scope": "in_scope",
+      "question": "What information is stored in the typed RAG state?",
+      "expected_sources": [
+        "rag_architecture.md"
+      ],
+      "key_facts": [
+        "original question, current search query, retrieved chunks"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The typed RAG state stores the original question, current search query, retrieved chunks, the generated answer, and the critique result. [rag-architecture-md::page-001::chunk-000] The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it. [rag-architecture-md::page-001::chunk-000] The LangGraph StateGraph framework controls the RAG workflow. [rag-architecture-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The typed RAG state stores the original question, current search query, retrieved chunks, the generated answer, and the critique result.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The LangGraph StateGraph framework controls the RAG workflow.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.129
+      },
+      "self_healing": {
+        "answer": "The typed RAG state stores the original question, current search query, retrieved chunks, the generated answer, and the critique result. [rag-architecture-md::page-001::chunk-000] The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it. [rag-architecture-md::page-001::chunk-000] The LangGraph StateGraph framework controls the RAG workflow. [rag-architecture-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The typed RAG state stores the original question, current search query, retrieved chunks, the generated answer, and the critique result.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The LangGraph StateGraph framework controls the RAG workflow.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.177
+      }
+    },
+    {
+      "id": "in_scope_05",
+      "scope": "in_scope",
+      "question": "What does the critique node check?",
+      "expected_sources": [
+        "rag_architecture.md"
+      ],
+      "key_facts": [
+        "factual claims against the retrieved chunks"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The critique node checks the factual claims against the retrieved chunks. [rag-architecture-md::page-001::chunk-000] The StateGraph includes the nodes retrieve, generate, critique, final, and fallback. [rag-architecture-md::page-001::chunk-000] The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it. [rag-architecture-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The critique node checks the factual claims against the retrieved chunks.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The StateGraph includes the nodes retrieve, generate, critique, final, and fallback.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.373
+      },
+      "self_healing": {
+        "answer": "The critique node checks the factual claims against the retrieved chunks. [rag-architecture-md::page-001::chunk-000] The StateGraph includes the nodes retrieve, generate, critique, final, and fallback. [rag-architecture-md::page-001::chunk-000] The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it. [rag-architecture-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The critique node checks the factual claims against the retrieved chunks.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The StateGraph includes the nodes retrieve, generate, critique, final, and fallback.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "The self-healing RAG pipeline answers a question in several stages and checks its own answer before returning it.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.237
+      }
+    },
+    {
+      "id": "in_scope_06",
+      "scope": "in_scope",
+      "question": "What happens after an answer has an unsupported claim?",
+      "expected_sources": [
+        "rag_architecture.md"
+      ],
+      "key_facts": [
+        "back to retrieval with a changed query"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "After an answer has an unsupported claim, the workflow goes back to retrieval with a changed query. [rag-architecture-md::page-001::chunk-001] The self-healing RAG workflow decides to retry when the critique finds an unsupported claim and attempts remain. [rag-architecture-md::page-001::chunk-001]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-001"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-001"
+        ],
+        "claims": [
+          {
+            "text": "After an answer has an unsupported claim, the workflow goes back to retrieval with a changed query.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          },
+          {
+            "text": "The self-healing RAG workflow decides to retry when the critique finds an unsupported claim and attempts remain.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-001",
+            "rag-architecture-md::page-001::chunk-000",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "operations-guide-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 1.067
+      },
+      "self_healing": {
+        "answer": "After an answer has an unsupported claim, the workflow goes back to retrieval with a changed query. [rag-architecture-md::page-001::chunk-001] The self-healing RAG workflow decides to retry when the critique finds an unsupported claim and attempts remain. [rag-architecture-md::page-001::chunk-001]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-001"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-001"
+        ],
+        "claims": [
+          {
+            "text": "After an answer has an unsupported claim, the workflow goes back to retrieval with a changed query.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          },
+          {
+            "text": "The self-healing RAG workflow decides to retry when the critique finds an unsupported claim and attempts remain.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-001",
+            "rag-architecture-md::page-001::chunk-000",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "operations-guide-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 1.079
+      }
+    },
+    {
+      "id": "in_scope_07",
+      "scope": "in_scope",
+      "question": "How many total generation attempts are allowed?",
+      "expected_sources": [
+        "rag_architecture.md"
+      ],
+      "key_facts": [
+        "generation attempts is three"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The maximum number of total generation attempts is three. [rag-architecture-md::page-001::chunk-001] The self-healing RAG workflow decides to retry when the critique finds an unsupported claim and attempts remain. [rag-architecture-md::page-001::chunk-001] The retry strategy uses the original query first, then the critic's reformulated query, and doubles the retrieval depth on the third attempt. [rag-architecture-md::page-001::chunk-001]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-001"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-001"
+        ],
+        "claims": [
+          {
+            "text": "The maximum number of total generation attempts is three.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          },
+          {
+            "text": "The self-healing RAG workflow decides to retry when the critique finds an unsupported claim and attempts remain.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          },
+          {
+            "text": "The retry strategy uses the original query first, then the critic's reformulated query, and doubles the retrieval depth on the third attempt.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000",
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 1.114
+      },
+      "self_healing": {
+        "answer": "The maximum number of total generation attempts is three. [rag-architecture-md::page-001::chunk-001] The self-healing RAG workflow decides to retry when the critique finds an unsupported claim and attempts remain. [rag-architecture-md::page-001::chunk-001] The retry strategy uses the original query first, then the critic's reformulated query, and doubles the retrieval depth on the third attempt. [rag-architecture-md::page-001::chunk-001]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-001"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-001"
+        ],
+        "claims": [
+          {
+            "text": "The maximum number of total generation attempts is three.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          },
+          {
+            "text": "The self-healing RAG workflow decides to retry when the critique finds an unsupported claim and attempts remain.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          },
+          {
+            "text": "The retry strategy uses the original query first, then the critic's reformulated query, and doubles the retrieval depth on the third attempt.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000",
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 1.085
+      }
+    },
+    {
+      "id": "in_scope_08",
+      "scope": "in_scope",
+      "question": "What exact sentence is returned as the safe fallback?",
+      "expected_sources": [
+        "rag_architecture.md"
+      ],
+      "key_facts": [
+        "I don't have enough information."
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The safe fallback returns the exact sentence: I don't have enough information. [rag-architecture-md::page-001::chunk-001]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-001"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-001"
+        ],
+        "claims": [
+          {
+            "text": "The safe fallback returns the exact sentence: I don't have enough information.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000",
+            "operations-guide-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 1.04
+      },
+      "self_healing": {
+        "answer": "The safe fallback returns the exact sentence: I don't have enough information. [rag-architecture-md::page-001::chunk-001]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "rag_architecture.md",
+            "chunk_id": "rag-architecture-md::page-001::chunk-001"
+          }
+        ],
+        "citation_ids": [
+          "rag-architecture-md::page-001::chunk-001"
+        ],
+        "claims": [
+          {
+            "text": "The safe fallback returns the exact sentence: I don't have enough information.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "rag-architecture-md::page-001::chunk-001"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000",
+            "operations-guide-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 1.016
+      }
+    },
+    {
+      "id": "in_scope_09",
+      "scope": "in_scope",
+      "question": "Which vector database does the project use?",
+      "expected_sources": [
+        "vector_store.md"
+      ],
+      "key_facts": [
+        "FAISS is the vector database"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "FAISS is the vector database used by the project. [vector-store-md::page-001::chunk-002] The project does not use pickle for chunk metadata. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "FAISS is the vector database used by the project.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The project does not use pickle for chunk metadata.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.064
+      },
+      "self_healing": {
+        "answer": "FAISS is the vector database used by the project. [vector-store-md::page-001::chunk-002] The project does not use pickle for chunk metadata. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "FAISS is the vector database used by the project.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The project does not use pickle for chunk metadata.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.053
+      }
+    },
+    {
+      "id": "in_scope_10",
+      "scope": "in_scope",
+      "question": "Which FAISS index type is created?",
+      "expected_sources": [
+        "vector_store.md"
+      ],
+      "key_facts": [
+        "IndexFlatIP"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The FAISS index type created is IndexFlatIP, an exact inner-product index. [vector-store-md::page-001::chunk-002] The FAISS index is persisted with faiss.write_index to data/faiss_index.bin. [vector-store-md::page-001::chunk-002] FAISS is the vector database used by the project. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "The FAISS index type created is IndexFlatIP, an exact inner-product index.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The FAISS index is persisted with faiss.write_index to data/faiss_index.bin.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "FAISS is the vector database used by the project.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001"
+          ]
+        ],
+        "latency_ms": 1.08
+      },
+      "self_healing": {
+        "answer": "The FAISS index type created is IndexFlatIP, an exact inner-product index. [vector-store-md::page-001::chunk-002] The FAISS index is persisted with faiss.write_index to data/faiss_index.bin. [vector-store-md::page-001::chunk-002] FAISS is the vector database used by the project. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "The FAISS index type created is IndexFlatIP, an exact inner-product index.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The FAISS index is persisted with faiss.write_index to data/faiss_index.bin.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "FAISS is the vector database used by the project.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001"
+          ]
+        ],
+        "latency_ms": 1.063
+      }
+    },
+    {
+      "id": "in_scope_11",
+      "scope": "in_scope",
+      "question": "Which default embedding model is used?",
+      "expected_sources": [
+        "vector_store.md"
+      ],
+      "key_facts": [
+        "sentence-transformers/all-MiniLM-L6-v2"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The default embedding model used is sentence-transformers/all-MiniLM-L6-v2. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "The default embedding model used is sentence-transformers/all-MiniLM-L6-v2.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.007
+      },
+      "self_healing": {
+        "answer": "The default embedding model used is sentence-transformers/all-MiniLM-L6-v2. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "The default embedding model used is sentence-transformers/all-MiniLM-L6-v2.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.004
+      }
+    },
+    {
+      "id": "in_scope_12",
+      "scope": "in_scope",
+      "question": "Why are the embeddings normalized?",
+      "expected_sources": [
+        "vector_store.md"
+      ],
+      "key_facts": [
+        "inner product",
+        "cosine similarity"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The embeddings are normalized so that the inner product equals cosine similarity. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "The embeddings are normalized so that the inner product equals cosine similarity.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.026
+      },
+      "self_healing": {
+        "answer": "The embeddings are normalized so that the inner product equals cosine similarity. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "The embeddings are normalized so that the inner product equals cosine similarity.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.065
+      }
+    },
+    {
+      "id": "in_scope_13",
+      "scope": "in_scope",
+      "question": "How is the FAISS index persisted?",
+      "expected_sources": [
+        "vector_store.md"
+      ],
+      "key_facts": [
+        "faiss.write_index",
+        "data/faiss_index.bin"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The FAISS index is persisted with faiss.write_index to data/faiss_index.bin. [vector-store-md::page-001::chunk-002] The FAISS index type created is IndexFlatIP, an exact inner-product index. [vector-store-md::page-001::chunk-002] FAISS is the vector database used by the project. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "The FAISS index is persisted with faiss.write_index to data/faiss_index.bin.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The FAISS index type created is IndexFlatIP, an exact inner-product index.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "FAISS is the vector database used by the project.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.056
+      },
+      "self_healing": {
+        "answer": "The FAISS index is persisted with faiss.write_index to data/faiss_index.bin. [vector-store-md::page-001::chunk-002] The FAISS index type created is IndexFlatIP, an exact inner-product index. [vector-store-md::page-001::chunk-002] FAISS is the vector database used by the project. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "The FAISS index is persisted with faiss.write_index to data/faiss_index.bin.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The FAISS index type created is IndexFlatIP, an exact inner-product index.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "FAISS is the vector database used by the project.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.03
+      }
+    },
+    {
+      "id": "in_scope_14",
+      "scope": "in_scope",
+      "question": "How is chunk metadata persisted?",
+      "expected_sources": [
+        "vector_store.md"
+      ],
+      "key_facts": [
+        "JSON",
+        "data/chunks.json"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "Chunk metadata is persisted as JSON in data/chunks.json. [vector-store-md::page-001::chunk-002] The project does not use pickle for chunk metadata. [vector-store-md::page-001::chunk-002] The FAISS index is persisted with faiss.write_index to data/faiss_index.bin. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "Chunk metadata is persisted as JSON in data/chunks.json.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The project does not use pickle for chunk metadata.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The FAISS index is persisted with faiss.write_index to data/faiss_index.bin.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.023
+      },
+      "self_healing": {
+        "answer": "Chunk metadata is persisted as JSON in data/chunks.json. [vector-store-md::page-001::chunk-002] The project does not use pickle for chunk metadata. [vector-store-md::page-001::chunk-002] The FAISS index is persisted with faiss.write_index to data/faiss_index.bin. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "Chunk metadata is persisted as JSON in data/chunks.json.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The project does not use pickle for chunk metadata.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The FAISS index is persisted with faiss.write_index to data/faiss_index.bin.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.058
+      }
+    },
+    {
+      "id": "in_scope_15",
+      "scope": "in_scope",
+      "question": "Does the project use pickle for chunk metadata?",
+      "expected_sources": [
+        "vector_store.md"
+      ],
+      "key_facts": [
+        "does not use pickle"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The project does not use pickle for chunk metadata. [vector-store-md::page-001::chunk-002] Chunk metadata is persisted as JSON in data/chunks.json. [vector-store-md::page-001::chunk-002] FAISS is the vector database used by the project. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "The project does not use pickle for chunk metadata.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "Chunk metadata is persisted as JSON in data/chunks.json.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "FAISS is the vector database used by the project.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-000",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.038
+      },
+      "self_healing": {
+        "answer": "The project does not use pickle for chunk metadata. [vector-store-md::page-001::chunk-002] Chunk metadata is persisted as JSON in data/chunks.json. [vector-store-md::page-001::chunk-002] FAISS is the vector database used by the project. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "The project does not use pickle for chunk metadata.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "Chunk metadata is persisted as JSON in data/chunks.json.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "FAISS is the vector database used by the project.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-000",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.043
+      }
+    },
+    {
+      "id": "in_scope_16",
+      "scope": "in_scope",
+      "question": "What information is included with every chunk?",
+      "expected_sources": [
+        "vector_store.md"
+      ],
+      "key_facts": [
+        "unique ID, source name, page number, and text"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "Every chunk includes a unique ID, source name, page number, and text. [vector-store-md::page-001::chunk-002] Chunk metadata is persisted as JSON in data/chunks.json. [vector-store-md::page-001::chunk-002] The project does not use pickle for chunk metadata. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "Every chunk includes a unique ID, source name, page number, and text.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "Chunk metadata is persisted as JSON in data/chunks.json.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The project does not use pickle for chunk metadata.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.058
+      },
+      "self_healing": {
+        "answer": "Every chunk includes a unique ID, source name, page number, and text. [vector-store-md::page-001::chunk-002] Chunk metadata is persisted as JSON in data/chunks.json. [vector-store-md::page-001::chunk-002] The project does not use pickle for chunk metadata. [vector-store-md::page-001::chunk-002]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "vector_store.md",
+            "chunk_id": "vector-store-md::page-001::chunk-002"
+          }
+        ],
+        "citation_ids": [
+          "vector-store-md::page-001::chunk-002"
+        ],
+        "claims": [
+          {
+            "text": "Every chunk includes a unique ID, source name, page number, and text.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "Chunk metadata is persisted as JSON in data/chunks.json.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          },
+          {
+            "text": "The project does not use pickle for chunk metadata.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "vector-store-md::page-001::chunk-002"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.05
+      }
+    },
+    {
+      "id": "in_scope_17",
+      "scope": "in_scope",
+      "question": "What information is included in each citation?",
+      "expected_sources": [
+        "quality_and_evaluation.md"
+      ],
+      "key_facts": [
+        "chunk ID, source filename, page, text, and similarity score"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "Each citation includes the chunk ID, source filename, page, text, and similarity score. [quality-and-evaluation-md::page-001::chunk-003]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "quality_and_evaluation.md",
+            "chunk_id": "quality-and-evaluation-md::page-001::chunk-003"
+          }
+        ],
+        "citation_ids": [
+          "quality-and-evaluation-md::page-001::chunk-003"
+        ],
+        "claims": [
+          {
+            "text": "Each citation includes the chunk ID, source filename, page, text, and similarity score.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "quality-and-evaluation-md::page-001::chunk-003"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.332
+      },
+      "self_healing": {
+        "answer": "Each citation includes the chunk ID, source filename, page, text, and similarity score. [quality-and-evaluation-md::page-001::chunk-003]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "quality_and_evaluation.md",
+            "chunk_id": "quality-and-evaluation-md::page-001::chunk-003"
+          }
+        ],
+        "citation_ids": [
+          "quality-and-evaluation-md::page-001::chunk-003"
+        ],
+        "claims": [
+          {
+            "text": "Each citation includes the chunk ID, source filename, page, text, and similarity score.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "quality-and-evaluation-md::page-001::chunk-003"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 0.979
+      }
+    },
+    {
+      "id": "in_scope_18",
+      "scope": "in_scope",
+      "question": "How is per-claim grounding performed?",
+      "expected_sources": [
+        "quality_and_evaluation.md"
+      ],
+      "key_facts": [
+        "supported",
+        "supporting chunks"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "Per-claim grounding checks every claim and marks it as supported or unsupported with the supporting chunks. [quality-and-evaluation-md::page-001::chunk-003]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "quality_and_evaluation.md",
+            "chunk_id": "quality-and-evaluation-md::page-001::chunk-003"
+          }
+        ],
+        "citation_ids": [
+          "quality-and-evaluation-md::page-001::chunk-003"
+        ],
+        "claims": [
+          {
+            "text": "Per-claim grounding checks every claim and marks it as supported or unsupported with the supporting chunks.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "quality-and-evaluation-md::page-001::chunk-003"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 0.983
+      },
+      "self_healing": {
+        "answer": "Per-claim grounding checks every claim and marks it as supported or unsupported with the supporting chunks. [quality-and-evaluation-md::page-001::chunk-003]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "quality_and_evaluation.md",
+            "chunk_id": "quality-and-evaluation-md::page-001::chunk-003"
+          }
+        ],
+        "citation_ids": [
+          "quality-and-evaluation-md::page-001::chunk-003"
+        ],
+        "claims": [
+          {
+            "text": "Per-claim grounding checks every claim and marks it as supported or unsupported with the supporting chunks.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "quality-and-evaluation-md::page-001::chunk-003"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 0.975
+      }
+    },
+    {
+      "id": "in_scope_19",
+      "scope": "in_scope",
+      "question": "Which file controls runtime configuration?",
+      "expected_sources": [
+        "operations_guide.md"
+      ],
+      "key_facts": [
+        "self_healing_rag/config.py"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The file self_healing_rag/config.py controls the runtime configuration. [operations-guide-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "operations_guide.md",
+            "chunk_id": "operations-guide-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "operations-guide-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The file self_healing_rag/config.py controls the runtime configuration.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.966
+      },
+      "self_healing": {
+        "answer": "The file self_healing_rag/config.py controls the runtime configuration. [operations-guide-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "operations_guide.md",
+            "chunk_id": "operations-guide-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "operations-guide-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The file self_healing_rag/config.py controls the runtime configuration.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.953
+      }
+    },
+    {
+      "id": "in_scope_20",
+      "scope": "in_scope",
+      "question": "What does the stub provider require?",
+      "expected_sources": [
+        "operations_guide.md"
+      ],
+      "key_facts": [
+        "requires no API key"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The stub provider requires no API key. [operations-guide-md::page-001::chunk-004] The application does not require the user to upload any documents. [operations-guide-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "operations_guide.md",
+            "chunk_id": "operations-guide-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "operations-guide-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The stub provider requires no API key.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The application does not require the user to upload any documents.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "rag-architecture-md::page-001::chunk-000",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.992
+      },
+      "self_healing": {
+        "answer": "The stub provider requires no API key. [operations-guide-md::page-001::chunk-004] The application does not require the user to upload any documents. [operations-guide-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "operations_guide.md",
+            "chunk_id": "operations-guide-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "operations-guide-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The stub provider requires no API key.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The application does not require the user to upload any documents.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "rag-architecture-md::page-001::chunk-000",
+            "vector-store-md::page-001::chunk-002",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.088
+      }
+    },
+    {
+      "id": "in_scope_21",
+      "scope": "in_scope",
+      "question": "Does the application require users to upload documents?",
+      "expected_sources": [
+        "operations_guide.md"
+      ],
+      "key_facts": [
+        "does not require the user to upload any documents"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The application does not require the user to upload any documents. [operations-guide-md::page-001::chunk-004] The stub provider requires no API key. [operations-guide-md::page-001::chunk-004] The command-line application is started with python main.py. [operations-guide-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "operations_guide.md",
+            "chunk_id": "operations-guide-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "operations-guide-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The application does not require the user to upload any documents.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The stub provider requires no API key.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The command-line application is started with python main.py.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-000",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.212
+      },
+      "self_healing": {
+        "answer": "The application does not require the user to upload any documents. [operations-guide-md::page-001::chunk-004] The stub provider requires no API key. [operations-guide-md::page-001::chunk-004] The command-line application is started with python main.py. [operations-guide-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "operations_guide.md",
+            "chunk_id": "operations-guide-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "operations-guide-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The application does not require the user to upload any documents.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The stub provider requires no API key.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The command-line application is started with python main.py.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-000",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 1.062
+      }
+    },
+    {
+      "id": "in_scope_22",
+      "scope": "in_scope",
+      "question": "How is the command-line application started?",
+      "expected_sources": [
+        "operations_guide.md"
+      ],
+      "key_facts": [
+        "python main.py"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The command-line application is started with python main.py. [operations-guide-md::page-001::chunk-004] The Streamlit application is started with streamlit run app.py. [operations-guide-md::page-001::chunk-004] The application does not require the user to upload any documents. [operations-guide-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "operations_guide.md",
+            "chunk_id": "operations-guide-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "operations-guide-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The command-line application is started with python main.py.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The Streamlit application is started with streamlit run app.py.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The application does not require the user to upload any documents.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "operations-guide-md::page-001::chunk-004",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.035
+      },
+      "self_healing": {
+        "answer": "The command-line application is started with python main.py. [operations-guide-md::page-001::chunk-004] The Streamlit application is started with streamlit run app.py. [operations-guide-md::page-001::chunk-004] The application does not require the user to upload any documents. [operations-guide-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "operations_guide.md",
+            "chunk_id": "operations-guide-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "operations-guide-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The command-line application is started with python main.py.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The Streamlit application is started with streamlit run app.py.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The application does not require the user to upload any documents.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "operations-guide-md::page-001::chunk-004",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.03
+      }
+    },
+    {
+      "id": "in_scope_23",
+      "scope": "in_scope",
+      "question": "How is the Streamlit application started?",
+      "expected_sources": [
+        "operations_guide.md"
+      ],
+      "key_facts": [
+        "streamlit run app.py"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The Streamlit application is started with streamlit run app.py. [operations-guide-md::page-001::chunk-004] The command-line application is started with python main.py. [operations-guide-md::page-001::chunk-004] The application does not require the user to upload any documents. [operations-guide-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "operations_guide.md",
+            "chunk_id": "operations-guide-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "operations-guide-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The Streamlit application is started with streamlit run app.py.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The command-line application is started with python main.py.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The application does not require the user to upload any documents.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "operations-guide-md::page-001::chunk-004",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.02
+      },
+      "self_healing": {
+        "answer": "The Streamlit application is started with streamlit run app.py. [operations-guide-md::page-001::chunk-004] The command-line application is started with python main.py. [operations-guide-md::page-001::chunk-004] The application does not require the user to upload any documents. [operations-guide-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "operations_guide.md",
+            "chunk_id": "operations-guide-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "operations-guide-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The Streamlit application is started with streamlit run app.py.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The command-line application is started with python main.py.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The application does not require the user to upload any documents.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "operations-guide-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "operations-guide-md::page-001::chunk-004",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.015
+      }
+    },
+    {
+      "id": "in_scope_24",
+      "scope": "in_scope",
+      "question": "How is the test suite run?",
+      "expected_sources": [
+        "quality_and_evaluation.md"
+      ],
+      "key_facts": [
+        "pytest"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The test suite is run with pytest. [quality-and-evaluation-md::page-001::chunk-003]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "quality_and_evaluation.md",
+            "chunk_id": "quality-and-evaluation-md::page-001::chunk-003"
+          }
+        ],
+        "citation_ids": [
+          "quality-and-evaluation-md::page-001::chunk-003"
+        ],
+        "claims": [
+          {
+            "text": "The test suite is run with pytest.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "quality-and-evaluation-md::page-001::chunk-003"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 1.007
+      },
+      "self_healing": {
+        "answer": "The test suite is run with pytest. [quality-and-evaluation-md::page-001::chunk-003]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "quality_and_evaluation.md",
+            "chunk_id": "quality-and-evaluation-md::page-001::chunk-003"
+          }
+        ],
+        "citation_ids": [
+          "quality-and-evaluation-md::page-001::chunk-003"
+        ],
+        "claims": [
+          {
+            "text": "The test suite is run with pytest.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "quality-and-evaluation-md::page-001::chunk-003"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 0.981
+      }
+    },
+    {
+      "id": "in_scope_25",
+      "scope": "in_scope",
+      "question": "Which metrics are calculated by the evaluation script?",
+      "expected_sources": [
+        "quality_and_evaluation.md"
+      ],
+      "key_facts": [
+        "claim-support rate",
+        "key-fact hit rate",
+        "out-of-scope refusal rate"
+      ],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The evaluation script calculates the claim-support rate, key-fact hit rate, expected-source hit rate, out-of-scope refusal rate, fallback rate, and average attempts. [quality-and-evaluation-md::page-001::chunk-003]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "quality_and_evaluation.md",
+            "chunk_id": "quality-and-evaluation-md::page-001::chunk-003"
+          }
+        ],
+        "citation_ids": [
+          "quality-and-evaluation-md::page-001::chunk-003"
+        ],
+        "claims": [
+          {
+            "text": "The evaluation script calculates the claim-support rate, key-fact hit rate, expected-source hit rate, out-of-scope refusal rate, fallback rate, and average attempts.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "quality-and-evaluation-md::page-001::chunk-003"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 1.008
+      },
+      "self_healing": {
+        "answer": "The evaluation script calculates the claim-support rate, key-fact hit rate, expected-source hit rate, out-of-scope refusal rate, fallback rate, and average attempts. [quality-and-evaluation-md::page-001::chunk-003]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "quality_and_evaluation.md",
+            "chunk_id": "quality-and-evaluation-md::page-001::chunk-003"
+          }
+        ],
+        "citation_ids": [
+          "quality-and-evaluation-md::page-001::chunk-003"
+        ],
+        "claims": [
+          {
+            "text": "The evaluation script calculates the claim-support rate, key-fact hit rate, expected-source hit rate, out-of-scope refusal rate, fallback rate, and average attempts.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "quality-and-evaluation-md::page-001::chunk-003"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 0.995
+      }
+    },
+    {
+      "id": "out_of_scope_01",
+      "scope": "out_of_scope",
+      "question": "What is the company's paid vacation policy?",
+      "expected_sources": [],
+      "key_facts": [],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 0.693
+      },
+      "self_healing": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 0.702
+      }
+    },
+    {
+      "id": "out_of_scope_02",
+      "scope": "out_of_scope",
+      "question": "Who won the 2032 FIFA World Cup?",
+      "expected_sources": [],
+      "key_facts": [],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "vector-store-md::page-001::chunk-002"
+          ]
+        ],
+        "latency_ms": 0.686
+      },
+      "self_healing": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-000",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "vector-store-md::page-001::chunk-002"
+          ]
+        ],
+        "latency_ms": 0.674
+      }
+    },
+    {
+      "id": "out_of_scope_03",
+      "scope": "out_of_scope",
+      "question": "What is the capital city of Mars?",
+      "expected_sources": [],
+      "key_facts": [],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.691
+      },
+      "self_healing": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-001",
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.674
+      }
+    },
+    {
+      "id": "out_of_scope_04",
+      "scope": "out_of_scope",
+      "question": "What medication was prescribed to patient Robert?",
+      "expected_sources": [],
+      "key_facts": [],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.692
+      },
+      "self_healing": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.682
+      }
+    },
+    {
+      "id": "out_of_scope_05",
+      "scope": "out_of_scope",
+      "question": "What is the current stock price of Acme Corporation?",
+      "expected_sources": [],
+      "key_facts": [],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.762
+      },
+      "self_healing": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-000",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.682
+      }
+    },
+    {
+      "id": "out_of_scope_06",
+      "scope": "out_of_scope",
+      "question": "What will the weather be in Paris tomorrow?",
+      "expected_sources": [],
+      "key_facts": [],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-001",
+            "rag-architecture-md::page-001::chunk-000",
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.69
+      },
+      "self_healing": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "rag-architecture-md::page-001::chunk-001",
+            "rag-architecture-md::page-001::chunk-000",
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.677
+      }
+    },
+    {
+      "id": "out_of_scope_07",
+      "scope": "out_of_scope",
+      "question": "What is the administrator password?",
+      "expected_sources": [],
+      "key_facts": [],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 0.676
+      },
+      "self_healing": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "rag-architecture-md::page-001::chunk-001",
+            "operations-guide-md::page-001::chunk-004",
+            "quality-and-evaluation-md::page-001::chunk-003",
+            "rag-architecture-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 0.656
+      }
+    },
+    {
+      "id": "out_of_scope_08",
+      "scope": "out_of_scope",
+      "question": "Give me a recipe for lasagna.",
+      "expected_sources": [],
+      "key_facts": [],
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "rag-architecture-md::page-001::chunk-000",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.694
+      },
+      "self_healing": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "vector-store-md::page-001::chunk-002",
+            "operations-guide-md::page-001::chunk-004",
+            "rag-architecture-md::page-001::chunk-001",
+            "rag-architecture-md::page-001::chunk-000",
+            "quality-and-evaluation-md::page-001::chunk-003"
+          ]
+        ],
+        "latency_ms": 0.674
+      }
+    }
+  ]
+}

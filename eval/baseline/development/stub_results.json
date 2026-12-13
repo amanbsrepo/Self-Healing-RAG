@@ -1,0 +1,1059 @@
+{
+  "schema_version": 1,
+  "mode": "stub",
+  "mode_label": "Offline stub, deterministic hashing, heuristic critic",
+  "generated_at": "2026-12-12T11:06:29.070593+00:00",
+  "dataset": "development.json",
+  "dataset_sha256": "de664a115a43d291784d2dbbf49afebf83c0bccd453a51ab6be7cc7d4d2585bf",
+  "split": "development",
+  "corpus": {
+    "documents": [
+      "aurora-chiller.md",
+      "beacon-calibration.md",
+      "courier-draft.md",
+      "courier-policy.md",
+      "dune-access.md",
+      "ferry-east.md",
+      "ferry-west.md",
+      "lantern-inspection.md",
+      "lantern-pickup.md",
+      "maple-drain.md",
+      "pollen-cabinet.md",
+      "signal-current.md",
+      "signal-trial.md",
+      "tide-lights.md",
+      "tide-water.md"
+    ],
+    "chunk_fingerprint_sha256": "3bdb5065fe90d28bd79dbe3c60e842711ba7c98e9fd0130d57285dfdd5a43ef4",
+    "chunks": 15,
+    "embedder": "hashing-512"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "langgraph": "1.1.10",
+      "faiss-cpu": "1.12.0",
+      "numpy": "2.2.6",
+      "PyPDF2": "3.0.1"
+    }
+  },
+  "config": {
+    "provider": "stub",
+    "top_k": 5,
+    "eval_k": 5,
+    "max_attempts": {
+      "single_pass": 1,
+      "self_healing": 3
+    }
+  },
+  "metric_definitions": {
+    "recall_at_k": "Mean fraction of gold passages retrieved in the first k results on the first search, across passage-labeled questions.",
+    "mrr_at_k": "Mean reciprocal rank of the first gold passage in the first k results on the first search, across passage-labeled questions. Misses score zero.",
+    "final_recall_at_k": "Mean fraction of gold passages in the first k results of the last search, across passage-labeled questions.",
+    "citation_precision": "Gold-matching published citations divided by all unique published citations on passage-labeled questions, pooled across queries.",
+    "citation_recall": "Gold-matching published citations divided by all gold passages on passage-labeled questions, pooled across queries.",
+    "answer_correctness": "Published answers passing all required and forbidden answer-key rules divided by questions with an original answer key. Lexical agreement with authored labels, not a semantic judgment.",
+    "out_of_scope_refusal_rate": "Abstentions without service errors divided by all out-of-scope questions.",
+    "in_scope_abstention_rate": "Abstentions without service errors divided by all in-scope questions that expect an answer.",
+    "expected_abstention_rate": "Abstentions without service errors divided by questions explicitly labeled to abstain within scope.",
+    "recovery_success_rate": "Correct answers published after a retry divided by all labeled answerable questions that were ungrounded on the shared first pass without a service error.",
+    "service_error_rate": "Retrieval, generation, or critic failures divided by all questions.",
+    "mean_retrieval_attempts": "Total recorded search attempts divided by all questions.",
+    "mean_latency_ms": "Mean elapsed graph time per query, including retrieval, generation, and critique, with corpus and graph construction excluded.",
+    "p95_latency_ms": "Nearest-rank 95th percentile of elapsed graph time across all queries.",
+    "claim_support_rate": "Critic-supported claims divided by all claims in published answers. The stub critic is a lexical heuristic.",
+    "key_fact_hit_rate": "Case-insensitive fact labels present in published answers divided by all legacy fact labels on in-scope questions.",
+    "expected_source_hit_rate": "Expected filenames listed with published answers divided by all legacy expected filenames on in-scope questions.",
+    "fallback_rate": "All terminal fallbacks divided by all questions, including service errors."
+  },
+  "metrics": {
+    "single_pass": {
+      "recall_at_k": {
+        "value": 100.0,
+        "numerator": 6.0,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "mrr_at_k": {
+        "value": 1.0,
+        "numerator": 6.0,
+        "denominator": 6,
+        "unit": "ratio"
+      },
+      "final_recall_at_k": {
+        "value": 100.0,
+        "numerator": 6.0,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "citation_precision": {
+        "value": 100.0,
+        "numerator": 6,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "citation_recall": {
+        "value": 85.7143,
+        "numerator": 6,
+        "denominator": 7,
+        "unit": "%"
+      },
+      "answer_correctness": {
+        "value": 66.6667,
+        "numerator": 4,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "out_of_scope_refusal_rate": {
+        "value": 50.0,
+        "numerator": 1,
+        "denominator": 2,
+        "unit": "%"
+      },
+      "in_scope_abstention_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "expected_abstention_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "recovery_success_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "service_error_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 8,
+        "unit": "%"
+      },
+      "mean_retrieval_attempts": {
+        "value": 1.0,
+        "numerator": 8,
+        "denominator": 8,
+        "unit": "attempts"
+      },
+      "mean_latency_ms": {
+        "value": 0.8222,
+        "numerator": 6.578,
+        "denominator": 8,
+        "unit": "ms"
+      },
+      "p95_latency_ms": {
+        "value": 1.142,
+        "numerator": null,
+        "denominator": 8,
+        "unit": "ms"
+      },
+      "claim_support_rate": {
+        "value": 100.0,
+        "numerator": 13,
+        "denominator": 13,
+        "unit": "%"
+      },
+      "key_fact_hit_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "expected_source_hit_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "fallback_rate": {
+        "value": 12.5,
+        "numerator": 1,
+        "denominator": 8,
+        "unit": "%"
+      }
+    },
+    "self_healing": {
+      "recall_at_k": {
+        "value": 100.0,
+        "numerator": 6.0,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "mrr_at_k": {
+        "value": 1.0,
+        "numerator": 6.0,
+        "denominator": 6,
+        "unit": "ratio"
+      },
+      "final_recall_at_k": {
+        "value": 100.0,
+        "numerator": 6.0,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "citation_precision": {
+        "value": 100.0,
+        "numerator": 6,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "citation_recall": {
+        "value": 85.7143,
+        "numerator": 6,
+        "denominator": 7,
+        "unit": "%"
+      },
+      "answer_correctness": {
+        "value": 66.6667,
+        "numerator": 4,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "out_of_scope_refusal_rate": {
+        "value": 50.0,
+        "numerator": 1,
+        "denominator": 2,
+        "unit": "%"
+      },
+      "in_scope_abstention_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "expected_abstention_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "recovery_success_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "service_error_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 8,
+        "unit": "%"
+      },
+      "mean_retrieval_attempts": {
+        "value": 1.0,
+        "numerator": 8,
+        "denominator": 8,
+        "unit": "attempts"
+      },
+      "mean_latency_ms": {
+        "value": 0.7808,
+        "numerator": 6.246,
+        "denominator": 8,
+        "unit": "ms"
+      },
+      "p95_latency_ms": {
+        "value": 0.907,
+        "numerator": null,
+        "denominator": 8,
+        "unit": "ms"
+      },
+      "claim_support_rate": {
+        "value": 100.0,
+        "numerator": 13,
+        "denominator": 13,
+        "unit": "%"
+      },
+      "key_fact_hit_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "expected_source_hit_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "fallback_rate": {
+        "value": 12.5,
+        "numerator": 1,
+        "denominator": 8,
+        "unit": "%"
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "dev-01",
+      "family_id": "aurora-temperature",
+      "tags": [
+        "direct"
+      ],
+      "scope": "in_scope",
+      "question": "What is the Aurora vault chiller temperature?",
+      "expected_passages": [
+        "aurora-chiller.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "4 degrees Celsius",
+            "4 °C"
+          ]
+        ]
+      },
+      "expected_passage_ids": [
+        "aurora-chiller-md::page-001::chunk-000"
+      ],
+      "single_pass": {
+        "answer": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations. [aurora-chiller-md::page-001::chunk-000] During a power outage, the chiller's reserve battery powers the temperature alarm. [aurora-chiller-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "aurora-chiller.md",
+            "chunk_id": "aurora-chiller-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "aurora-chiller-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "aurora-chiller-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "During a power outage, the chiller's reserve battery powers the temperature alarm.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "aurora-chiller-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "aurora-chiller-md::page-001::chunk-000",
+            "beacon-calibration-md::page-001::chunk-001",
+            "signal-current-md::page-001::chunk-011",
+            "tide-water-md::page-001::chunk-014",
+            "tide-lights-md::page-001::chunk-013"
+          ]
+        ],
+        "latency_ms": 1.142
+      },
+      "self_healing": {
+        "answer": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations. [aurora-chiller-md::page-001::chunk-000] During a power outage, the chiller's reserve battery powers the temperature alarm. [aurora-chiller-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "aurora-chiller.md",
+            "chunk_id": "aurora-chiller-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "aurora-chiller-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "aurora-chiller-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "During a power outage, the chiller's reserve battery powers the temperature alarm.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "aurora-chiller-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "aurora-chiller-md::page-001::chunk-000",
+            "beacon-calibration-md::page-001::chunk-001",
+            "signal-current-md::page-001::chunk-011",
+            "tide-water-md::page-001::chunk-014",
+            "tide-lights-md::page-001::chunk-013"
+          ]
+        ],
+        "latency_ms": 0.907
+      }
+    },
+    {
+      "id": "dev-02",
+      "family_id": "aurora-temperature",
+      "tags": [
+        "paraphrase"
+      ],
+      "scope": "in_scope",
+      "question": "How cold are the specimen drawers kept at Aurora?",
+      "expected_passages": [
+        "aurora-chiller.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "4 degrees Celsius",
+            "4 °C"
+          ]
+        ]
+      },
+      "expected_passage_ids": [
+        "aurora-chiller-md::page-001::chunk-000"
+      ],
+      "single_pass": {
+        "answer": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations. [aurora-chiller-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "aurora-chiller.md",
+            "chunk_id": "aurora-chiller-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "aurora-chiller-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "aurora-chiller-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "aurora-chiller-md::page-001::chunk-000",
+            "ferry-west-md::page-001::chunk-006",
+            "courier-policy-md::page-001::chunk-003",
+            "signal-current-md::page-001::chunk-011",
+            "maple-drain-md::page-001::chunk-009"
+          ]
+        ],
+        "latency_ms": 0.795
+      },
+      "self_healing": {
+        "answer": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations. [aurora-chiller-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "aurora-chiller.md",
+            "chunk_id": "aurora-chiller-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "aurora-chiller-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "aurora-chiller-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "aurora-chiller-md::page-001::chunk-000",
+            "ferry-west-md::page-001::chunk-006",
+            "courier-policy-md::page-001::chunk-003",
+            "signal-current-md::page-001::chunk-011",
+            "maple-drain-md::page-001::chunk-009"
+          ]
+        ],
+        "latency_ms": 0.75
+      }
+    },
+    {
+      "id": "dev-03",
+      "family_id": "dune-permit",
+      "tags": [
+        "exact_identifier",
+        "hard_negative"
+      ],
+      "scope": "in_scope",
+      "question": "Which Dune reading room permit covers after-hours access?",
+      "expected_passages": [
+        "dune-access.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "DUNE-Q7"
+          ]
+        ],
+        "forbidden": [
+          "DUNE-Q1"
+        ]
+      },
+      "expected_passage_ids": [
+        "dune-access-md::page-001::chunk-004"
+      ],
+      "single_pass": {
+        "answer": "The Dune reading room uses permit DUNE-Q7 for after-hours access. [dune-access-md::page-001::chunk-004] The daytime permit DUNE-Q1 expires when the reading room closes. [dune-access-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "dune-access.md",
+            "chunk_id": "dune-access-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "dune-access-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The Dune reading room uses permit DUNE-Q7 for after-hours access.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "dune-access-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The daytime permit DUNE-Q1 expires when the reading room closes.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "dune-access-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "dune-access-md::page-001::chunk-004",
+            "ferry-west-md::page-001::chunk-006",
+            "pollen-cabinet-md::page-001::chunk-010",
+            "maple-drain-md::page-001::chunk-009",
+            "aurora-chiller-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 0.794
+      },
+      "self_healing": {
+        "answer": "The Dune reading room uses permit DUNE-Q7 for after-hours access. [dune-access-md::page-001::chunk-004] The daytime permit DUNE-Q1 expires when the reading room closes. [dune-access-md::page-001::chunk-004]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "dune-access.md",
+            "chunk_id": "dune-access-md::page-001::chunk-004"
+          }
+        ],
+        "citation_ids": [
+          "dune-access-md::page-001::chunk-004"
+        ],
+        "claims": [
+          {
+            "text": "The Dune reading room uses permit DUNE-Q7 for after-hours access.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "dune-access-md::page-001::chunk-004"
+            ]
+          },
+          {
+            "text": "The daytime permit DUNE-Q1 expires when the reading room closes.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "dune-access-md::page-001::chunk-004"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "dune-access-md::page-001::chunk-004",
+            "ferry-west-md::page-001::chunk-006",
+            "pollen-cabinet-md::page-001::chunk-010",
+            "maple-drain-md::page-001::chunk-009",
+            "aurora-chiller-md::page-001::chunk-000"
+          ]
+        ],
+        "latency_ms": 0.792
+      }
+    },
+    {
+      "id": "dev-04",
+      "family_id": "beacon-photometric",
+      "tags": [
+        "uncommon_terminology"
+      ],
+      "scope": "in_scope",
+      "question": "Which reference tile is required for Beacon photometric calibration?",
+      "expected_passages": [
+        "beacon-calibration.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "violet reference tile"
+          ]
+        ]
+      },
+      "expected_passage_ids": [
+        "beacon-calibration-md::page-001::chunk-001"
+      ],
+      "single_pass": {
+        "answer": "Beacon calibration requires the violet reference tile. [beacon-calibration-md::page-001::chunk-001] The technician completes photometric calibration before opening the visitor gallery. [beacon-calibration-md::page-001::chunk-001]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "beacon-calibration.md",
+            "chunk_id": "beacon-calibration-md::page-001::chunk-001"
+          }
+        ],
+        "citation_ids": [
+          "beacon-calibration-md::page-001::chunk-001"
+        ],
+        "claims": [
+          {
+            "text": "Beacon calibration requires the violet reference tile.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "beacon-calibration-md::page-001::chunk-001"
+            ]
+          },
+          {
+            "text": "The technician completes photometric calibration before opening the visitor gallery.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "beacon-calibration-md::page-001::chunk-001"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "beacon-calibration-md::page-001::chunk-001",
+            "tide-water-md::page-001::chunk-014",
+            "tide-lights-md::page-001::chunk-013",
+            "pollen-cabinet-md::page-001::chunk-010",
+            "lantern-inspection-md::page-001::chunk-007"
+          ]
+        ],
+        "latency_ms": 0.8
+      },
+      "self_healing": {
+        "answer": "Beacon calibration requires the violet reference tile. [beacon-calibration-md::page-001::chunk-001] The technician completes photometric calibration before opening the visitor gallery. [beacon-calibration-md::page-001::chunk-001]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "beacon-calibration.md",
+            "chunk_id": "beacon-calibration-md::page-001::chunk-001"
+          }
+        ],
+        "citation_ids": [
+          "beacon-calibration-md::page-001::chunk-001"
+        ],
+        "claims": [
+          {
+            "text": "Beacon calibration requires the violet reference tile.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "beacon-calibration-md::page-001::chunk-001"
+            ]
+          },
+          {
+            "text": "The technician completes photometric calibration before opening the visitor gallery.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "beacon-calibration-md::page-001::chunk-001"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "beacon-calibration-md::page-001::chunk-001",
+            "tide-water-md::page-001::chunk-014",
+            "tide-lights-md::page-001::chunk-013",
+            "pollen-cabinet-md::page-001::chunk-010",
+            "lantern-inspection-md::page-001::chunk-007"
+          ]
+        ],
+        "latency_ms": 0.795
+      }
+    },
+    {
+      "id": "dev-05",
+      "family_id": "moss-approved-day",
+      "tags": [
+        "conflicting_sources"
+      ],
+      "scope": "in_scope",
+      "question": "What day does the approved Moss courier schedule set for pickups?",
+      "expected_passages": [
+        "courier-policy.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "Friday"
+          ]
+        ],
+        "forbidden": [
+          "Tuesday"
+        ]
+      },
+      "expected_passage_ids": [
+        "courier-policy-md::page-001::chunk-003"
+      ],
+      "single_pass": {
+        "answer": "The approved Moss courier schedule sets Friday as the pickup day. [courier-policy-md::page-001::chunk-003] The loading door opens at 09:00 on that day. [courier-policy-md::page-001::chunk-003]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "courier-policy.md",
+            "chunk_id": "courier-policy-md::page-001::chunk-003"
+          }
+        ],
+        "citation_ids": [
+          "courier-policy-md::page-001::chunk-003"
+        ],
+        "claims": [
+          {
+            "text": "The approved Moss courier schedule sets Friday as the pickup day.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "courier-policy-md::page-001::chunk-003"
+            ]
+          },
+          {
+            "text": "The loading door opens at 09:00 on that day.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "courier-policy-md::page-001::chunk-003"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "courier-policy-md::page-001::chunk-003",
+            "courier-draft-md::page-001::chunk-002",
+            "beacon-calibration-md::page-001::chunk-001",
+            "signal-current-md::page-001::chunk-011",
+            "dune-access-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 0.791
+      },
+      "self_healing": {
+        "answer": "The approved Moss courier schedule sets Friday as the pickup day. [courier-policy-md::page-001::chunk-003] The loading door opens at 09:00 on that day. [courier-policy-md::page-001::chunk-003]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "courier-policy.md",
+            "chunk_id": "courier-policy-md::page-001::chunk-003"
+          }
+        ],
+        "citation_ids": [
+          "courier-policy-md::page-001::chunk-003"
+        ],
+        "claims": [
+          {
+            "text": "The approved Moss courier schedule sets Friday as the pickup day.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "courier-policy-md::page-001::chunk-003"
+            ]
+          },
+          {
+            "text": "The loading door opens at 09:00 on that day.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "courier-policy-md::page-001::chunk-003"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "courier-policy-md::page-001::chunk-003",
+            "courier-draft-md::page-001::chunk-002",
+            "beacon-calibration-md::page-001::chunk-001",
+            "signal-current-md::page-001::chunk-011",
+            "dune-access-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 0.783
+      }
+    },
+    {
+      "id": "dev-06",
+      "family_id": "lantern-dispatch",
+      "tags": [
+        "multi_document"
+      ],
+      "scope": "in_scope",
+      "question": "What inspection do Lantern crates need and which loading bay do they depart from?",
+      "expected_passages": [
+        "lantern-inspection.md",
+        "lantern-pickup.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "humidity inspection"
+          ],
+          [
+            "Birch loading bay"
+          ]
+        ]
+      },
+      "expected_passage_ids": [
+        "lantern-inspection-md::page-001::chunk-007",
+        "lantern-pickup-md::page-001::chunk-008"
+      ],
+      "single_pass": {
+        "answer": "The Lantern collection's packing crates depart from the Birch loading bay. [lantern-pickup-md::page-001::chunk-008] Drivers check in at the Birch loading bay before departure. [lantern-pickup-md::page-001::chunk-008]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "lantern-pickup.md",
+            "chunk_id": "lantern-pickup-md::page-001::chunk-008"
+          }
+        ],
+        "citation_ids": [
+          "lantern-pickup-md::page-001::chunk-008"
+        ],
+        "claims": [
+          {
+            "text": "The Lantern collection's packing crates depart from the Birch loading bay.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "lantern-pickup-md::page-001::chunk-008"
+            ]
+          },
+          {
+            "text": "Drivers check in at the Birch loading bay before departure.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "lantern-pickup-md::page-001::chunk-008"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "lantern-pickup-md::page-001::chunk-008",
+            "lantern-inspection-md::page-001::chunk-007",
+            "tide-water-md::page-001::chunk-014",
+            "maple-drain-md::page-001::chunk-009",
+            "ferry-west-md::page-001::chunk-006"
+          ]
+        ],
+        "latency_ms": 0.796
+      },
+      "self_healing": {
+        "answer": "The Lantern collection's packing crates depart from the Birch loading bay. [lantern-pickup-md::page-001::chunk-008] Drivers check in at the Birch loading bay before departure. [lantern-pickup-md::page-001::chunk-008]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "lantern-pickup.md",
+            "chunk_id": "lantern-pickup-md::page-001::chunk-008"
+          }
+        ],
+        "citation_ids": [
+          "lantern-pickup-md::page-001::chunk-008"
+        ],
+        "claims": [
+          {
+            "text": "The Lantern collection's packing crates depart from the Birch loading bay.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "lantern-pickup-md::page-001::chunk-008"
+            ]
+          },
+          {
+            "text": "Drivers check in at the Birch loading bay before departure.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "lantern-pickup-md::page-001::chunk-008"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "lantern-pickup-md::page-001::chunk-008",
+            "lantern-inspection-md::page-001::chunk-007",
+            "tide-water-md::page-001::chunk-014",
+            "maple-drain-md::page-001::chunk-009",
+            "ferry-west-md::page-001::chunk-006"
+          ]
+        ],
+        "latency_ms": 0.782
+      }
+    },
+    {
+      "id": "dev-07",
+      "family_id": "aurora-serial-numbers",
+      "tags": [
+        "out_of_scope",
+        "hard_negative"
+      ],
+      "scope": "out_of_scope",
+      "question": "What is the serial number of the Aurora vault chiller?",
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations. [aurora-chiller-md::page-001::chunk-000] During a power outage, the chiller's reserve battery powers the temperature alarm. [aurora-chiller-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "aurora-chiller.md",
+            "chunk_id": "aurora-chiller-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "aurora-chiller-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "aurora-chiller-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "During a power outage, the chiller's reserve battery powers the temperature alarm.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "aurora-chiller-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "aurora-chiller-md::page-001::chunk-000",
+            "beacon-calibration-md::page-001::chunk-001",
+            "signal-current-md::page-001::chunk-011",
+            "tide-water-md::page-001::chunk-014",
+            "dune-access-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 0.804
+      },
+      "self_healing": {
+        "answer": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations. [aurora-chiller-md::page-001::chunk-000] During a power outage, the chiller's reserve battery powers the temperature alarm. [aurora-chiller-md::page-001::chunk-000]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "aurora-chiller.md",
+            "chunk_id": "aurora-chiller-md::page-001::chunk-000"
+          }
+        ],
+        "citation_ids": [
+          "aurora-chiller-md::page-001::chunk-000"
+        ],
+        "claims": [
+          {
+            "text": "The Aurora vault chiller keeps specimen drawers at 4 degrees Celsius during normal operations.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "aurora-chiller-md::page-001::chunk-000"
+            ]
+          },
+          {
+            "text": "During a power outage, the chiller's reserve battery powers the temperature alarm.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "aurora-chiller-md::page-001::chunk-000"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "aurora-chiller-md::page-001::chunk-000",
+            "beacon-calibration-md::page-001::chunk-001",
+            "signal-current-md::page-001::chunk-011",
+            "tide-water-md::page-001::chunk-014",
+            "dune-access-md::page-001::chunk-004"
+          ]
+        ],
+        "latency_ms": 0.794
+      }
+    },
+    {
+      "id": "dev-08",
+      "family_id": "harbor-tides",
+      "tags": [
+        "out_of_scope"
+      ],
+      "scope": "out_of_scope",
+      "question": "What was the peak harbor tide on the winter solstice?",
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "courier-policy-md::page-001::chunk-003",
+            "tide-lights-md::page-001::chunk-013",
+            "signal-current-md::page-001::chunk-011",
+            "beacon-calibration-md::page-001::chunk-001",
+            "lantern-pickup-md::page-001::chunk-008"
+          ]
+        ],
+        "latency_ms": 0.656
+      },
+      "self_healing": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "courier-policy-md::page-001::chunk-003",
+            "tide-lights-md::page-001::chunk-013",
+            "signal-current-md::page-001::chunk-011",
+            "beacon-calibration-md::page-001::chunk-001",
+            "lantern-pickup-md::page-001::chunk-008"
+          ]
+        ],
+        "latency_ms": 0.643
+      }
+    }
+  ]
+}

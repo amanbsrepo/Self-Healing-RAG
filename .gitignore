@@ -1,8 +1,18 @@
 .env
 .env.*
 !.env.example
+.envrc
+.aws/
+.ssh/
+.secrets/
+credentials*.json
+secrets*.json
+*.pem
+*.key
+*.p12
 .venv/
 venv/
+.cache/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -17,16 +27,24 @@ dist/
 .idea/
 .vscode/
 
-# Generated FAISS indexes, metadata, and other local artifacts.
+# Local documents and runtime artifacts. Keep only directory markers.
 data/*
 !data/.gitkeep
 !data/documents/
-!data/documents/**
-data/*.bin
-data/*.json
-data/*.pkl
-data/*.npy
+data/documents/*
+!data/documents/.gitkeep
+eval/.runtime/
+*.pdf
+*.faiss
 *.bin
 *.pkl
 *.npy
-eval/.runtime/
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.sqlite
+*.sqlite3
+*.log
+*.tmp

@@ -1,0 +1,10 @@
+{
+  "split": "controlled",
+  "questions": [
+    {"id": "ctl-01", "family_id": "fixture-recovery", "tags": ["first_attempt_miss", "recoverable"], "scenario": "miss_then_recover", "scope": "in_scope", "question": "Which reference tile does the fixture beacon require?", "expected_passages": ["beacon-calibration.md"], "answer_key": {"required": [["violet reference tile"]]}},
+    {"id": "ctl-02", "family_id": "fixture-persistent", "tags": ["first_attempt_miss", "unrecoverable"], "scenario": "persistent_miss", "scope": "in_scope", "question": "What is the approved pickup day in the fixture schedule?", "expected_passages": ["courier-policy.md"], "answer_key": {"required": [["Friday"]]}},
+    {"id": "ctl-03", "family_id": "fixture-retrieval-service", "tags": ["unrecoverable", "retrieval_error"], "scenario": "retrieval_error", "scope": "out_of_scope", "question": "What is the air temperature on the far side of the moon?"},
+    {"id": "ctl-04", "family_id": "fixture-generation-service", "tags": ["unrecoverable", "provider_error"], "scenario": "generation_error", "scope": "out_of_scope", "question": "How much did the tram company spend on paper?"},
+    {"id": "ctl-05", "family_id": "fixture-critic-service", "tags": ["unrecoverable", "critic_error"], "scenario": "critic_error", "scope": "out_of_scope", "question": "What is the lighthouse keeper's birthday?"}
+  ]
+}

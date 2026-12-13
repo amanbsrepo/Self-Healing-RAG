@@ -1,0 +1,89 @@
+{
+  "split": "development",
+  "documents": {
+    "marlin.md": "The Marlin depot closes at dusk. The Marlin depot uses a silver turnstile.",
+    "aster.md": "The Aster shipment weighs 32 kilograms.",
+    "mica.md": "The Mica archive locker code is MC-401.",
+    "supply.md": "The River supply shed uses a copper key.",
+    "shade.md": "The Shade glass workshop opens every Friday.",
+    "repair.md": "The Marlin annex furnace inspection takes 16 minutes."
+  },
+  "questions": [
+    {
+      "id": "marlin-aster",
+      "family_id": "marlin-aster",
+      "question": "When does the Marlin depot close and how much does the Aster shipment weigh?",
+      "expected_passages": [
+        "marlin.md",
+        "aster.md"
+      ],
+      "route_label": "complex",
+      "required_documents": 2,
+      "answer_key": {
+        "required": [
+          [
+            "dusk"
+          ],
+          [
+            "32 kilograms"
+          ]
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "mica-code",
+      "family_id": "mica-code",
+      "question": "What is the record for MC-401?",
+      "expected_passages": [
+        "mica.md"
+      ],
+      "route_label": "exact",
+      "required_documents": 0,
+      "answer_key": {
+        "required": [
+          [
+            "Mica archive"
+          ]
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "shade-direct",
+      "family_id": "shade-direct",
+      "question": "When does the Shade glass workshop open?",
+      "expected_passages": [
+        "shade.md"
+      ],
+      "route_label": "simple",
+      "required_documents": 0,
+      "answer_key": {
+        "required": [
+          [
+            "Friday"
+          ]
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "river-unrelated",
+      "family_id": "river-unrelated",
+      "question": "Who invented the River supply shed locking mechanism?",
+      "expected_passages": [],
+      "route_label": "simple",
+      "required_documents": 0,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "id": "marlin-measure",
+      "family_id": "marlin-aster",
+      "question": "How long does the Marlin depot inspection take?",
+      "expected_passages": [],
+      "route_label": "simple",
+      "required_documents": 0,
+      "reason": "insufficient_evidence"
+    }
+  ]
+}

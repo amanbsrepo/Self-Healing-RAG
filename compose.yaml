@@ -1,0 +1,25 @@
+services:
+  rag-api:
+    build:
+      context: .
+    image: self-healing-rag:phase7
+    init: true
+    restart: "no"
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      API_DEMO_MODE: "true"
+      API_AUTH_MODE: "none"
+      API_EMBEDDING_BACKEND: hashing
+      API_LOCAL_TELEMETRY: "false"
+    volumes:
+      - rag-data:/var/lib/rag
+volumes:
+  rag-data:

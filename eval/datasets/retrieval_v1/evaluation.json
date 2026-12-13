@@ -1,0 +1,17 @@
+{
+  "split": "evaluation",
+  "questions": [
+    {"id":"re01","family_id":"heath-press-interlock","scope":"in_scope","tags":["identifier","hard_negative"],"question":"What does a flashing amber NXB-2047 indicator mean?","expected_passages":["heath-01.md"],"answer_key":{"required":[["service guard has opened"]]}},
+    {"id":"re02","family_id":"iris-content-admission","scope":"in_scope","tags":["hyphenated","technical","hard_negative"],"question":"What does the edge-cache relay verify before accepting a content update?","expected_passages":["iris-01.md"],"answer_key":{"required":[["signed manifest"]]}},
+    {"id":"re03","family_id":"juniper-uv-grating","scope":"in_scope","tags":["rare_term","hard_negative"],"question":"Which channel uses the toroidal grating in the Juniper spectrograph?","expected_passages":["juniper-01.md"],"answer_key":{"required":[["ultraviolet channel"]]}},
+    {"id":"re04","family_id":"kestrel-radio-loan","scope":"in_scope","tags":["paraphrase"],"question":"What must hikers hand over to check out a walkie-talkie at Kestrel?","expected_passages":["kestrel-01.md"],"answer_key":{"required":[["signed card"]]}},
+    {"id":"re05","family_id":"larch-release-logistics","scope":"in_scope","tags":["multi_document","identifier"],"question":"What test does RQ-8L need before it ships, and where does it depart?","expected_passages":["larch-01.md","larch-02.md"],"answer_key":{"required":[["ionization test"],["Basin Dock"]]}},
+    {"id":"re06","family_id":"moss-terminal","scope":"in_scope","expected_outcome":"abstain","tags":["ambiguous","multi_document"],"question":"What is Terminal 4 used for at Moss?","expected_passages":["moss-01.md","moss-02.md"]},
+    {"id":"re07","family_id":"opal-redaction-export","scope":"in_scope","tags":["identifier","hyphenated","hard_negative"],"question":"What does redaction-audit-v2 verify before the Opal export is published?","expected_passages":["opal-01.md"],"answer_key":{"required":[["redaction audit digest"]]}},
+    {"id":"re08","family_id":"pine-loop-insulation","scope":"in_scope","tags":["paraphrase","rare_term"],"question":"Which mineral insulates the Pine induction loop?","expected_passages":["pine-01.md"],"answer_key":{"required":[["pyrophyllite"]]}},
+    {"id":"re09","family_id":"quartz-headspace","scope":"in_scope","tags":["paraphrase","hard_negative"],"question":"How long should a Quartz water sample sit unsealed after dipping the bottle?","expected_passages":["quartz-01.md"],"answer_key":{"required":[["thirty seconds","30 seconds"]]}},
+    {"id":"re10","family_id":"reed-alarm-response","scope":"in_scope","tags":["identifier","multi_document"],"question":"What does the intermittent WZ-3 alarm signal, and where are its bearing repair kits?","expected_passages":["reed-01.md","reed-02.md"],"answer_key":{"required":[["elevated vibration"],["east maintenance cage"]]}},
+    {"id":"re11","family_id":"spruce-fare","scope":"out_of_scope","tags":["no_relevance","hard_negative"],"question":"How much does a Spruce ferry ticket cost for a child?","expected_passages":[]},
+    {"id":"re12","family_id":"meteor-observation","scope":"out_of_scope","tags":["no_relevance"],"question":"Where was the last observed meteorite recovered?","expected_passages":[]}
+  ]
+}

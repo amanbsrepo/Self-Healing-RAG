@@ -1,0 +1,8 @@
+{
+  "version": "observability-v1",
+  "label_source": "authored_synthetic",
+  "files": {
+    "development.json": "17370ffaac3eb250c1a0e26b375c5179adcefea83c553d97f0c5fb59a3a7bec2",
+    "evaluation.json": "7aaa63336e133a9bb816426bf91123e1a53489782c4fa4238ceeeac8f5ef3ad2"
+  }
+}

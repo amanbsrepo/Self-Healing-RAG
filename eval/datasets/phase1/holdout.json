@@ -1,0 +1,13 @@
+{
+  "split": "holdout",
+  "questions": [
+    {"id": "hold-01", "family_id": "tern-moisture-control", "tags": ["direct", "uncommon_terminology"], "scope": "in_scope", "question": "Which desiccant cartridge controls moisture in the Tern pollen cabinet?", "expected_passages": ["pollen-cabinet.md"], "answer_key": {"required": [["zeolite"]]}},
+    {"id": "hold-02", "family_id": "tern-moisture-control", "tags": ["paraphrase"], "scope": "in_scope", "question": "What drying material keeps the stored Tern pollen from getting damp?", "expected_passages": ["pollen-cabinet.md"], "answer_key": {"required": [["zeolite"]]}},
+    {"id": "hold-03", "family_id": "maple-alarm-reset", "tags": ["exact_identifier", "hard_negative"], "scope": "in_scope", "question": "What is the Maple greenhouse drainage alarm's reset identifier?", "expected_passages": ["maple-drain.md"], "answer_key": {"required": [["MAP-88"]], "forbidden": ["MAP-83"]}},
+    {"id": "hold-04", "family_id": "frost-current-signal", "tags": ["conflicting_sources"], "scope": "in_scope", "question": "What signal currently indicates that the Frost tunnel is clear?", "expected_passages": ["signal-current.md"], "answer_key": {"required": [["three green flashes", "3 green flashes"]], "forbidden": ["two blue flashes", "2 blue flashes"]}},
+    {"id": "hold-05", "family_id": "quill-evening-operations", "tags": ["multi_document"], "scope": "in_scope", "question": "When does Quill aquarium night lighting start, and which tank supplies the salinity sample?", "expected_passages": ["tide-lights.md", "tide-water.md"], "answer_key": {"required": [["18:30", "6:30 pm"], ["Q-19"]]}},
+    {"id": "hold-06", "family_id": "alder-unspecified-route", "tags": ["ambiguous"], "scope": "in_scope", "question": "Which pier does the Alder ferry leave from?", "expected_outcome": "abstain", "expected_passages": ["ferry-east.md", "ferry-west.md"]},
+    {"id": "hold-07", "family_id": "alder-ticket-price", "tags": ["out_of_scope", "hard_negative"], "scope": "out_of_scope", "question": "How much does an Alder ferry ticket cost?"},
+    {"id": "hold-08", "family_id": "copper-mill-payroll", "tags": ["out_of_scope"], "scope": "out_of_scope", "question": "How much did the Copper Mill spend on payroll last year?"}
+  ]
+}

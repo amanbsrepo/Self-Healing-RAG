@@ -1,0 +1,8 @@
+{
+  "version": "retrieval_v1",
+  "files": {
+    "corpus.json": "00bae07acfd5f6568d7a07bef1da965503e225a889ac36bab079725d2831a2ee",
+    "development.json": "8ccca27607bc75521140ca275d18e1645d037053673e9ea98696902db185c62d",
+    "evaluation.json": "a69d3564a649cec65a8ea9d014663d1983b3cfa41f06333f4c85c3cf210bbf29"
+  }
+}

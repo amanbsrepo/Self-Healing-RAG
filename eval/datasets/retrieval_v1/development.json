@@ -1,0 +1,13 @@
+{
+  "split": "development",
+  "questions": [
+    {"id":"rd01","family_id":"aurora-diagnostic","scope":"in_scope","tags":["identifier","hard_negative"],"question":"How do technicians clear AUR-17B?","expected_passages":["aurora-01.md"],"answer_key":{"required":[["bleeding trapped air"]]}},
+    {"id":"rd02","family_id":"cedar-cert-verification","scope":"in_scope","tags":["hyphenated","technical","hard_negative"],"question":"Which record should I check when cert-manager DNS-01 renewal is pending?","expected_passages":["cedar-01.md"],"answer_key":{"required":[["TXT record"]]}},
+    {"id":"rd03","family_id":"delta-spacer-mineral","scope":"in_scope","tags":["rare_term","hard_negative"],"question":"Where does the kiln controller use the wollastonite spacer?","expected_passages":["delta-01.md"],"answer_key":{"required":[["upper thermocouple sleeve"],["refractory plate"]]}},
+    {"id":"rd04","family_id":"elm-core-moisture","scope":"in_scope","tags":["paraphrase"],"question":"How do staff prevent moisture from fogging the cold core containers when they unseal them?","expected_passages":["elm-01.md"],"answer_key":{"required":[["two hours","acclimation"]]}},
+    {"id":"rd05","family_id":"fir-gate-readiness","scope":"in_scope","tags":["multi_document","identifier"],"question":"When does the Quill-N7 night gate open, and what do drivers collect before entering?","expected_passages":["fir-01.md","fir-02.md"],"answer_key":{"required":[["21:30"],["wristband"]]}},
+    {"id":"rd06","family_id":"grove-port-cache","scope":"in_scope","expected_outcome":"abstain","tags":["ambiguous","multi_document"],"question":"When should the Grove port cache be cleared?","expected_passages":["grove-01.md","grove-02.md"]},
+    {"id":"rd07","family_id":"cedar-subscription-charge","scope":"out_of_scope","tags":["no_relevance","hard_negative"],"question":"What does the Cedar certificate renewal subscription cost?","expected_passages":[]},
+    {"id":"rd08","family_id":"stadium-repairs","scope":"out_of_scope","tags":["no_relevance"],"question":"Who repaired the stadium scoreboard during winter recess?","expected_passages":[]}
+  ]
+}

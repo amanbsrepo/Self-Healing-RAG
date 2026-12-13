@@ -1,0 +1,8 @@
+{
+  "version": "agentic-v1",
+  "label_source": "authored_synthetic",
+  "files": {
+    "development.json": "d655f2680df69bbf86e2c4f27e39c092edc72fdfe2e8080aba701c315e1cd1f5",
+    "evaluation.json": "a951451dabd2e6163f5a8835aa4eab5a0897e569db9210c3ea85fe1623ae0fae"
+  }
+}

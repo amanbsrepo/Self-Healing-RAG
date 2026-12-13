@@ -1,0 +1,13 @@
+{
+  "split": "development",
+  "questions": [
+    {"id": "dev-01", "family_id": "aurora-temperature", "tags": ["direct"], "scope": "in_scope", "question": "What is the Aurora vault chiller temperature?", "expected_passages": ["aurora-chiller.md"], "answer_key": {"required": [["4 degrees Celsius", "4 °C"]]}},
+    {"id": "dev-02", "family_id": "aurora-temperature", "tags": ["paraphrase"], "scope": "in_scope", "question": "How cold are the specimen drawers kept at Aurora?", "expected_passages": ["aurora-chiller.md"], "answer_key": {"required": [["4 degrees Celsius", "4 °C"]]}},
+    {"id": "dev-03", "family_id": "dune-permit", "tags": ["exact_identifier", "hard_negative"], "scope": "in_scope", "question": "Which Dune reading room permit covers after-hours access?", "expected_passages": ["dune-access.md"], "answer_key": {"required": [["DUNE-Q7"]], "forbidden": ["DUNE-Q1"]}},
+    {"id": "dev-04", "family_id": "beacon-photometric", "tags": ["uncommon_terminology"], "scope": "in_scope", "question": "Which reference tile is required for Beacon photometric calibration?", "expected_passages": ["beacon-calibration.md"], "answer_key": {"required": [["violet reference tile"]]}},
+    {"id": "dev-05", "family_id": "moss-approved-day", "tags": ["conflicting_sources"], "scope": "in_scope", "question": "What day does the approved Moss courier schedule set for pickups?", "expected_passages": ["courier-policy.md"], "answer_key": {"required": [["Friday"]], "forbidden": ["Tuesday"]}},
+    {"id": "dev-06", "family_id": "lantern-dispatch", "tags": ["multi_document"], "scope": "in_scope", "question": "What inspection do Lantern crates need and which loading bay do they depart from?", "expected_passages": ["lantern-inspection.md", "lantern-pickup.md"], "answer_key": {"required": [["humidity inspection"], ["Birch loading bay"]]}},
+    {"id": "dev-07", "family_id": "aurora-serial-numbers", "tags": ["out_of_scope", "hard_negative"], "scope": "out_of_scope", "question": "What is the serial number of the Aurora vault chiller?"},
+    {"id": "dev-08", "family_id": "harbor-tides", "tags": ["out_of_scope"], "scope": "out_of_scope", "question": "What was the peak harbor tide on the winter solstice?"}
+  ]
+}

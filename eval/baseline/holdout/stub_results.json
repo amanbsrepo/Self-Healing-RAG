@@ -1,0 +1,985 @@
+{
+  "schema_version": 1,
+  "mode": "stub",
+  "mode_label": "Offline stub, deterministic hashing, heuristic critic",
+  "generated_at": "2026-12-12T11:06:29.105224+00:00",
+  "dataset": "holdout.json",
+  "dataset_sha256": "f47ca9cc5849c480fc0407bf734fed8368b31f750108d0743ae3d01b14982281",
+  "split": "holdout",
+  "corpus": {
+    "documents": [
+      "aurora-chiller.md",
+      "beacon-calibration.md",
+      "courier-draft.md",
+      "courier-policy.md",
+      "dune-access.md",
+      "ferry-east.md",
+      "ferry-west.md",
+      "lantern-inspection.md",
+      "lantern-pickup.md",
+      "maple-drain.md",
+      "pollen-cabinet.md",
+      "signal-current.md",
+      "signal-trial.md",
+      "tide-lights.md",
+      "tide-water.md"
+    ],
+    "chunk_fingerprint_sha256": "3bdb5065fe90d28bd79dbe3c60e842711ba7c98e9fd0130d57285dfdd5a43ef4",
+    "chunks": 15,
+    "embedder": "hashing-512"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "langgraph": "1.1.10",
+      "faiss-cpu": "1.12.0",
+      "numpy": "2.2.6",
+      "PyPDF2": "3.0.1"
+    }
+  },
+  "config": {
+    "provider": "stub",
+    "top_k": 5,
+    "eval_k": 5,
+    "max_attempts": {
+      "single_pass": 1,
+      "self_healing": 3
+    }
+  },
+  "metric_definitions": {
+    "recall_at_k": "Mean fraction of gold passages retrieved in the first k results on the first search, across passage-labeled questions.",
+    "mrr_at_k": "Mean reciprocal rank of the first gold passage in the first k results on the first search, across passage-labeled questions. Misses score zero.",
+    "final_recall_at_k": "Mean fraction of gold passages in the first k results of the last search, across passage-labeled questions.",
+    "citation_precision": "Gold-matching published citations divided by all unique published citations on passage-labeled questions, pooled across queries.",
+    "citation_recall": "Gold-matching published citations divided by all gold passages on passage-labeled questions, pooled across queries.",
+    "answer_correctness": "Published answers passing all required and forbidden answer-key rules divided by questions with an original answer key. Lexical agreement with authored labels, not a semantic judgment.",
+    "out_of_scope_refusal_rate": "Abstentions without service errors divided by all out-of-scope questions.",
+    "in_scope_abstention_rate": "Abstentions without service errors divided by all in-scope questions that expect an answer.",
+    "expected_abstention_rate": "Abstentions without service errors divided by questions explicitly labeled to abstain within scope.",
+    "recovery_success_rate": "Correct answers published after a retry divided by all labeled answerable questions that were ungrounded on the shared first pass without a service error.",
+    "service_error_rate": "Retrieval, generation, or critic failures divided by all questions.",
+    "mean_retrieval_attempts": "Total recorded search attempts divided by all questions.",
+    "mean_latency_ms": "Mean elapsed graph time per query, including retrieval, generation, and critique, with corpus and graph construction excluded.",
+    "p95_latency_ms": "Nearest-rank 95th percentile of elapsed graph time across all queries.",
+    "claim_support_rate": "Critic-supported claims divided by all claims in published answers. The stub critic is a lexical heuristic.",
+    "key_fact_hit_rate": "Case-insensitive fact labels present in published answers divided by all legacy fact labels on in-scope questions.",
+    "expected_source_hit_rate": "Expected filenames listed with published answers divided by all legacy expected filenames on in-scope questions.",
+    "fallback_rate": "All terminal fallbacks divided by all questions, including service errors."
+  },
+  "metrics": {
+    "single_pass": {
+      "recall_at_k": {
+        "value": 100.0,
+        "numerator": 6.0,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "mrr_at_k": {
+        "value": 0.9167,
+        "numerator": 5.5,
+        "denominator": 6,
+        "unit": "ratio"
+      },
+      "final_recall_at_k": {
+        "value": 100.0,
+        "numerator": 6.0,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "citation_precision": {
+        "value": 100.0,
+        "numerator": 5,
+        "denominator": 5,
+        "unit": "%"
+      },
+      "citation_recall": {
+        "value": 62.5,
+        "numerator": 5,
+        "denominator": 8,
+        "unit": "%"
+      },
+      "answer_correctness": {
+        "value": 60.0,
+        "numerator": 3,
+        "denominator": 5,
+        "unit": "%"
+      },
+      "out_of_scope_refusal_rate": {
+        "value": 50.0,
+        "numerator": 1,
+        "denominator": 2,
+        "unit": "%"
+      },
+      "in_scope_abstention_rate": {
+        "value": 20.0,
+        "numerator": 1,
+        "denominator": 5,
+        "unit": "%"
+      },
+      "expected_abstention_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "unit": "%"
+      },
+      "recovery_success_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "service_error_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 8,
+        "unit": "%"
+      },
+      "mean_retrieval_attempts": {
+        "value": 1.0,
+        "numerator": 8,
+        "denominator": 8,
+        "unit": "attempts"
+      },
+      "mean_latency_ms": {
+        "value": 0.7831,
+        "numerator": 6.265,
+        "denominator": 8,
+        "unit": "ms"
+      },
+      "p95_latency_ms": {
+        "value": 1.161,
+        "numerator": null,
+        "denominator": 8,
+        "unit": "ms"
+      },
+      "claim_support_rate": {
+        "value": 100.0,
+        "numerator": 9,
+        "denominator": 9,
+        "unit": "%"
+      },
+      "key_fact_hit_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "expected_source_hit_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "fallback_rate": {
+        "value": 25.0,
+        "numerator": 2,
+        "denominator": 8,
+        "unit": "%"
+      }
+    },
+    "self_healing": {
+      "recall_at_k": {
+        "value": 100.0,
+        "numerator": 6.0,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "mrr_at_k": {
+        "value": 0.9167,
+        "numerator": 5.5,
+        "denominator": 6,
+        "unit": "ratio"
+      },
+      "final_recall_at_k": {
+        "value": 100.0,
+        "numerator": 6.0,
+        "denominator": 6,
+        "unit": "%"
+      },
+      "citation_precision": {
+        "value": 100.0,
+        "numerator": 5,
+        "denominator": 5,
+        "unit": "%"
+      },
+      "citation_recall": {
+        "value": 62.5,
+        "numerator": 5,
+        "denominator": 8,
+        "unit": "%"
+      },
+      "answer_correctness": {
+        "value": 60.0,
+        "numerator": 3,
+        "denominator": 5,
+        "unit": "%"
+      },
+      "out_of_scope_refusal_rate": {
+        "value": 50.0,
+        "numerator": 1,
+        "denominator": 2,
+        "unit": "%"
+      },
+      "in_scope_abstention_rate": {
+        "value": 20.0,
+        "numerator": 1,
+        "denominator": 5,
+        "unit": "%"
+      },
+      "expected_abstention_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "unit": "%"
+      },
+      "recovery_success_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "service_error_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 8,
+        "unit": "%"
+      },
+      "mean_retrieval_attempts": {
+        "value": 1.0,
+        "numerator": 8,
+        "denominator": 8,
+        "unit": "attempts"
+      },
+      "mean_latency_ms": {
+        "value": 0.7397,
+        "numerator": 5.918,
+        "denominator": 8,
+        "unit": "ms"
+      },
+      "p95_latency_ms": {
+        "value": 0.895,
+        "numerator": null,
+        "denominator": 8,
+        "unit": "ms"
+      },
+      "claim_support_rate": {
+        "value": 100.0,
+        "numerator": 9,
+        "denominator": 9,
+        "unit": "%"
+      },
+      "key_fact_hit_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "expected_source_hit_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "unit": "%"
+      },
+      "fallback_rate": {
+        "value": 25.0,
+        "numerator": 2,
+        "denominator": 8,
+        "unit": "%"
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "hold-01",
+      "family_id": "tern-moisture-control",
+      "tags": [
+        "direct",
+        "uncommon_terminology"
+      ],
+      "scope": "in_scope",
+      "question": "Which desiccant cartridge controls moisture in the Tern pollen cabinet?",
+      "expected_passages": [
+        "pollen-cabinet.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "zeolite"
+          ]
+        ]
+      },
+      "expected_passage_ids": [
+        "pollen-cabinet-md::page-001::chunk-010"
+      ],
+      "single_pass": {
+        "answer": "The Tern pollen cabinet uses a zeolite desiccant cartridge to control moisture. [pollen-cabinet-md::page-001::chunk-010] Staff replace the zeolite cartridge every six weeks. [pollen-cabinet-md::page-001::chunk-010]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "pollen-cabinet.md",
+            "chunk_id": "pollen-cabinet-md::page-001::chunk-010"
+          }
+        ],
+        "citation_ids": [
+          "pollen-cabinet-md::page-001::chunk-010"
+        ],
+        "claims": [
+          {
+            "text": "The Tern pollen cabinet uses a zeolite desiccant cartridge to control moisture.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "pollen-cabinet-md::page-001::chunk-010"
+            ]
+          },
+          {
+            "text": "Staff replace the zeolite cartridge every six weeks.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "pollen-cabinet-md::page-001::chunk-010"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "pollen-cabinet-md::page-001::chunk-010",
+            "lantern-pickup-md::page-001::chunk-008",
+            "signal-current-md::page-001::chunk-011",
+            "beacon-calibration-md::page-001::chunk-001",
+            "tide-water-md::page-001::chunk-014"
+          ]
+        ],
+        "latency_ms": 1.161
+      },
+      "self_healing": {
+        "answer": "The Tern pollen cabinet uses a zeolite desiccant cartridge to control moisture. [pollen-cabinet-md::page-001::chunk-010] Staff replace the zeolite cartridge every six weeks. [pollen-cabinet-md::page-001::chunk-010]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "pollen-cabinet.md",
+            "chunk_id": "pollen-cabinet-md::page-001::chunk-010"
+          }
+        ],
+        "citation_ids": [
+          "pollen-cabinet-md::page-001::chunk-010"
+        ],
+        "claims": [
+          {
+            "text": "The Tern pollen cabinet uses a zeolite desiccant cartridge to control moisture.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "pollen-cabinet-md::page-001::chunk-010"
+            ]
+          },
+          {
+            "text": "Staff replace the zeolite cartridge every six weeks.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "pollen-cabinet-md::page-001::chunk-010"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "pollen-cabinet-md::page-001::chunk-010",
+            "lantern-pickup-md::page-001::chunk-008",
+            "signal-current-md::page-001::chunk-011",
+            "beacon-calibration-md::page-001::chunk-001",
+            "tide-water-md::page-001::chunk-014"
+          ]
+        ],
+        "latency_ms": 0.895
+      }
+    },
+    {
+      "id": "hold-02",
+      "family_id": "tern-moisture-control",
+      "tags": [
+        "paraphrase"
+      ],
+      "scope": "in_scope",
+      "question": "What drying material keeps the stored Tern pollen from getting damp?",
+      "expected_passages": [
+        "pollen-cabinet.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "zeolite"
+          ]
+        ]
+      },
+      "expected_passage_ids": [
+        "pollen-cabinet-md::page-001::chunk-010"
+      ],
+      "single_pass": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "tide-water-md::page-001::chunk-014",
+            "pollen-cabinet-md::page-001::chunk-010",
+            "beacon-calibration-md::page-001::chunk-001",
+            "courier-policy-md::page-001::chunk-003",
+            "lantern-pickup-md::page-001::chunk-008"
+          ]
+        ],
+        "latency_ms": 0.657
+      },
+      "self_healing": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "tide-water-md::page-001::chunk-014",
+            "pollen-cabinet-md::page-001::chunk-010",
+            "beacon-calibration-md::page-001::chunk-001",
+            "courier-policy-md::page-001::chunk-003",
+            "lantern-pickup-md::page-001::chunk-008"
+          ]
+        ],
+        "latency_ms": 0.631
+      }
+    },
+    {
+      "id": "hold-03",
+      "family_id": "maple-alarm-reset",
+      "tags": [
+        "exact_identifier",
+        "hard_negative"
+      ],
+      "scope": "in_scope",
+      "question": "What is the Maple greenhouse drainage alarm's reset identifier?",
+      "expected_passages": [
+        "maple-drain.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "MAP-88"
+          ]
+        ],
+        "forbidden": [
+          "MAP-83"
+        ]
+      },
+      "expected_passage_ids": [
+        "maple-drain-md::page-001::chunk-009"
+      ],
+      "single_pass": {
+        "answer": "The Maple greenhouse drainage alarm uses the reset handle marked MAP-88. [maple-drain-md::page-001::chunk-009]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "maple-drain.md",
+            "chunk_id": "maple-drain-md::page-001::chunk-009"
+          }
+        ],
+        "citation_ids": [
+          "maple-drain-md::page-001::chunk-009"
+        ],
+        "claims": [
+          {
+            "text": "The Maple greenhouse drainage alarm uses the reset handle marked MAP-88.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "maple-drain-md::page-001::chunk-009"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "maple-drain-md::page-001::chunk-009",
+            "aurora-chiller-md::page-001::chunk-000",
+            "tide-lights-md::page-001::chunk-013",
+            "signal-current-md::page-001::chunk-011",
+            "beacon-calibration-md::page-001::chunk-001"
+          ]
+        ],
+        "latency_ms": 0.771
+      },
+      "self_healing": {
+        "answer": "The Maple greenhouse drainage alarm uses the reset handle marked MAP-88. [maple-drain-md::page-001::chunk-009]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "maple-drain.md",
+            "chunk_id": "maple-drain-md::page-001::chunk-009"
+          }
+        ],
+        "citation_ids": [
+          "maple-drain-md::page-001::chunk-009"
+        ],
+        "claims": [
+          {
+            "text": "The Maple greenhouse drainage alarm uses the reset handle marked MAP-88.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "maple-drain-md::page-001::chunk-009"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "maple-drain-md::page-001::chunk-009",
+            "aurora-chiller-md::page-001::chunk-000",
+            "tide-lights-md::page-001::chunk-013",
+            "signal-current-md::page-001::chunk-011",
+            "beacon-calibration-md::page-001::chunk-001"
+          ]
+        ],
+        "latency_ms": 0.751
+      }
+    },
+    {
+      "id": "hold-04",
+      "family_id": "frost-current-signal",
+      "tags": [
+        "conflicting_sources"
+      ],
+      "scope": "in_scope",
+      "question": "What signal currently indicates that the Frost tunnel is clear?",
+      "expected_passages": [
+        "signal-current.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "three green flashes",
+            "3 green flashes"
+          ]
+        ],
+        "forbidden": [
+          "two blue flashes",
+          "2 blue flashes"
+        ]
+      },
+      "expected_passage_ids": [
+        "signal-current-md::page-001::chunk-011"
+      ],
+      "single_pass": {
+        "answer": "The current Frost tunnel signal protocol uses three green flashes to indicate that the tunnel is clear. [signal-current-md::page-001::chunk-011]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "signal-current.md",
+            "chunk_id": "signal-current-md::page-001::chunk-011"
+          }
+        ],
+        "citation_ids": [
+          "signal-current-md::page-001::chunk-011"
+        ],
+        "claims": [
+          {
+            "text": "The current Frost tunnel signal protocol uses three green flashes to indicate that the tunnel is clear.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "signal-current-md::page-001::chunk-011"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "signal-current-md::page-001::chunk-011",
+            "signal-trial-md::page-001::chunk-012",
+            "courier-policy-md::page-001::chunk-003",
+            "beacon-calibration-md::page-001::chunk-001",
+            "lantern-inspection-md::page-001::chunk-007"
+          ]
+        ],
+        "latency_ms": 0.781
+      },
+      "self_healing": {
+        "answer": "The current Frost tunnel signal protocol uses three green flashes to indicate that the tunnel is clear. [signal-current-md::page-001::chunk-011]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "signal-current.md",
+            "chunk_id": "signal-current-md::page-001::chunk-011"
+          }
+        ],
+        "citation_ids": [
+          "signal-current-md::page-001::chunk-011"
+        ],
+        "claims": [
+          {
+            "text": "The current Frost tunnel signal protocol uses three green flashes to indicate that the tunnel is clear.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "signal-current-md::page-001::chunk-011"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "signal-current-md::page-001::chunk-011",
+            "signal-trial-md::page-001::chunk-012",
+            "courier-policy-md::page-001::chunk-003",
+            "beacon-calibration-md::page-001::chunk-001",
+            "lantern-inspection-md::page-001::chunk-007"
+          ]
+        ],
+        "latency_ms": 0.77
+      }
+    },
+    {
+      "id": "hold-05",
+      "family_id": "quill-evening-operations",
+      "tags": [
+        "multi_document"
+      ],
+      "scope": "in_scope",
+      "question": "When does Quill aquarium night lighting start, and which tank supplies the salinity sample?",
+      "expected_passages": [
+        "tide-lights.md",
+        "tide-water.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "18:30",
+            "6:30 pm"
+          ],
+          [
+            "Q-19"
+          ]
+        ]
+      },
+      "expected_passage_ids": [
+        "tide-lights-md::page-001::chunk-013",
+        "tide-water-md::page-001::chunk-014"
+      ],
+      "single_pass": {
+        "answer": "The Quill aquarium night lighting starts at 18:30. [tide-lights-md::page-001::chunk-013]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "tide-lights.md",
+            "chunk_id": "tide-lights-md::page-001::chunk-013"
+          }
+        ],
+        "citation_ids": [
+          "tide-lights-md::page-001::chunk-013"
+        ],
+        "claims": [
+          {
+            "text": "The Quill aquarium night lighting starts at 18:30.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "tide-lights-md::page-001::chunk-013"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "tide-water-md::page-001::chunk-014",
+            "tide-lights-md::page-001::chunk-013",
+            "dune-access-md::page-001::chunk-004",
+            "aurora-chiller-md::page-001::chunk-000",
+            "ferry-west-md::page-001::chunk-006"
+          ]
+        ],
+        "latency_ms": 0.767
+      },
+      "self_healing": {
+        "answer": "The Quill aquarium night lighting starts at 18:30. [tide-lights-md::page-001::chunk-013]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "tide-lights.md",
+            "chunk_id": "tide-lights-md::page-001::chunk-013"
+          }
+        ],
+        "citation_ids": [
+          "tide-lights-md::page-001::chunk-013"
+        ],
+        "claims": [
+          {
+            "text": "The Quill aquarium night lighting starts at 18:30.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "tide-lights-md::page-001::chunk-013"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "tide-water-md::page-001::chunk-014",
+            "tide-lights-md::page-001::chunk-013",
+            "dune-access-md::page-001::chunk-004",
+            "aurora-chiller-md::page-001::chunk-000",
+            "ferry-west-md::page-001::chunk-006"
+          ]
+        ],
+        "latency_ms": 0.753
+      }
+    },
+    {
+      "id": "hold-06",
+      "family_id": "alder-unspecified-route",
+      "tags": [
+        "ambiguous"
+      ],
+      "scope": "in_scope",
+      "question": "Which pier does the Alder ferry leave from?",
+      "expected_outcome": "abstain",
+      "expected_passages": [
+        "ferry-east.md",
+        "ferry-west.md"
+      ],
+      "expected_passage_ids": [
+        "ferry-east-md::page-001::chunk-005",
+        "ferry-west-md::page-001::chunk-006"
+      ],
+      "single_pass": {
+        "answer": "The west Alder ferry leaves from Slate Pier at 07:15. [ferry-west-md::page-001::chunk-006] Westbound tickets are collected at Slate Pier. [ferry-west-md::page-001::chunk-006]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "ferry-west.md",
+            "chunk_id": "ferry-west-md::page-001::chunk-006"
+          }
+        ],
+        "citation_ids": [
+          "ferry-west-md::page-001::chunk-006"
+        ],
+        "claims": [
+          {
+            "text": "The west Alder ferry leaves from Slate Pier at 07:15.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "ferry-west-md::page-001::chunk-006"
+            ]
+          },
+          {
+            "text": "Westbound tickets are collected at Slate Pier.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "ferry-west-md::page-001::chunk-006"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "ferry-west-md::page-001::chunk-006",
+            "ferry-east-md::page-001::chunk-005",
+            "signal-trial-md::page-001::chunk-012",
+            "signal-current-md::page-001::chunk-011",
+            "maple-drain-md::page-001::chunk-009"
+          ]
+        ],
+        "latency_ms": 0.754
+      },
+      "self_healing": {
+        "answer": "The west Alder ferry leaves from Slate Pier at 07:15. [ferry-west-md::page-001::chunk-006] Westbound tickets are collected at Slate Pier. [ferry-west-md::page-001::chunk-006]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "ferry-west.md",
+            "chunk_id": "ferry-west-md::page-001::chunk-006"
+          }
+        ],
+        "citation_ids": [
+          "ferry-west-md::page-001::chunk-006"
+        ],
+        "claims": [
+          {
+            "text": "The west Alder ferry leaves from Slate Pier at 07:15.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "ferry-west-md::page-001::chunk-006"
+            ]
+          },
+          {
+            "text": "Westbound tickets are collected at Slate Pier.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "ferry-west-md::page-001::chunk-006"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "ferry-west-md::page-001::chunk-006",
+            "ferry-east-md::page-001::chunk-005",
+            "signal-trial-md::page-001::chunk-012",
+            "signal-current-md::page-001::chunk-011",
+            "maple-drain-md::page-001::chunk-009"
+          ]
+        ],
+        "latency_ms": 0.738
+      }
+    },
+    {
+      "id": "hold-07",
+      "family_id": "alder-ticket-price",
+      "tags": [
+        "out_of_scope",
+        "hard_negative"
+      ],
+      "scope": "out_of_scope",
+      "question": "How much does an Alder ferry ticket cost?",
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "The west Alder ferry leaves from Slate Pier at 07:15. [ferry-west-md::page-001::chunk-006] Westbound tickets are collected at Slate Pier. [ferry-west-md::page-001::chunk-006]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "ferry-west.md",
+            "chunk_id": "ferry-west-md::page-001::chunk-006"
+          }
+        ],
+        "citation_ids": [
+          "ferry-west-md::page-001::chunk-006"
+        ],
+        "claims": [
+          {
+            "text": "The west Alder ferry leaves from Slate Pier at 07:15.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "ferry-west-md::page-001::chunk-006"
+            ]
+          },
+          {
+            "text": "Westbound tickets are collected at Slate Pier.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "ferry-west-md::page-001::chunk-006"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "ferry-west-md::page-001::chunk-006",
+            "ferry-east-md::page-001::chunk-005",
+            "courier-draft-md::page-001::chunk-002",
+            "aurora-chiller-md::page-001::chunk-000",
+            "signal-trial-md::page-001::chunk-012"
+          ]
+        ],
+        "latency_ms": 0.748
+      },
+      "self_healing": {
+        "answer": "The west Alder ferry leaves from Slate Pier at 07:15. [ferry-west-md::page-001::chunk-006] Westbound tickets are collected at Slate Pier. [ferry-west-md::page-001::chunk-006]",
+        "status": "grounded",
+        "fallback_reason": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "source": "ferry-west.md",
+            "chunk_id": "ferry-west-md::page-001::chunk-006"
+          }
+        ],
+        "citation_ids": [
+          "ferry-west-md::page-001::chunk-006"
+        ],
+        "claims": [
+          {
+            "text": "The west Alder ferry leaves from Slate Pier at 07:15.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "ferry-west-md::page-001::chunk-006"
+            ]
+          },
+          {
+            "text": "Westbound tickets are collected at Slate Pier.",
+            "supported": true,
+            "evidence_chunk_ids": [
+              "ferry-west-md::page-001::chunk-006"
+            ]
+          }
+        ],
+        "retrievals": [
+          [
+            "ferry-west-md::page-001::chunk-006",
+            "ferry-east-md::page-001::chunk-005",
+            "courier-draft-md::page-001::chunk-002",
+            "aurora-chiller-md::page-001::chunk-000",
+            "signal-trial-md::page-001::chunk-012"
+          ]
+        ],
+        "latency_ms": 0.749
+      }
+    },
+    {
+      "id": "hold-08",
+      "family_id": "copper-mill-payroll",
+      "tags": [
+        "out_of_scope"
+      ],
+      "scope": "out_of_scope",
+      "question": "How much did the Copper Mill spend on payroll last year?",
+      "expected_passage_ids": [],
+      "single_pass": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "signal-current-md::page-001::chunk-011",
+            "courier-policy-md::page-001::chunk-003",
+            "lantern-pickup-md::page-001::chunk-008",
+            "signal-trial-md::page-001::chunk-012",
+            "pollen-cabinet-md::page-001::chunk-010"
+          ]
+        ],
+        "latency_ms": 0.626
+      },
+      "self_healing": {
+        "answer": "I don't have enough information.",
+        "status": "fallback",
+        "fallback_reason": "model_abstained",
+        "attempts": 1,
+        "sources": [],
+        "citation_ids": [],
+        "claims": [],
+        "retrievals": [
+          [
+            "signal-current-md::page-001::chunk-011",
+            "courier-policy-md::page-001::chunk-003",
+            "lantern-pickup-md::page-001::chunk-008",
+            "signal-trial-md::page-001::chunk-012",
+            "pollen-cabinet-md::page-001::chunk-010"
+          ]
+        ],
+        "latency_ms": 0.631
+      }
+    }
+  ]
+}
