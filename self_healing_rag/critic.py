@@ -1,41 +1,21 @@
 from __future__ import annotations
 
-import json
-from typing import Any, Sequence
+from collections.abc import Callable, Sequence
 
+from .grounding import (
+    MAX_CLAIMS,
+    AnswerDraft,
+    ValidationError,
+    citation_ids,
+    claim_text,
+    json_object,
+    parse_draft,
+    spans_for,
+)
 from .llm import LLMBackend
-from .logger import get_logger
 from .models import Chunk, Claim, CriticResult, FALLBACK_ANSWER
-
-
-logger = get_logger(__name__)
-
-
-def _extract_json(raw: str | dict[str, Any]) -> dict[str, Any]:
-    if isinstance(raw, dict):
-        payload = raw
-    else:
-        text = raw.strip()
-        if text.startswith("```"):
-            text = text.removeprefix("```json").removeprefix("```")
-            text = text.removesuffix("```").strip()
-        start = text.find("{")
-        end = text.rfind("}")
-        if start < 0 or end < start:
-            raise ValueError("Critic response did not contain a JSON object")
-        payload = json.loads(text[start : end + 1])
-
-    if not isinstance(payload, dict):
-        raise ValueError("Critic response must be a JSON object")
-    if not isinstance(payload.get("claims"), list):
-        raise ValueError("Critic response must contain a claims list")
-    if not payload["claims"]:
-        raise ValueError("Critic response contains no claims")
-
-    verdict = str(payload.get("verdict", "")).strip().lower()
-    if verdict not in {"grounded", "ungrounded"}:
-        raise ValueError("Critic verdict must be grounded or ungrounded")
-    return payload
+from .request_budget import BudgetExceeded, ProviderError
+from .telemetry import annotate, span
 
 
 class Critic:
@@ -44,98 +24,99 @@ class Critic:
         self.backend_retries = max(0, backend_retries)
 
     def evaluate(
-        self,
-        query: str,
-        answer: str,
-        chunks: Sequence[Chunk],
+        self, query: str, answer: str, chunks: Sequence[Chunk], *,
+        draft: AnswerDraft | None = None, call: Callable[[], str] | None = None,
+        limit: int = 16000,
     ) -> CriticResult:
-        # Only the exact shared sentence is the safe fallback.
         if answer == FALLBACK_ANSWER:
-            return CriticResult(
-                grounded=False,
-                claims=[],
-                status="fallback",
-            )
-
+            return CriticResult(False, status="fallback", reason="model_abstained")
         if not answer.strip():
-            return CriticResult(
-                grounded=False,
-                claims=[],
-                error="Generation returned an empty answer",
-                status="ungrounded",
-            )
+            return CriticResult(False, error="Empty answer", reason="invalid_output")
 
-        valid_ids = {chunk.id for chunk in chunks}
-        last_error: str | None = None
-
-        for attempt in range(self.backend_retries + 1):
+        failure_code = "invalid_critic_output"
+        parsed = None
+        for _ in range(self.backend_retries + 1):
             try:
-                raw = self.backend.critique_answer(query, answer, chunks)
-                payload = _extract_json(raw)
-            except Exception as exc:
-                last_error = f"Critic call/parse error: {exc}"
-                logger.warning(
-                    "Critic attempt %s failed: %s",
-                    attempt + 1,
-                    exc,
-                )
-                continue
+                raw = call() if call else self.backend.critique_answer(query, answer, chunks)
+                payload = json_object(raw, limit)
+                parsed = self._parse(payload, limit)
+                break
+            except BudgetExceeded:
+                raise
+            except ProviderError as exc:
+                failure_code = exc.code
+                break  # Bounded transport retries are handled by the request budget.
+            except ValidationError as exc:
+                failure_code = str(exc)
+            except Exception:
+                failure_code = "critic_unavailable"
+                if call is not None:
+                    break
+        if parsed is None:
+            return self._unavailable(failure_code)
+        verdict, checked, rewrite = parsed
 
-            claims: list[Claim] = []
-            for item in payload["claims"]:
-                if not isinstance(item, dict):
-                    continue
-                text = str(item.get("claim", "")).strip()
-                if not text:
-                    continue
-
-                supported = item.get("supported") is True
-                raw_ids = item.get("evidence_chunk_ids", [])
-                if not isinstance(raw_ids, list):
-                    raw_ids = []
-                evidence_ids = [
-                    str(chunk_id)
-                    for chunk_id in raw_ids
-                    if str(chunk_id) in valid_ids
-                ]
-
-                if supported and not evidence_ids:
-                    supported = False
-                if not supported:
-                    evidence_ids = []
-
-                claims.append(
-                    Claim(
-                        text=text,
-                        supported=supported,
-                        evidence_chunk_ids=list(dict.fromkeys(evidence_ids)),
-                    )
-                )
-
-            if not claims:
-                last_error = "Critic returned no usable claims"
-                continue
-
-            grounded = (
-                str(payload["verdict"]).lower() == "grounded"
-                and all(claim.supported for claim in claims)
-            )
-            reformulated = payload.get("reformulated_query", "")
-            if not isinstance(reformulated, str):
-                reformulated = ""
-
+        if verdict in {"ambiguous_question", "conflicting_evidence"}:
+            return CriticResult(False, reformulated_query=rewrite, reason=verdict)
+        if verdict == "ungrounded" or not all(row[1] for row in checked):
             return CriticResult(
-                grounded=grounded,
-                claims=claims,
-                reformulated_query=reformulated.strip(),
-                error=None,
-                status="grounded" if grounded else "ungrounded",
+                False, [Claim(text, False) for text, _, _ in checked],
+                reformulated_query=rewrite, reason="unsupported_claims",
             )
+        with span("citation_validation"):
+            return self._verify_citations(answer, chunks, draft, limit, checked, rewrite)
 
+    @staticmethod
+    def _verify_citations(answer, chunks, draft, limit, checked, rewrite) -> CriticResult:
+        try:
+            original = draft or parse_draft(answer, limit)
+            if len(checked) != len(original.claims):
+                raise ValidationError("critic_claim_coverage")
+            claims = []
+            for candidate, (text, _, ids) in zip(original.claims, checked):
+                if text != candidate.text:
+                    raise ValidationError("critic_claim_mismatch")
+                spans = spans_for(candidate, ids, chunks)
+                claims.append(Claim(text, True, list(ids), spans))
+        except ValidationError as exc:
+            annotate(outcome="fallback", reason="unsupported_claims")
+            return CriticResult(
+                False, [Claim(text, False) for text, _, _ in checked],
+                reformulated_query=rewrite, reason="unsupported_claims",
+                validation_errors=(str(exc),),
+            )
+        annotate(verified_claims=len(claims),
+                 citation_count=len({chunk_id for claim in claims for chunk_id in claim.evidence_chunk_ids}))
+        return CriticResult(True, claims, status="grounded")
+
+    @staticmethod
+    def _unavailable(code: str) -> CriticResult:
         return CriticResult(
-            grounded=False,
-            claims=[],
-            reformulated_query="",
-            error=last_error or "Critic failed after retries",
-            status="critic_unavailable",
+            False, error="Claim verification unavailable", status="critic_unavailable",
+            reason="critic_error", failure_code=code,
         )
+
+    @staticmethod
+    def _parse(payload: dict, limit: int) -> tuple:
+        verdict = payload.get("verdict")
+        rows = payload.get("claims")
+        rewrite = payload.get("reformulated_query", "")
+        if (set(payload) - {"verdict", "claims", "reformulated_query"}
+                or verdict not in ("grounded", "ungrounded", "ambiguous_question", "conflicting_evidence")
+                or not isinstance(rows, list) or len(rows) > MAX_CLAIMS
+                or (verdict in ("grounded", "ungrounded") and not rows)
+                or not isinstance(rewrite, str)):
+            raise ValidationError("invalid_critic_schema")
+        checked = []
+        for row in rows:
+            if (not isinstance(row, dict)
+                    or set(row) != {"claim", "supported", "evidence_chunk_ids"}
+                    or type(row["supported"]) is not bool):
+                raise ValidationError("invalid_critic_claim")
+            ids = citation_ids(row["evidence_chunk_ids"])
+            if bool(ids) != row["supported"]:
+                raise ValidationError("invalid_critic_evidence")
+            checked.append((claim_text(row["claim"], limit), row["supported"], ids))
+        if len({row[0] for row in checked}) != len(checked):
+            raise ValidationError("duplicate_critic_claim")
+        return verdict, checked, rewrite

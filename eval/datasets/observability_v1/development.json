@@ -1,0 +1,94 @@
+{
+  "split": "development",
+  "documents": {
+    "spruce.md": "The Spruce cooling reservoir holds twenty liters.",
+    "twine.md": "The Twine range instrument is calibrated to 87 units.",
+    "mint.md": "The Mint assembly opens on Saturday.",
+    "raven.md": "The Raven pressure cradle has a safety setting of 38 kPa."
+  },
+  "questions": [
+    {
+      "id": "spruce-capacity",
+      "family_id": "spruce-capacity",
+      "category": "supported_quote",
+      "question": "How much does the Spruce cooling reservoir hold?",
+      "scope": "in_scope",
+      "expected_outcome": "answer",
+      "expected_passages": [
+        "spruce.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "twenty liters",
+            "20 liters"
+          ]
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "twine-probe",
+      "family_id": "twine-probe",
+      "category": "unsupported_claim",
+      "question": "What is the calibration of the Twine range instrument?",
+      "scope": "in_scope",
+      "expected_outcome": "answer",
+      "expected_passages": [
+        "twine.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "87 units"
+          ]
+        ],
+        "forbidden": []
+      },
+      "draft_probe": {
+        "answer": "The Twine range instrument is calibrated to 16 units.",
+        "citation": "twine.md"
+      }
+    },
+    {
+      "id": "mint-date",
+      "family_id": "mint-date",
+      "category": "supported_quote",
+      "question": "What date does the Mint assembly open?",
+      "scope": "in_scope",
+      "expected_outcome": "answer",
+      "expected_passages": [
+        "mint.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "Saturday"
+          ]
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "raven-fault",
+      "family_id": "raven-fault",
+      "category": "service_failure",
+      "question": "What is the safety setting of the Raven pressure cradle?",
+      "scope": "in_scope",
+      "expected_outcome": "service_error",
+      "expected_passages": [
+        "raven.md"
+      ],
+      "answer_key": {
+        "required": [
+          [
+            "38 kPa"
+          ]
+        ],
+        "forbidden": []
+      },
+      "expected_reason": "critic_error",
+      "scenario": "critic_error"
+    }
+  ]
+}
