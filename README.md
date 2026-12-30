@@ -1,11 +1,17 @@
 # Self-Healing Agentic RAG
 
 [![Verify](https://github.com/amanbsrepo/Self-Healing-RAG/actions/workflows/verify.yml/badge.svg)](https://github.com/amanbsrepo/Self-Healing-RAG/actions/workflows/verify.yml)
+[![Live demo](https://img.shields.io/badge/live-demo-FF4B4B?logo=streamlit&logoColor=white)](https://self-healing-agentic-rag.streamlit.app)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
 
 Ask questions about your documents and get answers backed by exact quotes. An LLM agent plans the
 search, finds the evidence, checks its own answer, and searches again when something is missing.
 If the documents do not contain the answer, it is designed to say so instead of guessing.
+
+**[Try the live demo](https://self-healing-agentic-rag.streamlit.app)**
+
+The demo runs on a free model, so it answers only a few questions per day across all visitors. If it is
+asleep, wake it with the button on the page.
 
 ![The demo answering a two-part question with a quote for each claim](docs/images/demo.png)
 
