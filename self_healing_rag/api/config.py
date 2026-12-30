@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from ..config import PROJECT_ROOT, RETRIEVAL_MODES, Settings
+from ..llm_agent.client import LLMSettings
 
 
 WORKFLOWS = ("direct", "routed", "agentic")
@@ -65,6 +66,8 @@ class APISettings:
     workflows: tuple[str, ...] = WORKFLOWS
     allowed_hosts: tuple[str, ...] = DEFAULT_HOSTS
     cors_origins: tuple[str, ...] = ()
+    llm: LLMSettings | None = None
+    llm_daily_limit: int = 200
 
     def __post_init__(self):
         if not self.host or any(character.isspace() for character in self.host):
@@ -82,6 +85,7 @@ class APISettings:
         for key, lower, upper in (
             ("port", 1, 65535), ("max_request_bytes", 1024, 2 * 1024 * 1024), ("max_concurrent", 1, 16),
             ("max_question_chars", 1, 20000), ("max_top_k", 1, 50), ("max_model_calls", 1, 100),
+            ("llm_daily_limit", 1, 100_000),
         ):
             value = getattr(self, key)
             if type(value) is not int or not lower <= value <= upper:
@@ -103,7 +107,11 @@ class APISettings:
 
     @classmethod
     def from_env(cls) -> APISettings:
+        llm = LLMSettings.from_env() if _bool("API_LLM_ENABLED", False) else None
+        if llm is None and _bool("API_LLM_ENABLED", False):
+            raise ValueError("API_LLM_ENABLED requires OPENROUTER_API_KEY")
         return cls(
+            llm=llm, llm_daily_limit=int(os.getenv("API_LLM_DAILY_LIMIT", "200")),
             host=os.getenv("API_HOST", "127.0.0.1"),
             port=int(os.getenv("API_PORT", "8000")),
             demo_mode=_bool("API_DEMO_MODE", True),
@@ -118,7 +126,7 @@ class APISettings:
             allow_ingestion=_bool("API_ALLOW_INGESTION", False),
             max_request_bytes=int(os.getenv("API_MAX_REQUEST_BYTES", "65536")),
             max_concurrent=int(os.getenv("API_MAX_CONCURRENT_REQUESTS", "4")),
-            request_timeout=float(os.getenv("API_REQUEST_TIMEOUT", "15")),
+            request_timeout=float(os.getenv("API_REQUEST_TIMEOUT", "60" if llm else "15")),
             max_question_chars=int(os.getenv("API_MAX_QUESTION_CHARS", "2000")),
             max_top_k=int(os.getenv("API_MAX_TOP_K", "10")),
             max_model_calls=int(os.getenv("API_MAX_MODEL_CALLS", "12")),

@@ -17,6 +17,7 @@ from .services import APIProblem, deadline_error, overloaded
 
 QUERY = "/api/v1/query"
 UPLOAD = "/api/v1/documents"
+AGENT = "/api/v1/agent"
 
 
 def error_response(problem: APIProblem, request_id: str) -> JSONResponse:
@@ -71,7 +72,7 @@ class SafeIngress:
         try:
             if not self._valid_host(headers.get("host", "")):
                 raise APIProblem(400, "invalid_host", "The Host header is not allowed.")
-            protected_path = scope["path"] in {QUERY, UPLOAD}
+            protected_path = scope["path"] in {QUERY, UPLOAD, AGENT}
             if protected_path and scope["method"] == "POST":
                 if scope["path"] == UPLOAD and not self.config.allow_ingestion:
                     raise APIProblem(404, "not_found", "This operation is unavailable.")

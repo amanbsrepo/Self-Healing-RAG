@@ -8,6 +8,7 @@ import os
 from base64 import b64decode
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from datetime import date
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path, PurePosixPath
@@ -21,6 +22,7 @@ from ..ingestion import DocumentRejected, IngestedDocument, Upload, normalize_fi
 from ..local_models import close_model_worker
 from ..models import FALLBACK_ANSWER, PipelineResult
 from ..pipeline import RAGPipeline
+from ..llm_agent import AgentAnswer, ChatClient, RAGAgent
 from ..runtime import Runtime, build_runtime
 from .config import APISettings
 from .schemas import DocumentRequest, DocumentResponse, EvidenceLocation, Performance, PublicCitation, QueryRequest
@@ -95,6 +97,9 @@ class Corpus:
         self._update = Lock()
         self._runtime_lock = Lock()
         self._pipeline = lru_cache(maxsize=32)(self._compile_pipeline)
+        self._client = ChatClient(config.llm) if config.llm else None
+        self._agent = lru_cache(maxsize=1)(self._compile_agent)
+        self._agent_day, self._agent_used = date.today(), 0
 
     def initialize(self) -> None:
         if not self.config.demo_mode:
@@ -147,6 +152,25 @@ class Corpus:
             raise deadline_error()
         return pipeline.run(question, deadline=deadline)
 
+    def _compile_agent(self, snapshot_id: str) -> RAGAgent:
+        assert self._client is not None and self.runtime is not None
+        return RAGAgent(self._client, self.runtime.retriever.pin("hybrid"))
+
+    def ask_agent(self, question: str, deadline: float) -> AgentAnswer:
+        if self._client is None:
+            raise APIProblem(404, "not_found", "The LLM agent is disabled on this server.")
+        with self._runtime_lock:
+            if not self.ready:
+                raise APIProblem(503, "not_ready", "The authorized corpus is not ready.")
+            if self._agent_day != date.today():
+                self._agent_day, self._agent_used = date.today(), 0
+            if self._agent_used >= self.config.llm_daily_limit:
+                raise APIProblem(429, "daily_limit", "The daily LLM question limit has been reached.")
+            self._agent_used += 1
+            agent = self._agent(self.runtime.retriever.snapshot.snapshot_id)
+        # Leave time to return the finished result before the HTTP deadline.
+        return agent.run(question, deadline=deadline - 1)
+
     def ingest(self, command: DocumentRequest, request_id: str, deadline: float) -> DocumentResponse:
         if not self.config.allow_ingestion or self.config.demo_mode:
             raise APIProblem(404, "not_found", "This operation is unavailable.")
@@ -179,6 +203,7 @@ class Corpus:
                     self._documents = batch.documents
                     self.runtime = candidate
                     self._pipeline.cache_clear()
+                    self._agent.cache_clear()
             return DocumentResponse(status=result.status, document_id=result.document_id, request_id=request_id)
         finally:
             self._update.release()

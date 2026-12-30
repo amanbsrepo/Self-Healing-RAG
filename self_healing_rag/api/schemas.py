@@ -71,6 +71,38 @@ class QueryResponse(BaseModel):
     clarification: str | None = None
 
 
+class AgentRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question: Annotated[str, Field(strict=True, min_length=1, max_length=1000)]
+
+
+class AgentEvidence(BaseModel):
+    source: str
+    quote: str
+
+
+class AgentClaim(BaseModel):
+    text: str
+    evidence: list[AgentEvidence]
+
+
+class AgentResponse(BaseModel):
+    status: Literal["answered", "partial", "abstained", "rejected", "error"]
+    answer: str
+    claims: list[AgentClaim]
+    plan: list[str]
+    unanswered: list[str]
+    attempts: int
+    tool_calls: int
+    llm_calls: int
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float | None
+    latency_ms: float
+    error: str | None
+    request_id: str
+
+
 class ErrorResponse(BaseModel):
     status: Literal["error"] = "error"
     code: str
@@ -99,3 +131,4 @@ class Capabilities(BaseModel):
     protected_ingestion: bool
     embedding_backend: Literal["hashing", "sentence_transformers"]
     reranking_enabled: bool
+    llm_agent_enabled: bool = False

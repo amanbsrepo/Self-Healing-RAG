@@ -19,6 +19,9 @@ services:
       API_AUTH_MODE: "none"
       API_EMBEDDING_BACKEND: hashing
       API_LOCAL_TELEMETRY: "false"
+      API_LLM_ENABLED: ${API_LLM_ENABLED:-false}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      RAG_LLM_MODEL: ${RAG_LLM_MODEL:-openai/gpt-4o-mini}
     volumes:
       - rag-data:/var/lib/rag
 volumes:

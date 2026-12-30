@@ -18,7 +18,8 @@ from starlette.staticfiles import StaticFiles
 
 from ..logger import get_logger
 from .config import APISettings
-from .http import QUERY, UPLOAD, SafeIngress, error_response
+from .http import AGENT, QUERY, UPLOAD, SafeIngress, error_response
+from .schemas import AgentRequest, AgentResponse
 from .schemas import Capabilities, DocumentRequest, DocumentResponse, ErrorResponse, Health, QueryRequest, QueryResponse, Readiness
 from .services import APIProblem, Corpus, WorkPool, serialize_query
 
@@ -115,6 +116,7 @@ def create_app(settings: APISettings | None = None) -> FastAPI:
             request_timeout_seconds=config.request_timeout, protected_queries=config.auth_mode == "token",
             protected_ingestion=config.allow_ingestion,
             embedding_backend=config.embedding_backend, reranking_enabled=config.reranker_enabled,
+            llm_agent_enabled=config.llm is not None,
         )
 
     # SafeIngress enforces bearer authentication before reading the body.
@@ -132,6 +134,25 @@ def create_app(settings: APISettings | None = None) -> FastAPI:
             result, workflow, request.state.request_id, (monotonic() - request.state.started) * 1000, wait,
         )
         return JSONResponse(output.model_dump(mode="json"), status_code=status)
+
+    if config.llm is not None:
+        @app.post(AGENT, response_model=AgentResponse, dependencies=bearer,
+                  responses={**_ERRORS, 502: {"model": AgentResponse}})
+        async def ask_agent(command: AgentRequest, request: Request, corpus: CorpusDep, pool: PoolDep):
+            """Plan, search with tool calls, answer with quotes, and verify using a hosted LLM."""
+            result, _ = await pool.run(
+                request.state.deadline, corpus.ask_agent, command.question, request.state.deadline,
+            )
+            output = AgentResponse(
+                **{name: getattr(result, name) for name in AgentResponse.model_fields
+                   if name not in {"claims", "request_id"}},
+                claims=[{"text": claim.text, "evidence": [
+                    {"source": item.source, "quote": item.quote} for item in claim.evidence
+                ]} for claim in result.claims],
+                request_id=request.state.request_id,
+            )
+            status = {"error": 502, "rejected": 422}.get(result.status, 200)
+            return JSONResponse(output.model_dump(mode="json"), status_code=status)
 
     if config.allow_ingestion:
         @app.post(UPLOAD, response_model=DocumentResponse, status_code=201,
