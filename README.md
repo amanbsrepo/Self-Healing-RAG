@@ -50,15 +50,15 @@ cited both sources. This is a real answer from the held-out evaluation.
 ## Architecture
 
 ```mermaid
-flowchart TD
-    U["User: Streamlit demo or REST API"] --> P["1. Plan<br/>LLM splits the question"]
-    P --> R["2. Research<br/>LLM calls search_documents"]
-    R <--> S[("Document index<br/>BM25 + FAISS")]
-    R --> A["3. Answer<br/>LLM writes claims with exact quotes"]
-    A --> V{"4. Verify<br/>Quote in the text?<br/>Quote supports the claim?"}
-    V -->|Everything supported| F["Answer with sources"]
-    V -->|Something missing or unsupported| R
-    V -->|No attempts left| X["Partial answer, or<br/>I don't have enough information"]
+flowchart LR
+    Q["Question"] --> P["1. Plan"]
+    P --> R["2. Research"]
+    R <--> S[("BM25 + FAISS<br/>index")]
+    R --> A["3. Answer"]
+    A --> V{"4. Verify"}
+    V -->|Gap or unsupported claim| R
+    V -->|All supported| F["Answer<br/>with sources"]
+    V -->|No attempts left| X["Partial answer<br/>or safe refusal"]
 ```
 
 1. **Plan.** The LLM breaks the question into self-contained parts.
