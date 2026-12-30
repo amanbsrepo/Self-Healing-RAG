@@ -50,15 +50,14 @@ cited both sources. This is a real answer from the held-out evaluation.
 ## Architecture
 
 ```mermaid
-flowchart LR
-    Q["Question"] --> P["1. Plan"]
-    P --> R["2. Research"]
-    R <--> S[("BM25 + FAISS<br/>index")]
-    R --> A["3. Answer"]
-    A --> V{"4. Verify"}
-    V -->|Gap or unsupported claim| R
-    V -->|All supported| F["Answer<br/>with sources"]
-    V -->|No attempts left| X["Partial answer<br/>or safe refusal"]
+flowchart TD
+    P["1. Plan the question"] --> R["2. Research"]
+    R <--> S[("BM25 + FAISS")]
+    R --> A["3. Answer with quotes"]
+    A --> V["4. Verify every claim"]
+    V -->|Gap found| R
+    V -->|All supported| F["Answer with sources"]
+    V -->|No attempts left| X["Partial or safe refusal"]
 ```
 
 1. **Plan.** The LLM breaks the question into self-contained parts.
