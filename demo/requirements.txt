@@ -1,0 +1,9 @@
+# Lightweight set for the hosted demo. It skips PyTorch and the local neural models.
+streamlit>=1.40,<2
+langgraph>=1.0,<2
+langsmith>=0.4
+faiss-cpu>=1.8
+numpy>=1.26
+httpx>=0.27
+python-dotenv>=1.0
+PyPDF2>=3.0
