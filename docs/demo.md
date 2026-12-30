@@ -1,6 +1,8 @@
-# Local demo walkthrough
+# Offline demo walkthrough
 
-Use Python 3.11 with the [project environment](../README.md#quickstart) active.
+This guide covers the offline pipeline. For the LLM agent, see the [README](../README.md#quick-start).
+
+Use Python 3.11 with the [project environment](../README.md#offline-pipeline) active.
 Run from the repository root. This setup isolates demo documents and indexes
 from the workspace's normal local corpus. All sample passages are synthetic.
 
@@ -79,6 +81,4 @@ with `docker compose --env-file /dev/null stop`.
 For a live interview, start with the hashing setup. The cached neural models
 can be a separate local segment. Their artifacts total about 183 MB, and the
 measured embedding worker took about 2.9 seconds to reach API readiness in the
-cold synthetic load run. Public hosting requires separate approval and
-operator controls for authentication, TLS, egress, persistent storage, and
-resource use. No public demo URL is supplied.
+cold synthetic load run.

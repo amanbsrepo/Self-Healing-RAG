@@ -1,8 +1,8 @@
 # Run the FastAPI service
 
 The API is an optional Python 3.11 service. It uses the existing FAISS, BM25,
-LangGraph, grounding, and cached model runtime. Generation always uses the
-offline stub. Local telemetry is optional and hosted telemetry stays disabled.
+LangGraph, grounding, and cached model runtime. The query
+endpoint always uses the offline stub. The LLM agent endpoint is off by default. Local telemetry is optional and hosted telemetry stays disabled.
 The CLI and standalone Streamlit app retain their existing configuration.
 
 ## Start locally
@@ -48,6 +48,7 @@ demo corpus cannot support both requirements.
 | `GET /api/v1/capabilities` | Allowed strategies, workflow and resource limits, and authorization mode. No paths or document identities. |
 | `POST /api/v1/query` | Published answer or safe fallback with grounding status, citations, typed reason, model and tool counts, and correlation IDs. |
 | `POST /api/v1/documents` | Optional authenticated upload for the configured private corpus. Accepts JSON with `filename` and `content_base64`. Returns 201 for publication and 200 for a duplicate. |
+| `POST /api/v1/agent` | Optional LLM agent. Returns the answer, claims with quotes, plan, and usage. Off unless `API_LLM_ENABLED=true` and `OPENROUTER_API_KEY` are set. |
 | `GET /openapi.json` and `GET /docs` | Typed schema and Swagger UI. |
 
 A grounded answer or legitimate abstention returns 200. Invalid input or a
@@ -149,7 +150,7 @@ and FastAPI tests. Its container job builds and runs the smoke script locally on
 the runner. There is no publication or deployment job. Real-model tests remain
 opt-in with a verified preloaded cache.
 Workflow YAML and Compose configuration were validated locally, and the CI
-wheel lock resolved inside Linux ARM64. GitHub-hosted execution remains pending.
+wheel lock resolved inside Linux ARM64. The workflow runs on GitHub for every push.
 
 The load test launches an ephemeral Uvicorn server bound to 127.0.0.1 and
 blocks non-loopback sockets. It uses two synthetic question shapes and runs
@@ -180,6 +181,22 @@ and the neural worker peaked separately at 490.8 MiB. The report files under
 `eval/.runtime/phase7/load` include all response-status and worker-wait metrics.
 These laptop measurements use stub generation. Production throughput remains
 unmeasured.
+
+## Streamlit demo on Community Cloud
+
+1. Create an app from this repository. Use `demo/streamlit_app.py` as the main file and Python 3.11.
+2. Add these secrets. Never commit the key.
+
+   ```toml
+   OPENROUTER_API_KEY = "your-key"
+   RAG_LLM_MODEL = "nvidia/nemotron-3.5-lightning:free"
+   RAG_LLM_REASONING = "off"
+   DEMO_DAILY_LIMIT = "5"
+   DEMO_SESSION_LIMIT = "3"
+   ```
+
+One question uses about seven LLM calls. Set the daily limit to fit your provider's quota.
+The count resets when the app restarts, so also set a spending limit with the provider.
 
 ## Troubleshooting
 

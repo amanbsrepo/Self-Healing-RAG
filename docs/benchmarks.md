@@ -1,4 +1,44 @@
-# Verified benchmark results
+# Benchmark results
+
+The LLM agent was measured with a real model. Everything after that section uses
+the offline pipeline with stub generation.
+
+## LLM agent versus single-pass RAG
+
+Measured on December 29, 2026 with `qwen3:8b` running locally in Ollama, hidden
+reasoning off, and a 180-second limit per question. Both arms use the same model and the
+same index. Single-pass RAG makes one search and one LLM call.
+
+The corpus is a synthetic company handbook of eight documents. An answer is correct
+when it contains every required fact. An unanswerable question is correct only when
+the system says it lacks the information.
+
+| Metric | Dev: single-pass | Dev: agent | Held-out: single-pass | Held-out: agent |
+| --- | ---: | ---: | ---: | ---: |
+| Correct answers | 29/40 | **35/40** | 15/20 | **17/20** |
+| Single-fact | 12/16 | 15/16 | 5/8 | 7/8 |
+| Multi-part | 8/12 | 10/12 | 5/6 | 6/6 |
+| Unanswerable | 8/8 | 8/8 | 4/4 | 3/4 |
+| False premise | 1/4 | 2/4 | 1/2 | 1/2 |
+| All needed documents retrieved | 31/32 | 32/32 | 13/16 | 16/16 |
+| Latency p50 / p95 | 5.0 / 8.8 s | 48.0 / 79.9 s | 4.9 / 6.0 s | 41.7 / 66.7 s |
+| Mean LLM calls | 1.0 | 6.8 | 1.0 | 6.5 |
+| Mean tokens | 539 | 6,860 | 526 | 6,070 |
+
+The first agent version scored 26/40 on the development set, below single-pass RAG.
+Its errors led to three changes: always search the user's own words, find the passage that
+really contains a quote, and judge each claim separately from the sub-questions. The held-out
+questions were run once, after those changes were final.
+
+Known misses: the agent answered "founded in 2026" for a founding year the handbook never
+gives, and its verifier accepted that claim. It also failed several false-premise questions.
+With 20 held-out questions, a two-question gap is an indication, not proof.
+
+Full reports with every wrong answer: [development v1.0](../eval/llm/results/qwen3_8b-no-reasoning-v1.0.md),
+[development v1.1](../eval/llm/results/qwen3_8b-no-reasoning-v1.1.md),
+[held-out v1.1](../eval/llm/results/qwen3_8b-no-reasoning-heldout-v1.1.md).
+
+## Offline pipeline setup
 
 The figures below come from the project's frozen Phase 4 and Phase 6
 evaluations and the Phase 7 HTTP load run. Generation used a deterministic
@@ -54,8 +94,7 @@ of relevant sources. Citation precision divides gold-matching citations by
 published citations. Citation recall divides gold-matching citations by
 labeled evidence, including relevant passages associated with expected
 refusals on this split. These scores characterize the synthetic fixtures and
-the extractive stub. General LLM accuracy and semantic faithfulness remain
-unmeasured.
+the extractive stub, not general LLM accuracy.
 
 ## Local API load
 

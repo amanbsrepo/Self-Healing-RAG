@@ -1,5 +1,29 @@
 # Architecture and runtime behavior
 
+The project has two pipelines over the same index and retrieval code:
+
+- The **LLM agent** in `self_healing_rag/llm_agent/` uses a real model to plan, search, answer, and verify.
+- The **offline pipeline** uses deterministic rules and stub generation. It needs no network or API key.
+
+## LLM agent
+
+| Step | What happens | Code |
+| --- | --- | --- |
+| Plan | The LLM splits the question into 1 to 4 sub-questions. If its output stays invalid, the original question is used. | `agent.py`, `_plan` |
+| Research | A hybrid search of the user's own words always runs first. The LLM then calls `search_documents` with a query and a mode. Each search returns five passages. | `agent.py`, `_research` |
+| Answer | The LLM writes short claims and copies exact quotes for each one. | `agent.py`, `_answer` |
+| Verify | Code checks that each quote is in a retrieved passage. The LLM then judges whether the quotes support the claim and which sub-questions are still open. | `agent.py`, `_verify` |
+| Retry | Rejected claims and open sub-questions become feedback for one more round. | `agent.py`, `_next` |
+
+Default limits per question are two attempts, 10 tool calls, 14 LLM calls, and 55 seconds.
+`client.py` enforces the time and LLM call limits, retries temporary provider errors, and records
+tokens and cost. `prompts.py` holds the versioned prompts.
+
+Passages that look like prompt injection are dropped before the model sees them. This is a
+pattern check, so it does not catch every attack.
+
+The rest of this document describes the shared retrieval code and the offline pipeline.
+
 ## Retrieval and workflows
 
 Each request pins a corpus snapshot. Vector mode searches a native FAISS
@@ -68,9 +92,8 @@ source provenance tie evidence to the indexed version. Keep snapshot storage
 operator-controlled. Checksums detect corruption, while a writer with access
 to both data and manifests can replace them together.
 
-The public repository retains empty directory markers. Keep local documents,
-model weights, and generated snapshots outside the publication set. The
-[release checklist](release-checklist.md) describes the transfer boundary.
+The public repository retains empty directory markers. Local documents, model
+weights, and generated snapshots stay out of Git.
 For local trace settings and hosted exporter verification status, see
 [observability](observability.md).
 
