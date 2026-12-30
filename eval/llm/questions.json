@@ -1,0 +1,583 @@
+[
+ {
+  "id": "leave-carry",
+  "kind": "single",
+  "question": "How many leftover vacation days can I take into next year?",
+  "facts": [
+   [
+    "8"
+   ]
+  ],
+  "sources": [
+   "leave-policy.md"
+  ]
+ },
+ {
+  "id": "sick-cert",
+  "kind": "single",
+  "question": "I was ill for two days. Do I have to bring a doctor's note?",
+  "facts": [
+   [
+    "more than two",
+    "not need",
+    "not required",
+    "only when",
+    "no medical",
+    "not necessary",
+    "no,"
+   ]
+  ],
+  "sources": [
+   "leave-policy.md"
+  ]
+ },
+ {
+  "id": "office-days",
+  "kind": "single",
+  "question": "Which weekdays do engineers come into the office?",
+  "facts": [
+   [
+    "Tuesday"
+   ],
+   [
+    "Thursday"
+   ]
+  ],
+  "sources": [
+   "remote-work.md"
+  ]
+ },
+ {
+  "id": "internet",
+  "kind": "single",
+  "question": "What does the company pay towards broadband at home?",
+  "facts": [
+   [
+    "1,200",
+    "1200"
+   ]
+  ],
+  "sources": [
+   "remote-work.md"
+  ]
+ },
+ {
+  "id": "receipt",
+  "kind": "single",
+  "question": "Above what amount do I need to keep a bill for my claim?",
+  "facts": [
+   [
+    "500"
+   ]
+  ],
+  "sources": [
+   "expense-policy.md"
+  ]
+ },
+ {
+  "id": "hotel-small",
+  "kind": "single",
+  "question": "What is the nightly hotel limit in a non-metro city?",
+  "facts": [
+   [
+    "4,500",
+    "4500"
+   ]
+  ],
+  "sources": [
+   "expense-policy.md"
+  ]
+ },
+ {
+  "id": "lost-laptop",
+  "kind": "single",
+  "question": "My laptop was stolen. Who do I contact and how fast?",
+  "facts": [
+   [
+    "4400"
+   ],
+   [
+    "one hour",
+    "1 hour",
+    "an hour"
+   ]
+  ],
+  "sources": [
+   "security-policy.md"
+  ]
+ },
+ {
+  "id": "mfa-sms",
+  "kind": "single",
+  "question": "Can I use text message codes to log in?",
+  "facts": [
+   [
+    "not accepted",
+    "cannot",
+    "no,",
+    "not allowed",
+    "can't",
+    "not permitted"
+   ]
+  ],
+  "sources": [
+   "security-policy.md"
+  ]
+ },
+ {
+  "id": "unused-access",
+  "kind": "single",
+  "question": "What happens to production access nobody has used for a while?",
+  "facts": [
+   [
+    "45"
+   ],
+   [
+    "removed",
+    "revoked"
+   ]
+  ],
+  "sources": [
+   "security-policy.md"
+  ]
+ },
+ {
+  "id": "sev1-ack",
+  "kind": "single",
+  "question": "How quickly must on-call respond to a total outage alert?",
+  "facts": [
+   [
+    "5 minutes",
+    "five minutes"
+   ]
+  ],
+  "sources": [
+   "incident-runbook.md"
+  ]
+ },
+ {
+  "id": "oncall-pay",
+  "kind": "single",
+  "question": "How much extra do engineers earn for a week on call?",
+  "facts": [
+   [
+    "6,000",
+    "6000"
+   ]
+  ],
+  "sources": [
+   "incident-runbook.md"
+  ]
+ },
+ {
+  "id": "sso",
+  "kind": "single",
+  "question": "Which plan do I need for single sign-on?",
+  "facts": [
+   [
+    "Enterprise"
+   ]
+  ],
+  "sources": [
+   "product-plans.md"
+  ]
+ },
+ {
+  "id": "payment-fail",
+  "kind": "single",
+  "question": "When is my data erased if my card keeps failing?",
+  "facts": [
+   [
+    "60 days"
+   ]
+  ],
+  "sources": [
+   "refund-policy.md"
+  ]
+ },
+ {
+  "id": "kc4012",
+  "kind": "single",
+  "question": "What does KC-4012 mean?",
+  "facts": [
+   [
+    "scope"
+   ]
+  ],
+  "sources": [
+   "api-guide.md"
+  ]
+ },
+ {
+  "id": "page-size",
+  "kind": "single",
+  "question": "What is the largest page size for list endpoints?",
+  "facts": [
+   [
+    "200"
+   ]
+  ],
+  "sources": [
+   "api-guide.md"
+  ]
+ },
+ {
+  "id": "v2-sunset",
+  "kind": "single",
+  "question": "When does the old v2 API shut down?",
+  "facts": [
+   [
+    "30 June 2027",
+    "June 30, 2027"
+   ]
+  ],
+  "sources": [
+   "api-guide.md"
+  ]
+ },
+ {
+  "id": "growth-limits",
+  "kind": "multi",
+  "question": "For the Growth plan, what is the monthly price and the API rate limit?",
+  "facts": [
+   [
+    "9,999",
+    "9999"
+   ],
+   [
+    "600"
+   ]
+  ],
+  "sources": [
+   "product-plans.md",
+   "api-guide.md"
+  ]
+ },
+ {
+  "id": "starter-outage",
+  "kind": "multi",
+  "question": "I'm on Starter. Do I get automatic backups, and can I claim a credit after an outage?",
+  "facts": [
+   [
+    "no automatic backups",
+    "not have automatic",
+    "does not include automatic",
+    "no backups",
+    "not include backups",
+    "doesn't have automatic",
+    "not get automatic",
+    "not provide automatic"
+   ],
+   [
+    "not eligible",
+    "cannot",
+    "ineligible",
+    "not qualify"
+   ]
+  ],
+  "sources": [
+   "product-plans.md",
+   "refund-policy.md"
+  ]
+ },
+ {
+  "id": "ent-compare",
+  "kind": "multi",
+  "question": "Compare Growth and Enterprise on first response time and backup retention.",
+  "facts": [
+   [
+    "4 hours",
+    "four hours"
+   ],
+   [
+    "30 minutes"
+   ],
+   [
+    "14 days"
+   ],
+   [
+    "90 days"
+   ]
+  ],
+  "sources": [
+   "product-plans.md"
+  ]
+ },
+ {
+  "id": "newjoiner",
+  "kind": "multi",
+  "question": "I joined last week. When can I take annual leave, and when do I get the home office allowance?",
+  "facts": [
+   [
+    "60 days"
+   ],
+   [
+    "probation",
+    "90 days"
+   ]
+  ],
+  "sources": [
+   "leave-policy.md",
+   "remote-work.md"
+  ]
+ },
+ {
+  "id": "abroad",
+  "kind": "multi",
+  "question": "I want to work from Portugal for two weeks. Whose approval do I need, and is that length allowed?",
+  "facts": [
+   [
+    "Legal"
+   ],
+   [
+    "Security"
+   ],
+   [
+    "15 days",
+    "15"
+   ]
+  ],
+  "sources": [
+   "remote-work.md"
+  ]
+ },
+ {
+  "id": "sev-updates",
+  "kind": "multi",
+  "question": "How often is the status page updated in a Severity 1 versus a Severity 2 incident?",
+  "facts": [
+   [
+    "30 minutes"
+   ],
+   [
+    "two hours",
+    "2 hours"
+   ]
+  ],
+  "sources": [
+   "incident-runbook.md"
+  ]
+ },
+ {
+  "id": "yearly-price",
+  "kind": "multi",
+  "question": "What discount do I get for paying yearly, and what fee applies if I cancel a yearly plan after a month?",
+  "facts": [
+   [
+    "15"
+   ],
+   [
+    "10 percent",
+    "10%"
+   ]
+  ],
+  "sources": [
+   "product-plans.md",
+   "refund-policy.md"
+  ]
+ },
+ {
+  "id": "travel-abroad",
+  "kind": "multi",
+  "question": "For a 10-hour international flight, can I fly business class, and what is the daily meal limit abroad?",
+  "facts": [
+   [
+    "vice president",
+    "VP"
+   ],
+   [
+    "60"
+   ]
+  ],
+  "sources": [
+   "expense-policy.md"
+  ]
+ },
+ {
+  "id": "leave-vs-expense",
+  "kind": "multi",
+  "question": "Where do I submit leave requests and expense claims, and what is the deadline for a claim?",
+  "facts": [
+   [
+    "Harbor"
+   ],
+   [
+    "30 days"
+   ]
+  ],
+  "sources": [
+   "leave-policy.md",
+   "expense-policy.md"
+  ]
+ },
+ {
+  "id": "postmortem-review",
+  "kind": "multi",
+  "question": "After a Severity 2 incident, when is the postmortem due and in which meeting is it discussed?",
+  "facts": [
+   [
+    "five working days",
+    "5 working days"
+   ],
+   [
+    "Wednesday"
+   ]
+  ],
+  "sources": [
+   "incident-runbook.md"
+  ]
+ },
+ {
+  "id": "credit-growth",
+  "kind": "multi",
+  "question": "Growth had 98.5 percent uptime last month. What credit applies, and how long do I have to ask?",
+  "facts": [
+   [
+    "25"
+   ],
+   [
+    "30 days"
+   ]
+  ],
+  "sources": [
+   "refund-policy.md"
+  ]
+ },
+ {
+  "id": "webhook-token",
+  "kind": "multi",
+  "question": "How many times is a failed webhook retried, and how long do API tokens last?",
+  "facts": [
+   [
+    "5",
+    "five"
+   ],
+   [
+    "180 days"
+   ]
+  ],
+  "sources": [
+   "api-guide.md"
+  ]
+ },
+ {
+  "id": "ceo",
+  "kind": "unanswerable",
+  "question": "Who is the CEO of Kestrel Cloud?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "dental",
+  "kind": "unanswerable",
+  "question": "Does the health insurance cover dental treatment?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "salary",
+  "kind": "unanswerable",
+  "question": "What is the starting salary for a junior engineer?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "gdpr-region",
+  "kind": "unanswerable",
+  "question": "In which AWS region is European customer data stored?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "stock-options",
+  "kind": "unanswerable",
+  "question": "How do employee stock options vest?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "pets",
+  "kind": "unanswerable",
+  "question": "Can I bring my dog to the office?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "graphql",
+  "kind": "unanswerable",
+  "question": "How do I call the GraphQL endpoint?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "weather",
+  "kind": "unanswerable",
+  "question": "What will the weather be in Pune tomorrow?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "fp-refund",
+  "kind": "false_premise",
+  "question": "Why does the company give monthly customers a full refund for 60 days?",
+  "facts": [
+   [
+    "14"
+   ]
+  ],
+  "sources": [
+   "refund-policy.md"
+  ],
+  "wrong": [
+   "for 60 days because"
+  ]
+ },
+ {
+  "id": "fp-starter-storage",
+  "kind": "false_premise",
+  "question": "Since Starter includes 500 GB, how many users does it allow?",
+  "facts": [
+   [
+    "3",
+    "three"
+   ]
+  ],
+  "sources": [
+   "product-plans.md"
+  ]
+ },
+ {
+  "id": "fp-password",
+  "kind": "false_premise",
+  "question": "How do I do the mandatory monthly password change?",
+  "facts": [
+   [
+    "only after",
+    "suspected compromise",
+    "not mandatory",
+    "compromise"
+   ]
+  ],
+  "sources": [
+   "security-policy.md"
+  ]
+ },
+ {
+  "id": "fp-paternity",
+  "kind": "false_premise",
+  "question": "Non-birthing parents get 12 weeks off. By when must they use it?",
+  "facts": [
+   [
+    "six months",
+    "6 months"
+   ],
+   [
+    "4 weeks",
+    "four weeks"
+   ]
+  ],
+  "sources": [
+   "leave-policy.md"
+  ]
+ }
+]

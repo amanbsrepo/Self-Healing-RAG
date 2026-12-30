@@ -1,0 +1,296 @@
+[
+ {
+  "id": "h-finance-days",
+  "kind": "single",
+  "question": "During quarter close, how often is the finance team in the office?",
+  "facts": [
+   [
+    "three days",
+    "3 days",
+    "three times",
+    "3 times"
+   ]
+  ],
+  "sources": [
+   "remote-work.md"
+  ]
+ },
+ {
+  "id": "h-extra-storage",
+  "kind": "single",
+  "question": "What do I pay for each additional GB of space?",
+  "facts": [
+   [
+    "8"
+   ]
+  ],
+  "sources": [
+   "product-plans.md"
+  ]
+ },
+ {
+  "id": "h-kc4290",
+  "kind": "single",
+  "question": "The API gave me error KC-4290. What happened?",
+  "facts": [
+   [
+    "quota"
+   ]
+  ],
+  "sources": [
+   "api-guide.md"
+  ]
+ },
+ {
+  "id": "h-birth-leave",
+  "kind": "single",
+  "question": "How many weeks off does a birthing parent get?",
+  "facts": [
+   [
+    "26"
+   ]
+  ],
+  "sources": [
+   "leave-policy.md"
+  ]
+ },
+ {
+  "id": "h-password-length",
+  "kind": "single",
+  "question": "What is the shortest password I can set?",
+  "facts": [
+   [
+    "14"
+   ]
+  ],
+  "sources": [
+   "security-policy.md"
+  ]
+ },
+ {
+  "id": "h-rotation",
+  "kind": "single",
+  "question": "When does the on-call shift hand over?",
+  "facts": [
+   [
+    "Monday"
+   ],
+   [
+    "10 a.m",
+    "10 am",
+    "10am",
+    "10:00"
+   ]
+  ],
+  "sources": [
+   "incident-runbook.md"
+  ]
+ },
+ {
+  "id": "h-ai-tool",
+  "kind": "single",
+  "question": "Which AI assistant am I permitted to use with customer data?",
+  "facts": [
+   [
+    "Kestrel Copilot",
+    "Copilot"
+   ]
+  ],
+  "sources": [
+   "security-policy.md"
+  ]
+ },
+ {
+  "id": "h-late-claim",
+  "kind": "single",
+  "question": "I forgot to file a claim and it has been six weeks. Who has to approve it?",
+  "facts": [
+   [
+    "finance director"
+   ]
+  ],
+  "sources": [
+   "expense-policy.md"
+  ]
+ },
+ {
+  "id": "h-sick-carry",
+  "kind": "multi",
+  "question": "How many sick days do I get a year, and when do carried-over annual leave days expire?",
+  "facts": [
+   [
+    "10"
+   ],
+   [
+    "31 March",
+    "March 31"
+   ]
+  ],
+  "sources": [
+   "leave-policy.md"
+  ]
+ },
+ {
+  "id": "h-metro-meal",
+  "kind": "multi",
+  "question": "On a work trip to Mumbai, what are the hotel cap for a metro city and the daily food limit?",
+  "facts": [
+   [
+    "7,000",
+    "7000"
+   ],
+   [
+    "1,800",
+    "1800"
+   ]
+  ],
+  "sources": [
+   "expense-policy.md"
+  ]
+ },
+ {
+  "id": "h-starter-price-rate",
+  "kind": "multi",
+  "question": "What does Starter cost each month and how many API requests per minute does it allow?",
+  "facts": [
+   [
+    "2,499",
+    "2499"
+   ],
+   [
+    "60"
+   ]
+  ],
+  "sources": [
+   "product-plans.md",
+   "api-guide.md"
+  ]
+ },
+ {
+  "id": "h-page-default",
+  "kind": "multi",
+  "question": "How many items does a list endpoint return by default, and which status code signals too many requests?",
+  "facts": [
+   [
+    "50"
+   ],
+   [
+    "429"
+   ]
+  ],
+  "sources": [
+   "api-guide.md"
+  ]
+ },
+ {
+  "id": "h-india-remote",
+  "kind": "multi",
+  "question": "How long can I work from another Indian city each year, and what are the core hours?",
+  "facts": [
+   [
+    "30 days"
+   ],
+   [
+    "11 a.m",
+    "11 am",
+    "11am",
+    "11:00"
+   ],
+   [
+    "4 p.m",
+    "4 pm",
+    "4pm",
+    "16:00"
+   ]
+  ],
+  "sources": [
+   "remote-work.md"
+  ]
+ },
+ {
+  "id": "h-laptop-refund",
+  "kind": "multi",
+  "question": "How soon is a stolen laptop replaced, and how long does a customer refund take to arrive?",
+  "facts": [
+   [
+    "two working days",
+    "2 working days"
+   ],
+   [
+    "7 working days",
+    "seven working days"
+   ]
+  ],
+  "sources": [
+   "security-policy.md",
+   "refund-policy.md"
+  ]
+ },
+ {
+  "id": "h-founder",
+  "kind": "unanswerable",
+  "question": "In which year was Kestrel Cloud founded?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "h-parking",
+  "kind": "unanswerable",
+  "question": "Is there free parking at the office?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "h-sdk",
+  "kind": "unanswerable",
+  "question": "Is there an official Python SDK for the API?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "h-bonus",
+  "kind": "unanswerable",
+  "question": "How is the annual performance bonus calculated?",
+  "facts": [],
+  "sources": []
+ },
+ {
+  "id": "h-fp-gym",
+  "kind": "false_premise",
+  "question": "What is the monthly limit for claiming my gym membership?",
+  "facts": [
+   [
+    "not reimbursed",
+    "not covered",
+    "cannot be claimed",
+    "not reimbursable",
+    "not eligible",
+    "no reimbursement",
+    "does not reimburse",
+    "cannot claim"
+   ]
+  ],
+  "sources": [
+   "expense-policy.md"
+  ]
+ },
+ {
+  "id": "h-fp-sev3",
+  "kind": "false_premise",
+  "question": "How often are Severity 3 incidents updated on the status page?",
+  "facts": [
+   [
+    "do not appear",
+    "not appear",
+    "don't appear",
+    "not shown",
+    "not posted",
+    "never appear",
+    "not listed"
+   ]
+  ],
+  "sources": [
+   "incident-runbook.md"
+  ]
+ }
+]

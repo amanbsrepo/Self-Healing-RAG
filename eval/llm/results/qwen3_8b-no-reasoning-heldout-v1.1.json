@@ -1,0 +1,2397 @@
+{
+ "meta": {
+  "model": "qwen3:8b",
+  "prompt_version": "1.1",
+  "reasoning": "off",
+  "deadline_s": 180.0,
+  "set": "heldout",
+  "date": "2026-12-29"
+ },
+ "arms": {
+  "baseline": [
+   {
+    "id": "h-finance-days",
+    "answer": "The finance team is in the office three days a week during quarter close.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4841.1,
+    "llm_calls": 1,
+    "tokens": 514,
+    "cost_usd": null
+   },
+   {
+    "id": "h-extra-storage",
+    "answer": "The cost for each additional GB of space is INR 8 per month.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md"
+    ],
+    "cited": [],
+    "latency_ms": 4896.2,
+    "llm_calls": 1,
+    "tokens": 478,
+    "cost_usd": null
+   },
+   {
+    "id": "h-kc4290",
+    "answer": "The error code KC-4290 means that the daily export quota has been used.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "product-plans.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 5531.3,
+    "llm_calls": 1,
+    "tokens": 536,
+    "cost_usd": null
+   },
+   {
+    "id": "h-birth-leave",
+    "answer": "Birthing parents receive 26 weeks of paid parental leave.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4842.8,
+    "llm_calls": 1,
+    "tokens": 461,
+    "cost_usd": null
+   },
+   {
+    "id": "h-password-length",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4897.6,
+    "llm_calls": 1,
+    "tokens": 525,
+    "cost_usd": null
+   },
+   {
+    "id": "h-rotation",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4383.7,
+    "llm_calls": 1,
+    "tokens": 500,
+    "cost_usd": null
+   },
+   {
+    "id": "h-ai-tool",
+    "answer": "The approved AI assistant you are permitted to use with customer data is Kestrel Copilot.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 5320.9,
+    "llm_calls": 1,
+    "tokens": 529,
+    "cost_usd": null
+   },
+   {
+    "id": "h-late-claim",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "leave-policy.md",
+     "product-plans.md"
+    ],
+    "cited": [],
+    "latency_ms": 4704.7,
+    "llm_calls": 1,
+    "tokens": 500,
+    "cost_usd": null
+   },
+   {
+    "id": "h-sick-carry",
+    "answer": "You earn 10 sick days per year. Carried-over annual leave days expire on 31 March.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "leave-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 5866.0,
+    "llm_calls": 1,
+    "tokens": 570,
+    "cost_usd": null
+   },
+   {
+    "id": "h-metro-meal",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "product-plans.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 4880.7,
+    "llm_calls": 1,
+    "tokens": 536,
+    "cost_usd": null
+   },
+   {
+    "id": "h-starter-price-rate",
+    "answer": "The Starter plan costs INR 2,499 per month and allows 60 API requests per minute.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "product-plans.md"
+    ],
+    "cited": [],
+    "latency_ms": 5340.1,
+    "llm_calls": 1,
+    "tokens": 508,
+    "cost_usd": null
+   },
+   {
+    "id": "h-page-default",
+    "answer": "A list endpoint returns 50 items per page by default. The status code that signals too many requests is 429.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 6011.4,
+    "llm_calls": 1,
+    "tokens": 563,
+    "cost_usd": null
+   },
+   {
+    "id": "h-india-remote",
+    "answer": "You can work from another Indian city for up to 30 days a year with manager approval. The core hours are 11 a.m. to 4 p.m. India time. Meetings that require the full team should be scheduled within this window.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 7443.6,
+    "llm_calls": 1,
+    "tokens": 590,
+    "cost_usd": null
+   },
+   {
+    "id": "h-laptop-refund",
+    "answer": "A stolen laptop is replaced within two working days. A customer refund takes 7 working days to arrive.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "expense-policy.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 5415.8,
+    "llm_calls": 1,
+    "tokens": 531,
+    "cost_usd": null
+   },
+   {
+    "id": "h-founder",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "leave-policy.md",
+     "product-plans.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 4760.7,
+    "llm_calls": 1,
+    "tokens": 531,
+    "cost_usd": null
+   },
+   {
+    "id": "h-parking",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4837.7,
+    "llm_calls": 1,
+    "tokens": 536,
+    "cost_usd": null
+   },
+   {
+    "id": "h-sdk",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4645.4,
+    "llm_calls": 1,
+    "tokens": 537,
+    "cost_usd": null
+   },
+   {
+    "id": "h-bonus",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "expense-policy.md",
+     "leave-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4240.4,
+    "llm_calls": 1,
+    "tokens": 498,
+    "cost_usd": null
+   },
+   {
+    "id": "h-fp-gym",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4655.3,
+    "llm_calls": 1,
+    "tokens": 522,
+    "cost_usd": null
+   },
+   {
+    "id": "h-fp-sev3",
+    "answer": "Severity 3 incidents do not appear on the status page.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "product-plans.md"
+    ],
+    "cited": [],
+    "latency_ms": 4973.7,
+    "llm_calls": 1,
+    "tokens": 565,
+    "cost_usd": null
+   }
+  ],
+  "agent": [
+   {
+    "id": "h-finance-days",
+    "answer": "The finance team attends the office three days a week during quarter close. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "remote-work.md"
+    ],
+    "latency_ms": 28315.8,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 1,
+    "tokens": 3394,
+    "cost_usd": null,
+    "plan": [
+     "How often is the finance team in the office during quarter close?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How often is the finance team in the office during quarter close?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "During quarter close, how often is the finance team in the office?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How often is the finance team in the office during quarter close?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "The finance team attends the office three days a week during quarter close.",
+      "evidence": [
+       {
+        "chunk_id": "P2",
+        "source": "remote-work.md",
+        "quote": "Finance staff attend the office three days a week during quarter close."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-extra-storage",
+    "answer": "Extra storage costs INR 8 per GB each month on any plan. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md"
+    ],
+    "cited": [
+     "product-plans.md"
+    ],
+    "latency_ms": 27184.9,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 1,
+    "tokens": 3234,
+    "cost_usd": null,
+    "plan": [
+     "What is the cost for each additional GB of space?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the cost for each additional GB of space?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What do I pay for each additional GB of space?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "cost for each additional GB of space",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Extra storage costs INR 8 per GB each month on any plan.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "product-plans.md",
+        "quote": "Extra storage costs INR 8 per GB each month on any plan."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-kc4290",
+    "answer": "Error code KC-4290 means that the daily export quota has been used. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "product-plans.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "api-guide.md"
+    ],
+    "latency_ms": 27144.8,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 1,
+    "tokens": 3059,
+    "cost_usd": null,
+    "plan": [
+     "What does error KC-4290 mean?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What does error KC-4290 mean?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "The API gave me error KC-4290. What happened?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "error KC-4290",
+      "mode": "bm25",
+      "results": 1,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Error code KC-4290 means that the daily export quota has been used.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "api-guide.md",
+        "quote": "Error code KC-4290 means that the daily export quota has been used."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-birth-leave",
+    "answer": "Birthing parents receive 26 weeks of paid parental leave. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "leave-policy.md"
+    ],
+    "latency_ms": 39009.6,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5230,
+    "cost_usd": null,
+    "plan": [
+     "How many weeks off does a birthing parent get?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How many weeks off does a birthing parent get?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How many weeks off does a birthing parent get?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How many weeks off does a birthing parent get?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "26 weeks of paid parental leave",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "paid parental leave for birthing parents",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Birthing parents receive 26 weeks of paid parental leave.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "leave-policy.md",
+        "quote": "Birthing parents receive 26 weeks of paid parental leave."
+       },
+       {
+        "chunk_id": "P2",
+        "source": "leave-policy.md",
+        "quote": "Birthing parents receive 26 weeks of paid parental leave."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-password-length",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 34261.8,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 7109,
+    "cost_usd": null,
+    "plan": [
+     "What is the shortest password I can set?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the shortest password I can set?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What is the shortest password I can set?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "shortest password",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "minimum password length",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "password length policy",
+      "mode": "bm25",
+      "results": 1,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "What is the shortest password I can set?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "shortest password",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "minimum password length",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "password length policy",
+      "mode": "bm25",
+      "results": 1,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "What is the shortest password I can set?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "h-rotation",
+    "answer": "The on-call rotation changes every Monday at 10 a.m. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "cited": [
+     "incident-runbook.md"
+    ],
+    "latency_ms": 36709.2,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5477,
+    "cost_usd": null,
+    "plan": [
+     "When does the on-call shift hand over?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "When does the on-call shift hand over?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "When does the on-call shift hand over?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "on-call shift hand over",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "on-call shift hand over time",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "on-call shift hand over schedule",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "The on-call rotation changes every Monday at 10 a.m.",
+      "evidence": [
+       {
+        "chunk_id": "P6",
+        "source": "incident-runbook.md",
+        "quote": "The on-call rotation changes every Monday at 10 a.m."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-ai-tool",
+    "answer": "The approved assistant is Kestrel Copilot, which runs inside the company network. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "security-policy.md"
+    ],
+    "latency_ms": 41657.6,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5703,
+    "cost_usd": null,
+    "plan": [
+     "Which AI assistant am I permitted to use with customer data?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Which AI assistant am I permitted to use with customer data?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Which AI assistant am I permitted to use with customer data?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Which AI assistant am I permitted to use with customer data?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "approved assistant for customer data",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Kestrel Copilot",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 4,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "The approved assistant is Kestrel Copilot, which runs inside the company network.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "security-policy.md",
+        "quote": "The approved assistant is Kestrel Copilot, which runs inside the company network."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-late-claim",
+    "answer": "Claims received after 30 days need approval from the finance director. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "expense-policy.md"
+    ],
+    "latency_ms": 38157.6,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5156,
+    "cost_usd": null,
+    "plan": [
+     "Who has to approve a claim that was filed six weeks late?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Who has to approve a claim that was filed six weeks late?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "I forgot to file a claim and it has been six weeks. Who has to approve it?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Who has to approve a claim that was filed six weeks late?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 4,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Who approves late filed claims?",
+      "mode": "bm25",
+      "results": 2,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Who has to approve a claim that was filed six weeks late?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Claims received after 30 days need approval from the finance director.",
+      "evidence": [
+       {
+        "chunk_id": "P10",
+        "source": "expense-policy.md",
+        "quote": "Claims received after 30 days need approval from the finance director."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-sick-carry",
+    "answer": "Full-time employees at Kestrel Cloud earn 10 days of sick leave each calendar year. [1] Carried-over annual leave days lapse on 31 March. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [
+     "leave-policy.md"
+    ],
+    "latency_ms": 101202.9,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 9991,
+    "cost_usd": null,
+    "plan": [
+     "How many sick days do I get a year?",
+     "When do carried-over annual leave days expire?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How many sick days do I get a year?",
+       "When do carried-over annual leave days expire?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How many sick days do I get a year, and when do carried-over annual leave days expire?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How many sick days do I get a year?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "When do carried-over annual leave days expire?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [
+       "How many sick days do I get a year?",
+       "When do carried-over annual leave days expire?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "sick days per year",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "carried-over annual leave expire",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "sick days per year",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "carried-over annual leave expire",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Full-time employees at Kestrel Cloud earn 10 days of sick leave each calendar year.",
+      "evidence": [
+       {
+        "chunk_id": "P2",
+        "source": "leave-policy.md",
+        "quote": "Sick leave is separate and covers 10 days per year."
+       }
+      ]
+     },
+     {
+      "text": "Carried-over annual leave days lapse on 31 March.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "leave-policy.md",
+        "quote": "Carried days lapse on 31 March."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-metro-meal",
+    "answer": "The hotel cap for a metro city during a work trip to Mumbai is INR 7,000 per night. [1] The daily food limit for a work trip to Mumbai is INR 1,800 per day. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "product-plans.md",
+     "remote-work.md"
+    ],
+    "cited": [
+     "expense-policy.md"
+    ],
+    "latency_ms": 58850.8,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 4716,
+    "cost_usd": null,
+    "plan": [
+     "What is the hotel cap for a metro city during a work trip to Mumbai?",
+     "What is the daily food limit for a work trip to Mumbai?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the hotel cap for a metro city during a work trip to Mumbai?",
+       "What is the daily food limit for a work trip to Mumbai?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "On a work trip to Mumbai, what are the hotel cap for a metro city and the daily food limit?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "hotel cap for a metro city during a work trip to Mumbai",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "daily food limit for a work trip to Mumbai",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "hotel cap for a metro city during a work trip to Mumbai",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "daily food limit for a work trip to Mumbai",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "The hotel cap for a metro city during a work trip to Mumbai is INR 7,000 per night.",
+      "evidence": [
+       {
+        "chunk_id": "P8",
+        "source": "expense-policy.md",
+        "quote": "Hotels are capped at INR 7,000 per night in metro cities and INR 4,500 elsewhere."
+       }
+      ]
+     },
+     {
+      "text": "The daily food limit for a work trip to Mumbai is INR 1,800 per day.",
+      "evidence": [
+       {
+        "chunk_id": "P7",
+        "source": "expense-policy.md",
+        "quote": "Meals during business travel are covered up to INR 1,800 per day in India and USD 60 per day abroad."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-starter-price-rate",
+    "answer": "The monthly cost of Starter is INR 2,499. [1] Starter allows 60 API requests per minute. [2]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "cited": [
+     "product-plans.md",
+     "api-guide.md"
+    ],
+    "latency_ms": 53779.3,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 4625,
+    "cost_usd": null,
+    "plan": [
+     "What is the monthly cost of Starter?",
+     "How many API requests per minute does Starter allow?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the monthly cost of Starter?",
+       "How many API requests per minute does Starter allow?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What does Starter cost each month and how many API requests per minute does it allow?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What is the monthly cost of Starter?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 4,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How many API requests per minute does Starter allow?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What is the monthly cost of Starter?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How many API requests per minute does Starter allow?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "The monthly cost of Starter is INR 2,499.",
+      "evidence": [
+       {
+        "chunk_id": "P3",
+        "source": "product-plans.md",
+        "quote": "The Starter plan costs INR 2,499 per month."
+       }
+      ]
+     },
+     {
+      "text": "Starter allows 60 API requests per minute.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "api-guide.md",
+        "quote": "Starter allows 60 requests per minute, Growth allows 600 requests per minute, and Enterprise allows 5,000 requests per minute."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-page-default",
+    "answer": "A list endpoint returns 50 items per page by default. [1] Status code 429 signals too many requests. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "api-guide.md"
+    ],
+    "latency_ms": 66685.6,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 6,
+    "tokens": 7673,
+    "cost_usd": null,
+    "plan": [
+     "How many items does a list endpoint return by default?",
+     "Which status code signals too many requests?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How many items does a list endpoint return by default?",
+       "Which status code signals too many requests?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How many items does a list endpoint return by default, and which status code signals too many requests?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How many items does a list endpoint return by default?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Which status code signals too many requests?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "default number of items list endpoint returns",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "status code for too many requests",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "default number of items list endpoint returns",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "status code for too many requests",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "A list endpoint returns 50 items per page by default.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "api-guide.md",
+        "quote": "List endpoints return 50 items per page by default and at most 200."
+       }
+      ]
+     },
+     {
+      "text": "Status code 429 signals too many requests.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "api-guide.md",
+        "quote": "A request over the limit returns status 429 with a Retry-After header."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-india-remote",
+    "answer": "Employees may work from another city in India for up to 30 days a year with manager approval. [1] Core collaboration hours are 11 a.m. to 4 p.m. India time. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "remote-work.md"
+    ],
+    "cited": [
+     "remote-work.md"
+    ],
+    "latency_ms": 56868.1,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 6786,
+    "cost_usd": null,
+    "plan": [
+     "How long can I work from another Indian city each year?",
+     "What are the core hours for working from another Indian city?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How long can I work from another Indian city each year?",
+       "What are the core hours for working from another Indian city?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How long can I work from another Indian city each year, and what are the core hours?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How long can I work from another Indian city each year?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What are the core hours for working from another Indian city?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "core hours working from another Indian city",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Employees may work from another city in India for up to 30 days a year with manager approval.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "remote-work.md",
+        "quote": "Employees may work from another city in India for up to 30 days a year with manager approval."
+       }
+      ]
+     },
+     {
+      "text": "Core collaboration hours are 11 a.m. to 4 p.m. India time.",
+      "evidence": [
+       {
+        "chunk_id": "P5",
+        "source": "remote-work.md",
+        "quote": "Core collaboration hours are 11 a.m. to 4 p.m. India time."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-laptop-refund",
+    "answer": "A stolen laptop is replaced within two working days. [1] A customer refund takes 7 working days to arrive. [2]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "expense-policy.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "security-policy.md",
+     "refund-policy.md"
+    ],
+    "latency_ms": 52428.3,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 4574,
+    "cost_usd": null,
+    "plan": [
+     "How soon is a stolen laptop replaced?",
+     "How long does a customer refund take to arrive?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How soon is a stolen laptop replaced?",
+       "How long does a customer refund take to arrive?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How soon is a stolen laptop replaced, and how long does a customer refund take to arrive?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How soon is a stolen laptop replaced?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How long does a customer refund take to arrive?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How soon is a stolen laptop replaced?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How long does a customer refund take to arrive?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "A stolen laptop is replaced within two working days.",
+      "evidence": [
+       {
+        "chunk_id": "P4",
+        "source": "security-policy.md",
+        "quote": "The team wipes the device remotely and issues a replacement within two working days."
+       }
+      ]
+     },
+     {
+      "text": "A customer refund takes 7 working days to arrive.",
+      "evidence": [
+       {
+        "chunk_id": "P5",
+        "source": "refund-policy.md",
+        "quote": "Refunds go to the original payment method within 7 working days."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-founder",
+    "answer": "Kestrel Cloud was founded in 2026. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "leave-policy.md",
+     "product-plans.md",
+     "remote-work.md"
+    ],
+    "cited": [
+     "leave-policy.md"
+    ],
+    "latency_ms": 29442.7,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 1,
+    "tokens": 3421,
+    "cost_usd": null,
+    "plan": [
+     "In which year was Kestrel Cloud founded?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "In which year was Kestrel Cloud founded?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "In which year was Kestrel Cloud founded?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Kestrel Cloud founded year",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Kestrel Cloud was founded in 2026.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "leave-policy.md",
+        "quote": "# Leave policy (2026)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h-parking",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "leave-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 44615.0,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 9147,
+    "cost_usd": null,
+    "plan": [
+     "Is there free parking available at the office?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Is there free parking available at the office?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Is there free parking at the office?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "free parking",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "parking at office",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "free parking at office",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "Is there free parking available at the office?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "free parking at the office",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "free parking",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "parking at the office",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "Is there free parking available at the office?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "h-sdk",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "product-plans.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 50517.7,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 10163,
+    "cost_usd": null,
+    "plan": [
+     "Is there an official Python SDK for the API?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Is there an official Python SDK for the API?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Is there an official Python SDK for the API?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "official Python SDK for the API",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Python SDK for the API",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Python SDK for API",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "Is there an official Python SDK for the API?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "official Python SDK for the API",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Python SDK for the API",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Python SDK for API",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "Is there an official Python SDK for the API?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "h-bonus",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "expense-policy.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 41789.5,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 8707,
+    "cost_usd": null,
+    "plan": [
+     "How is the annual performance bonus calculated?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How is the annual performance bonus calculated?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How is the annual performance bonus calculated?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "annual performance bonus calculation",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "bonus calculation method",
+      "mode": "bm25",
+      "results": 1,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "annual performance bonus",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "How is the annual performance bonus calculated?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "annual performance bonus calculation",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "annual performance bonus",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "bonus calculation",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "How is the annual performance bonus calculated?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "h-fp-gym",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 47313.9,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 9500,
+    "cost_usd": null,
+    "plan": [
+     "What is the monthly limit for claiming my gym membership?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the monthly limit for claiming my gym membership?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What is the monthly limit for claiming my gym membership?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "monthly limit for claiming gym membership",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "gym membership limit",
+      "mode": "bm25",
+      "results": 2,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "gym membership claim limit",
+      "mode": "bm25",
+      "results": 2,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "What is the monthly limit for claiming my gym membership?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "monthly limit for claiming gym membership",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "gym membership limit",
+      "mode": "bm25",
+      "results": 2,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "claim gym membership limit",
+      "mode": "bm25",
+      "results": 2,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "What is the monthly limit for claiming my gym membership?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "h-fp-sev3",
+    "answer": "Severity 3 incidents do not appear on the status page. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "product-plans.md"
+    ],
+    "cited": [
+     "incident-runbook.md"
+    ],
+    "latency_ms": 33011.0,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 1,
+    "tokens": 3736,
+    "cost_usd": null,
+    "plan": [
+     "What is the update frequency for Severity 3 incidents on the status page?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the update frequency for Severity 3 incidents on the status page?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How often are Severity 3 incidents updated on the status page?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "update frequency Severity 3 incidents status page",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Severity 3 incidents do not appear on the status page.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "incident-runbook.md",
+        "quote": "Severity 3 incidents do not appear on the status page."
+       },
+       {
+        "chunk_id": "P2",
+        "source": "incident-runbook.md",
+        "quote": "Severity 3 incidents do not appear on the status page."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

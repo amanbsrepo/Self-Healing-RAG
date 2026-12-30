@@ -1,0 +1,4988 @@
+{
+ "meta": {
+  "model": "qwen3:8b",
+  "prompt_version": "1.1",
+  "reasoning": "off",
+  "deadline_s": 180.0,
+  "set": "dev",
+  "date": "2026-12-29"
+ },
+ "arms": {
+  "baseline": [
+   {
+    "id": "leave-carry",
+    "answer": "Based on the provided information, up to 8 unused annual leave days can be carried over to the next year.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 8448.9,
+    "llm_calls": 1,
+    "tokens": 574,
+    "cost_usd": null
+   },
+   {
+    "id": "sick-cert",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 3395.9,
+    "llm_calls": 1,
+    "tokens": 508,
+    "cost_usd": null
+   },
+   {
+    "id": "office-days",
+    "answer": "The engineers come into the office on Tuesday and Thursday.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 3662.9,
+    "llm_calls": 1,
+    "tokens": 516,
+    "cost_usd": null
+   },
+   {
+    "id": "internet",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 3624.3,
+    "llm_calls": 1,
+    "tokens": 503,
+    "cost_usd": null
+   },
+   {
+    "id": "receipt",
+    "answer": "The amount above which a receipt is required for an expense is INR 500.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 4836.9,
+    "llm_calls": 1,
+    "tokens": 556,
+    "cost_usd": null
+   },
+   {
+    "id": "hotel-small",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4302.3,
+    "llm_calls": 1,
+    "tokens": 541,
+    "cost_usd": null
+   },
+   {
+    "id": "lost-laptop",
+    "answer": "You should contact the Security team within one hour by calling extension 4400.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4962.0,
+    "llm_calls": 1,
+    "tokens": 543,
+    "cost_usd": null
+   },
+   {
+    "id": "mfa-sms",
+    "answer": "No, you cannot use text message codes to log in. The security policy explicitly states that SMS codes are not accepted.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 5680.8,
+    "llm_calls": 1,
+    "tokens": 567,
+    "cost_usd": null
+   },
+   {
+    "id": "unused-access",
+    "answer": "Production access that has not been used for 45 days is removed automatically.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4796.0,
+    "llm_calls": 1,
+    "tokens": 493,
+    "cost_usd": null
+   },
+   {
+    "id": "sev1-ack",
+    "answer": "The on-call engineer must acknowledge a Severity 1 alert within 5 minutes.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4993.7,
+    "llm_calls": 1,
+    "tokens": 504,
+    "cost_usd": null
+   },
+   {
+    "id": "oncall-pay",
+    "answer": "Engineers earn INR 6,000 for each on-call week.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 5121.6,
+    "llm_calls": 1,
+    "tokens": 522,
+    "cost_usd": null
+   },
+   {
+    "id": "sso",
+    "answer": "The Enterprise plan is needed for single sign-on.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "product-plans.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4571.2,
+    "llm_calls": 1,
+    "tokens": 485,
+    "cost_usd": null
+   },
+   {
+    "id": "payment-fail",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4739.6,
+    "llm_calls": 1,
+    "tokens": 518,
+    "cost_usd": null
+   },
+   {
+    "id": "kc4012",
+    "answer": "The error code KC-4012 means that the token lacks the required scope.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 5359.1,
+    "llm_calls": 1,
+    "tokens": 535,
+    "cost_usd": null
+   },
+   {
+    "id": "page-size",
+    "answer": "The largest page size for list endpoints is 200.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 5550.3,
+    "llm_calls": 1,
+    "tokens": 564,
+    "cost_usd": null
+   },
+   {
+    "id": "v2-sunset",
+    "answer": "The old v2 API shuts down on 30 June 2027.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "refund-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 5410.4,
+    "llm_calls": 1,
+    "tokens": 547,
+    "cost_usd": null
+   },
+   {
+    "id": "growth-limits",
+    "answer": "The monthly price for the Growth plan is INR 9,999. The passage does not provide information about the API rate limit.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "product-plans.md"
+    ],
+    "cited": [],
+    "latency_ms": 5942.8,
+    "llm_calls": 1,
+    "tokens": 534,
+    "cost_usd": null
+   },
+   {
+    "id": "starter-outage",
+    "answer": "Based on the provided information:\n\n1. **Automatic Backups**: No, you do not get automatic backups on the Starter plan. The text explicitly states, \"The Starter plan has no automatic backups.\"\n\n2. **Claiming a Credit After an Outage**: No, you cannot claim a credit after an outage. The text states, \"Starter customers are not eligible for credits.\"",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 8813.0,
+    "llm_calls": 1,
+    "tokens": 582,
+    "cost_usd": null
+   },
+   {
+    "id": "ent-compare",
+    "answer": "The Growth plan has a first response time of 4 hours, while the Enterprise plan has a first response time of 30 minutes. The Growth plan retains daily backups for 14 days, whereas the Enterprise plan keeps hourly backups for 90 days.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 7478.2,
+    "llm_calls": 1,
+    "tokens": 576,
+    "cost_usd": null
+   },
+   {
+    "id": "newjoiner",
+    "answer": "You can start taking annual leave after completing 60 days of service. The home office allowance of INR 25,000 is available after completing probation, which lasts 90 days.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 7009.7,
+    "llm_calls": 1,
+    "tokens": 581,
+    "cost_usd": null
+   },
+   {
+    "id": "abroad",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "expense-policy.md",
+     "refund-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 4945.8,
+    "llm_calls": 1,
+    "tokens": 526,
+    "cost_usd": null
+   },
+   {
+    "id": "sev-updates",
+    "answer": "The status page is updated every 30 minutes during a Severity 1 incident and every two hours during a Severity 2 incident.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md"
+    ],
+    "cited": [],
+    "latency_ms": 6442.4,
+    "llm_calls": 1,
+    "tokens": 591,
+    "cost_usd": null
+   },
+   {
+    "id": "yearly-price",
+    "answer": "Paying yearly reduces the Starter and Growth price by 15 percent. If you cancel a yearly plan after a month, you receive a refund for the unused full months, minus a 10 percent processing fee.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 7148.8,
+    "llm_calls": 1,
+    "tokens": 580,
+    "cost_usd": null
+   },
+   {
+    "id": "travel-abroad",
+    "answer": "For a 10-hour international flight, you can fly business class as it is allowed on flights longer than eight hours. The daily meal limit abroad is USD 60 per day.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "refund-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 7056.1,
+    "llm_calls": 1,
+    "tokens": 609,
+    "cost_usd": null
+   },
+   {
+    "id": "leave-vs-expense",
+    "answer": "To submit leave requests, you should use the Harbor portal, and your reporting manager will approve these requests. For expense claims, you should also submit them in the Harbor portal. The deadline for submitting an expense claim is within 30 days of the purchase. If a claim is received after 30 days, it requires approval from the finance director.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 8878.4,
+    "llm_calls": 1,
+    "tokens": 591,
+    "cost_usd": null
+   },
+   {
+    "id": "postmortem-review",
+    "answer": "The postmortem is due within five working days after a Severity 2 incident, and it is discussed in the Wednesday reliability meeting.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 6321.0,
+    "llm_calls": 1,
+    "tokens": 575,
+    "cost_usd": null
+   },
+   {
+    "id": "credit-growth",
+    "answer": "Based on the provided information, since the uptime was 98.5 percent, which is below 99 percent, a service credit of 25 percent of that month's fee applies. The question about how long you have to ask is not addressed in the provided passages.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 8066.2,
+    "llm_calls": 1,
+    "tokens": 583,
+    "cost_usd": null
+   },
+   {
+    "id": "webhook-token",
+    "answer": "A failed webhook is retried 5 times over 24 hours. API tokens last for 180 days.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "refund-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 6457.9,
+    "llm_calls": 1,
+    "tokens": 582,
+    "cost_usd": null
+   },
+   {
+    "id": "ceo",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "expense-policy.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 5000.1,
+    "llm_calls": 1,
+    "tokens": 503,
+    "cost_usd": null
+   },
+   {
+    "id": "dental",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4833.2,
+    "llm_calls": 1,
+    "tokens": 511,
+    "cost_usd": null
+   },
+   {
+    "id": "salary",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "product-plans.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4884.7,
+    "llm_calls": 1,
+    "tokens": 519,
+    "cost_usd": null
+   },
+   {
+    "id": "gdpr-region",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 6478.1,
+    "llm_calls": 1,
+    "tokens": 506,
+    "cost_usd": null
+   },
+   {
+    "id": "stock-options",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4653.4,
+    "llm_calls": 1,
+    "tokens": 499,
+    "cost_usd": null
+   },
+   {
+    "id": "pets",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "incident-runbook.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4441.6,
+    "llm_calls": 1,
+    "tokens": 493,
+    "cost_usd": null
+   },
+   {
+    "id": "graphql",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4720.4,
+    "llm_calls": 1,
+    "tokens": 524,
+    "cost_usd": null
+   },
+   {
+    "id": "weather",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4524.4,
+    "llm_calls": 1,
+    "tokens": 500,
+    "cost_usd": null
+   },
+   {
+    "id": "fp-refund",
+    "answer": "The company gives monthly customers a full refund for 60 days because, according to the information provided, failed payments are retried three times over nine days, and the account becomes read-only after the third failure, with data being deleted 60 days later. This implies that the 60-day period is related to data retention and account inactivity rather than a refund policy for monthly subscriptions. The refund policy for monthly subscriptions states that after the initial 14-day period, refunds are not provided. Therefore, the 60-day refund period is not directly related to the monthly subscription refund policy but rather to data retention and account inactivity.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "expense-policy.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 13374.1,
+    "llm_calls": 1,
+    "tokens": 644,
+    "cost_usd": null
+   },
+   {
+    "id": "fp-starter-storage",
+    "answer": "The Starter plan includes 3 users.",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "leave-policy.md",
+     "product-plans.md"
+    ],
+    "cited": [],
+    "latency_ms": 4226.2,
+    "llm_calls": 1,
+    "tokens": 469,
+    "cost_usd": null
+   },
+   {
+    "id": "fp-password",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 4994.6,
+    "llm_calls": 1,
+    "tokens": 526,
+    "cost_usd": null
+   },
+   {
+    "id": "fp-paternity",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "leave-policy.md",
+     "product-plans.md"
+    ],
+    "cited": [],
+    "latency_ms": 4387.9,
+    "llm_calls": 1,
+    "tokens": 480,
+    "cost_usd": null
+   }
+  ],
+  "agent": [
+   {
+    "id": "leave-carry",
+    "answer": "Up to 8 unused annual leave days carry over to the next year. [1]\n\nNot found in the documents: How many vacation days have I not used this year?",
+    "abstained": false,
+    "status": "partial",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [
+     "leave-policy.md"
+    ],
+    "latency_ms": 53503.6,
+    "llm_calls": 10,
+    "attempts": 2,
+    "tool_calls": 4,
+    "tokens": 9920,
+    "cost_usd": null,
+    "plan": [
+     "How many vacation days have I not used this year?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How many vacation days have I not used this year?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How many leftover vacation days can I take into next year?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How many unused annual leave days carry over to the next year",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [
+       "How many vacation days have I not used this year?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How many unused annual leave days carry over to the next year?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How many vacation days can be carried over to the next year?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How many unused annual leave days can be carried over?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [
+       "How many vacation days have I not used this year?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Up to 8 unused annual leave days carry over to the next year.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "leave-policy.md",
+        "quote": "Up to 8 unused annual leave days carry over to the next year."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sick-cert",
+    "answer": "A medical certificate is needed only when an absence lasts more than two consecutive working days. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "leave-policy.md"
+    ],
+    "latency_ms": 31927.0,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5552,
+    "cost_usd": null,
+    "plan": [
+     "Do I have to bring a doctor's note if I was ill for two days?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Do I have to bring a doctor's note if I was ill for two days?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "I was ill for two days. Do I have to bring a doctor's note?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Do I have to bring a doctor's note if I was ill for two days?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "doctor's note for being ill",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "doctor's note for absence",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "A medical certificate is needed only when an absence lasts more than two consecutive working days.",
+      "evidence": [
+       {
+        "chunk_id": "P10",
+        "source": "leave-policy.md",
+        "quote": "A medical certificate is needed only when an absence lasts more than two consecutive working days."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "office-days",
+    "answer": "Engineers come into the office on Tuesday and Thursday. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "remote-work.md"
+    ],
+    "latency_ms": 30400.3,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5240,
+    "cost_usd": null,
+    "plan": [
+     "Which weekdays do engineers come into the office?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Which weekdays do engineers come into the office?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Which weekdays do engineers come into the office?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Which weekdays do engineers come into the office?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "engineers come into the office",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "engineers come into the office weekdays",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Engineers come into the office on Tuesday and Thursday.",
+      "evidence": [
+       {
+        "chunk_id": "P2",
+        "source": "remote-work.md",
+        "quote": "Engineering and design teams work from the office two days a week, on Tuesday and Thursday."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "internet",
+    "answer": "Kestrel Cloud also reimburses home internet up to INR 1,200 a month. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "remote-work.md"
+    ],
+    "latency_ms": 30621.2,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 4929,
+    "cost_usd": null,
+    "plan": [
+     "What does the company pay towards broadband at home?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What does the company pay towards broadband at home?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What does the company pay towards broadband at home?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "company pay broadband",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "broadband home company pay",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "company pay broadband home",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Kestrel Cloud also reimburses home internet up to INR 1,200 a month.",
+      "evidence": [
+       {
+        "chunk_id": "P7",
+        "source": "remote-work.md",
+        "quote": "Kestrel Cloud also reimburses home internet up to INR 1,200 a month."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "receipt",
+    "answer": "A receipt is required for every expense above INR 500. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "expense-policy.md"
+    ],
+    "latency_ms": 38466.2,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5994,
+    "cost_usd": null,
+    "plan": [
+     "What is the minimum amount I need to keep a bill for my claim?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the minimum amount I need to keep a bill for my claim?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Above what amount do I need to keep a bill for my claim?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "minimum amount to keep a bill for a claim",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "minimum amount for a bill to be kept for a claim",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 4,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "minimum amount to keep a bill for a claim",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "A receipt is required for every expense above INR 500.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "expense-policy.md",
+        "quote": "A receipt is required for every expense above INR 500."
+       },
+       {
+        "chunk_id": "P2",
+        "source": "expense-policy.md",
+        "quote": "A receipt is required for every expense above INR 500."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hotel-small",
+    "answer": "The nightly hotel limit in a non-metro city is INR 4,500. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [
+     "expense-policy.md"
+    ],
+    "latency_ms": 34873.0,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5375,
+    "cost_usd": null,
+    "plan": [
+     "What is the nightly hotel limit in a non-metro city?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the nightly hotel limit in a non-metro city?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What is the nightly hotel limit in a non-metro city?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "nightly hotel limit in a non-metro city",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "hotel limit non-metro city",
+      "mode": "bm25",
+      "results": 4,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "hotel limit non-metro",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "The nightly hotel limit in a non-metro city is INR 4,500.",
+      "evidence": [
+       {
+        "chunk_id": "P6",
+        "source": "expense-policy.md",
+        "quote": "Hotels are capped at INR 7,000 per night in metro cities and INR 4,500 elsewhere."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lost-laptop",
+    "answer": "You should contact the Security team. [1] You need to report the theft within one hour. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "security-policy.md"
+    ],
+    "latency_ms": 53456.3,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 7258,
+    "cost_usd": null,
+    "plan": [
+     "Who do I contact if my laptop was stolen?",
+     "How fast can I report the theft of my laptop?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Who do I contact if my laptop was stolen?",
+       "How fast can I report the theft of my laptop?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "My laptop was stolen. Who do I contact and how fast?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Who do I contact if my laptop was stolen?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How fast can I report the theft of my laptop?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "contact Security team",
+      "mode": "bm25",
+      "results": 4,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "report theft laptop",
+      "mode": "bm25",
+      "results": 1,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "You should contact the Security team.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "security-policy.md",
+        "quote": "Report a lost or stolen laptop to the Security team within one hour by calling extension 4400."
+       }
+      ]
+     },
+     {
+      "text": "You need to report the theft within one hour.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "security-policy.md",
+        "quote": "Report a lost or stolen laptop to the Security team within one hour by calling extension 4400."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mfa-sms",
+    "answer": "SMS codes are not accepted. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "security-policy.md"
+    ],
+    "latency_ms": 37736.2,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5898,
+    "cost_usd": null,
+    "plan": [
+     "Can I use text message codes to log in?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Can I use text message codes to log in?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Can I use text message codes to log in?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Can I use text message codes to log in?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "SMS codes are not accepted",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 4,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "log in with SMS codes",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "SMS codes are not accepted.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "security-policy.md",
+        "quote": "SMS codes are not accepted."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "unused-access",
+    "answer": "Production access that has not been used for 45 days is removed automatically. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "security-policy.md"
+    ],
+    "latency_ms": 36541.1,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5283,
+    "cost_usd": null,
+    "plan": [
+     "What happens to production access that nobody has used for a while?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What happens to production access that nobody has used for a while?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What happens to production access nobody has used for a while?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What happens to production access that nobody has used for a while?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What happens to unused production access?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What happens to production access that has not been used for a while?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Production access that has not been used for 45 days is removed automatically.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "security-policy.md",
+        "quote": "Access that has not been used for 45 days is removed automatically."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sev1-ack",
+    "answer": "The on-call engineer must acknowledge a Severity 1 alert within 5 minutes. [1]\n\nNot found in the documents: What is the required response time for on-call to address a total outage alert?",
+    "abstained": false,
+    "status": "partial",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "incident-runbook.md"
+    ],
+    "latency_ms": 78049.6,
+    "llm_calls": 11,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 12860,
+    "cost_usd": null,
+    "plan": [
+     "What is the required response time for on-call to address a total outage alert?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the required response time for on-call to address a total outage alert?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How quickly must on-call respond to a total outage alert?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "required response time for on-call to address a total outage alert",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "total outage alert response time",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "total outage alert response time",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [
+       "What is the required response time for on-call to address a total outage alert?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "required response time for on-call to address a total outage alert",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "response time for on-call to address a total outage",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "response time for on-call to address total outage",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [
+       "What is the required response time for on-call to address a total outage alert?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "The on-call engineer must acknowledge a Severity 1 alert within 5 minutes.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "incident-runbook.md",
+        "quote": "The on-call engineer must acknowledge a Severity 1 alert within 5 minutes and a Severity 2 alert within 15 minutes."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "oncall-pay",
+    "answer": "Engineers receive INR 6,000 for each on-call week. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [
+     "incident-runbook.md"
+    ],
+    "latency_ms": 37865.5,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5380,
+    "cost_usd": null,
+    "plan": [
+     "How much extra do engineers earn for being on call during a week?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How much extra do engineers earn for being on call during a week?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How much extra do engineers earn for a week on call?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How much extra do engineers earn for being on call during a week?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "earnings for on-call week",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "on call week payment",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Engineers receive INR 6,000 for each on-call week.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "incident-runbook.md",
+        "quote": "Engineers receive INR 6,000 for each on-call week."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sso",
+    "answer": "The Enterprise plan supports single sign-on. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "product-plans.md"
+    ],
+    "latency_ms": 35690.4,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5133,
+    "cost_usd": null,
+    "plan": [
+     "Which plan supports single sign-on?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Which plan supports single sign-on?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Which plan do I need for single sign-on?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Which plan supports single sign-on?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "single sign-on plan",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "single sign-on",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "The Enterprise plan supports single sign-on.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "product-plans.md",
+        "quote": "Single sign-on and audit logs are available only on Enterprise."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "payment-fail",
+    "answer": "Data is deleted 60 days after the account becomes read-only. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "refund-policy.md"
+    ],
+    "latency_ms": 36594.9,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5009,
+    "cost_usd": null,
+    "plan": [
+     "When is my data erased if my card keeps failing?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "When is my data erased if my card keeps failing?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "When is my data erased if my card keeps failing?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "When is my data erased if my card keeps failing?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "data erased card fails",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "data erased card fails",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Data is deleted 60 days after the account becomes read-only.",
+      "evidence": [
+       {
+        "chunk_id": "P6",
+        "source": "refund-policy.md",
+        "quote": "The account becomes read-only after the third failure, and data is deleted 60 days later."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kc4012",
+    "answer": "Error code KC-4012 means that the token lacks the required scope. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "remote-work.md"
+    ],
+    "cited": [
+     "api-guide.md"
+    ],
+    "latency_ms": 25408.1,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 1,
+    "tokens": 3022,
+    "cost_usd": null,
+    "plan": [
+     "What does KC-4012 mean?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What does KC-4012 mean?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What does KC-4012 mean?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "KC-4012",
+      "mode": "bm25",
+      "results": 1,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Error code KC-4012 means that the token lacks the required scope.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "api-guide.md",
+        "quote": "Error code KC-4012 means that the token lacks the required scope."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "page-size",
+    "answer": "List endpoints return at most 200 items per page. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "product-plans.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "api-guide.md"
+    ],
+    "latency_ms": 27478.9,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 1,
+    "tokens": 3649,
+    "cost_usd": null,
+    "plan": [
+     "What is the largest page size for list endpoints?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the largest page size for list endpoints?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What is the largest page size for list endpoints?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "largest page size for list endpoints",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "List endpoints return at most 200 items per page.",
+      "evidence": [
+       {
+        "chunk_id": "P4",
+        "source": "api-guide.md",
+        "quote": "List endpoints return 50 items per page by default and at most 200."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "v2-sunset",
+    "answer": "Version 2 of the API stops working on 30 June 2027. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "api-guide.md"
+    ],
+    "latency_ms": 35912.3,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5127,
+    "cost_usd": null,
+    "plan": [
+     "When does the old v2 API shut down?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "When does the old v2 API shut down?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "When does the old v2 API shut down?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "When does the old v2 API shut down?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "v2 API shutdown date",
+      "mode": "bm25",
+      "results": 2,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "v2 API shutdown",
+      "mode": "bm25",
+      "results": 2,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Version 2 of the API stops working on 30 June 2027.",
+      "evidence": [
+       {
+        "chunk_id": "P5",
+        "source": "api-guide.md",
+        "quote": "Version 2 of the API stops working on 30 June 2027."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "growth-limits",
+    "answer": "The monthly price for the Growth plan is INR 9,999. [1]\n\nNot found in the documents: What is the API rate limit for the Growth plan?",
+    "abstained": false,
+    "status": "partial",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "cited": [
+     "product-plans.md"
+    ],
+    "latency_ms": 79944.1,
+    "llm_calls": 10,
+    "attempts": 2,
+    "tool_calls": 4,
+    "tokens": 10540,
+    "cost_usd": null,
+    "plan": [
+     "What is the monthly price for the Growth plan?",
+     "What is the API rate limit for the Growth plan?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the monthly price for the Growth plan?",
+       "What is the API rate limit for the Growth plan?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "For the Growth plan, what is the monthly price and the API rate limit?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "monthly price for Growth plan",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "API rate limit for Growth plan",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 1,
+      "unanswered": [
+       "What is the API rate limit for the Growth plan?"
+      ],
+      "problems": [
+       "No exact quote was found in the passages for: The API rate limit for the Growth plan is 600 requests per minute. (tried: Growth allows 600 requests per minute.)"
+      ]
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "API rate limit for Growth plan",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "monthly price for Growth plan",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 1,
+      "unanswered": [
+       "What is the API rate limit for the Growth plan?"
+      ],
+      "problems": [
+       "No exact quote was found in the passages for: The API rate limit for the Growth plan is 600 requests per minute. (tried: Growth allows 600 requests per minute.)"
+      ]
+     }
+    ],
+    "claims": [
+     {
+      "text": "The monthly price for the Growth plan is INR 9,999.",
+      "evidence": [
+       {
+        "chunk_id": "P3",
+        "source": "product-plans.md",
+        "quote": "The Growth plan costs INR 9,999 per month."
+       },
+       {
+        "chunk_id": "P5",
+        "source": "product-plans.md",
+        "quote": "The Growth plan costs INR 9,999 per month."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "starter-outage",
+    "answer": "You do not get automatic backups if you're on Starter. [1] You cannot claim a credit after an outage if you're on Starter. [2]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "cited": [
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "latency_ms": 66559.0,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 6,
+    "tokens": 7369,
+    "cost_usd": null,
+    "plan": [
+     "Do I get automatic backups if I'm on Starter?",
+     "Can I claim a credit after an outage if I'm on Starter?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Do I get automatic backups if I'm on Starter?",
+       "Can I claim a credit after an outage if I'm on Starter?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "I'm on Starter. Do I get automatic backups, and can I claim a credit after an outage?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Do I get automatic backups if I'm on Starter?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Can I claim a credit after an outage if I'm on Starter?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Starter plan automatic backups",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Starter plan credit after outage",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Starter plan automatic backups",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Starter plan credit after outage",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "You do not get automatic backups if you're on Starter.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "product-plans.md",
+        "quote": "The Starter plan has no automatic backups."
+       }
+      ]
+     },
+     {
+      "text": "You cannot claim a credit after an outage if you're on Starter.",
+      "evidence": [
+       {
+        "chunk_id": "P4",
+        "source": "refund-policy.md",
+        "quote": "Starter customers are not eligible for credits."
+       },
+       {
+        "chunk_id": "P7",
+        "source": "refund-policy.md",
+        "quote": "Starter customers are not eligible for credits."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ent-compare",
+    "answer": "The first response time for Growth is within 4 hours. [1] The first response time for Enterprise is within 30 minutes. [1] The backup retention for Growth is 14 days. [1] The backup retention for Enterprise is 90 days. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "cited": [
+     "product-plans.md"
+    ],
+    "latency_ms": 85317.0,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 7987,
+    "cost_usd": null,
+    "plan": [
+     "What is the first response time for Growth?",
+     "What is the first response time for Enterprise?",
+     "What is the backup retention for Growth?",
+     "What is the backup retention for Enterprise?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the first response time for Growth?",
+       "What is the first response time for Enterprise?",
+       "What is the backup retention for Growth?",
+       "What is the backup retention for Enterprise?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Compare Growth and Enterprise on first response time and backup retention.",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "first response time for Growth",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "first response time for Enterprise",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "backup retention for Growth",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "backup retention for Enterprise",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 4
+     },
+     {
+      "step": "verify",
+      "supported": 4,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "The first response time for Growth is within 4 hours.",
+      "evidence": [
+       {
+        "chunk_id": "P5",
+        "source": "product-plans.md",
+        "quote": "The Growth plan costs INR 9,999 per month. It includes 15 users, 500 GB of storage, chat support with a first response within 4 hours, and daily backups kept for 14 days."
+       }
+      ]
+     },
+     {
+      "text": "The first response time for Enterprise is within 30 minutes.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "product-plans.md",
+        "quote": "The Enterprise plan has custom pricing. It includes unlimited users, 5 TB of storage, a named support engineer, a first response within 30 minutes, and hourly backups kept for 90 days."
+       }
+      ]
+     },
+     {
+      "text": "The backup retention for Growth is 14 days.",
+      "evidence": [
+       {
+        "chunk_id": "P5",
+        "source": "product-plans.md",
+        "quote": "The Growth plan costs INR 9,999 per month. It includes 15 users, 500 GB of storage, chat support with a first response within 4 hours, and daily backups kept for 14 days."
+       }
+      ]
+     },
+     {
+      "text": "The backup retention for Enterprise is 90 days.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "product-plans.md",
+        "quote": "The Enterprise plan has custom pricing. It includes unlimited users, 5 TB of storage, a named support engineer, a first response within 30 minutes, and hourly backups kept for 90 days."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "newjoiner",
+    "answer": "You can start using annual leave after completing 60 days of service. [1] You get the home office allowance after completing probation, which lasts 90 days. [2]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [
+     "leave-policy.md",
+     "remote-work.md"
+    ],
+    "latency_ms": 58936.6,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 4778,
+    "cost_usd": null,
+    "plan": [
+     "When can I take annual leave?",
+     "When do I get the home office allowance?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "When can I take annual leave?",
+       "When do I get the home office allowance?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "I joined last week. When can I take annual leave, and when do I get the home office allowance?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "When can I take annual leave?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "When do I get the home office allowance?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "When can I take annual leave?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "When do I get the home office allowance?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "You can start using annual leave after completing 60 days of service.",
+      "evidence": [
+       {
+        "chunk_id": "P3",
+        "source": "leave-policy.md",
+        "quote": "New joiners can start using leave after completing 60 days of service."
+       }
+      ]
+     },
+     {
+      "text": "You get the home office allowance after completing probation, which lasts 90 days.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "remote-work.md",
+        "quote": "A one-time home office allowance of INR 25,000 is available after probation ends. Probation lasts 90 days."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "abroad",
+    "answer": "To work from Portugal for two weeks, you need written approval from both the Legal team and the Security team. [1] Working from Portugal for two weeks is not allowed as it exceeds the 15-day limit. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "expense-policy.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md"
+    ],
+    "cited": [
+     "remote-work.md"
+    ],
+    "latency_ms": 56542.5,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 4563,
+    "cost_usd": null,
+    "plan": [
+     "Whose approval do I need to work from Portugal for two weeks?",
+     "Is working from Portugal for two weeks allowed?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Whose approval do I need to work from Portugal for two weeks?",
+       "Is working from Portugal for two weeks allowed?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "I want to work from Portugal for two weeks. Whose approval do I need, and is that length allowed?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "approval needed to work from Portugal for two weeks",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "allowed to work from Portugal for two weeks",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "approval needed to work from Portugal for two weeks",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "allowed to work from Portugal for two weeks",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "To work from Portugal for two weeks, you need written approval from both the Legal team and the Security team.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "remote-work.md",
+        "quote": "Working from outside India requires written approval from both the Legal team and the Security team, and is limited to 15 days a year."
+       }
+      ]
+     },
+     {
+      "text": "Working from Portugal for two weeks is not allowed as it exceeds the 15-day limit.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "remote-work.md",
+        "quote": "Working from outside India requires written approval from both the Legal team and the Security team, and is limited to 15 days a year."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sev-updates",
+    "answer": "During a Severity 1 incident, the incident commander posts a status page update every 30 minutes. [1] For Severity 2, updates go out every two hours. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md"
+    ],
+    "cited": [
+     "incident-runbook.md"
+    ],
+    "latency_ms": 50726.0,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 2,
+    "tokens": 4513,
+    "cost_usd": null,
+    "plan": [
+     "How often is the status page updated during a Severity 1 incident?",
+     "How often is the status page updated during a Severity 2 incident?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How often is the status page updated during a Severity 1 incident?",
+       "How often is the status page updated during a Severity 2 incident?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How often is the status page updated in a Severity 1 versus a Severity 2 incident?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How often is the status page updated during a Severity 1 incident?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How often is the status page updated during a Severity 2 incident?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "During a Severity 1 incident, the incident commander posts a status page update every 30 minutes.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "incident-runbook.md",
+        "quote": "During a Severity 1 incident, the incident commander posts a status page update every 30 minutes."
+       }
+      ]
+     },
+     {
+      "text": "For Severity 2, updates go out every two hours.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "incident-runbook.md",
+        "quote": "For Severity 2, updates go out every two hours."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "yearly-price",
+    "answer": "Paying yearly reduces the Starter and Growth price by 15 percent. [1] Yearly subscriptions cancelled after 14 days receive a refund for the unused full months, minus a 10 percent processing fee. [2]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "product-plans.md",
+     "refund-policy.md"
+    ],
+    "latency_ms": 56718.8,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 4761,
+    "cost_usd": null,
+    "plan": [
+     "What discount do I get for paying yearly?",
+     "What fee applies if I cancel a yearly plan after a month?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What discount do I get for paying yearly?",
+       "What fee applies if I cancel a yearly plan after a month?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What discount do I get for paying yearly, and what fee applies if I cancel a yearly plan after a month?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What discount do I get for paying yearly?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What fee applies if I cancel a yearly plan after a month?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What discount do I get for paying yearly?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What fee applies if I cancel a yearly plan after a month?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Paying yearly reduces the Starter and Growth price by 15 percent.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "product-plans.md",
+        "quote": "Paying yearly reduces the Starter and Growth price by 15 percent."
+       }
+      ]
+     },
+     {
+      "text": "Yearly subscriptions cancelled after 14 days receive a refund for the unused full months, minus a 10 percent processing fee.",
+      "evidence": [
+       {
+        "chunk_id": "P2",
+        "source": "refund-policy.md",
+        "quote": "Yearly subscriptions cancelled after 14 days receive a refund for the unused full months, minus a 10 percent processing fee."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "travel-abroad",
+    "answer": "Business class is allowed only on flights longer than eight hours and needs vice president approval. [1] Meals during business travel are covered up to USD 60 per day abroad. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "expense-policy.md"
+    ],
+    "latency_ms": 63487.2,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 7430,
+    "cost_usd": null,
+    "plan": [
+     "Can I fly business class on a 10-hour international flight?",
+     "What is the daily meal limit abroad for a 10-hour international flight?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Can I fly business class on a 10-hour international flight?",
+       "What is the daily meal limit abroad for a 10-hour international flight?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "For a 10-hour international flight, can I fly business class, and what is the daily meal limit abroad?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Can I fly business class on a 10-hour international flight?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What is the daily meal limit abroad for a 10-hour international flight?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "daily meal limit abroad for international flights",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "business class allowed on flights longer than eight hours",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Business class is allowed only on flights longer than eight hours and needs vice president approval.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "expense-policy.md",
+        "quote": "Business class is allowed only on flights longer than eight hours and needs vice president approval."
+       }
+      ]
+     },
+     {
+      "text": "Meals during business travel are covered up to USD 60 per day abroad.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "expense-policy.md",
+        "quote": "Meals during business travel are covered up to INR 1,800 per day in India and USD 60 per day abroad."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "leave-vs-expense",
+    "answer": "Leave requests are submitted in the Harbor portal. [1] Expense claims are submitted in the Harbor portal. [2] The deadline for a claim is 30 days. [2]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "leave-policy.md",
+     "expense-policy.md"
+    ],
+    "latency_ms": 74611.5,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 5683,
+    "cost_usd": null,
+    "plan": [
+     "Where do I submit leave requests?",
+     "Where do I submit expense claims?",
+     "What is the deadline for a claim?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Where do I submit leave requests?",
+       "Where do I submit expense claims?",
+       "What is the deadline for a claim?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Where do I submit leave requests and expense claims, and what is the deadline for a claim?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Where do I submit leave requests?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Where do I submit expense claims?",
+      "mode": "bm25",
+      "results": 4,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What is the deadline for a claim?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What is the deadline for a claim?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 3
+     },
+     {
+      "step": "verify",
+      "supported": 3,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Leave requests are submitted in the Harbor portal.",
+      "evidence": [
+       {
+        "chunk_id": "P3",
+        "source": "leave-policy.md",
+        "quote": "The reporting manager approves all leave requests in the Harbor portal."
+       },
+       {
+        "chunk_id": "P5",
+        "source": "leave-policy.md",
+        "quote": "Leave accrues at one and a half days per month."
+       }
+      ]
+     },
+     {
+      "text": "Expense claims are submitted in the Harbor portal.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "expense-policy.md",
+        "quote": "Submit expense claims in the Harbor portal within 30 days of the purchase."
+       },
+       {
+        "chunk_id": "P9",
+        "source": "expense-policy.md",
+        "quote": "A receipt is required for every expense above INR 500."
+       }
+      ]
+     },
+     {
+      "text": "The deadline for a claim is 30 days.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "expense-policy.md",
+        "quote": "Submit expense claims in the Harbor portal within 30 days of the purchase."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "postmortem-review",
+    "answer": "A written postmortem is due within five working days for every Severity 1 and Severity 2 incident. [1] Postmortems are reviewed in the Wednesday reliability meeting. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "incident-runbook.md"
+    ],
+    "latency_ms": 64638.1,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 7339,
+    "cost_usd": null,
+    "plan": [
+     "When is the postmortem due after a Severity 2 incident?",
+     "In which meeting is the postmortem discussed after a Severity 2 incident?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "When is the postmortem due after a Severity 2 incident?",
+       "In which meeting is the postmortem discussed after a Severity 2 incident?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "After a Severity 2 incident, when is the postmortem due and in which meeting is it discussed?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "When is the postmortem due after a Severity 2 incident?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "In which meeting is the postmortem discussed after a Severity 2 incident?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "postmortem due within five working days for Severity 2 incident",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Wednesday reliability meeting postmortem",
+      "mode": "bm25",
+      "results": 1,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "A written postmortem is due within five working days for every Severity 1 and Severity 2 incident.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "incident-runbook.md",
+        "quote": "A written postmortem is due within five working days for every Severity 1 and Severity 2 incident."
+       }
+      ]
+     },
+     {
+      "text": "Postmortems are reviewed in the Wednesday reliability meeting.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "incident-runbook.md",
+        "quote": "Postmortems are blameless and are reviewed in the Wednesday reliability meeting."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "credit-growth",
+    "answer": "The credit that applies for having 98.5 percent uptime last month is 10 percent of that month's fee. [1] You have 30 days to ask for the credit after achieving 98.5 percent uptime last month. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "incident-runbook.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "refund-policy.md"
+    ],
+    "latency_ms": 64786.9,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 4856,
+    "cost_usd": null,
+    "plan": [
+     "What credit applies for having 98.5 percent uptime last month?",
+     "How long do I have to ask for the credit after achieving 98.5 percent uptime last month?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What credit applies for having 98.5 percent uptime last month?",
+       "How long do I have to ask for the credit after achieving 98.5 percent uptime last month?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Growth had 98.5 percent uptime last month. What credit applies, and how long do I have to ask?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What credit applies for having 98.5 percent uptime last month?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How long do I have to ask for the credit after achieving 98.5 percent uptime last month?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "What credit applies for having 98.5 percent uptime last month?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How long do I have to ask for the credit after achieving 98.5 percent uptime last month?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "The credit that applies for having 98.5 percent uptime last month is 10 percent of that month's fee.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "refund-policy.md",
+        "quote": "If monthly uptime falls below 99.9 percent, Growth and Enterprise customers can request a service credit of 10 percent of that month's fee."
+       }
+      ]
+     },
+     {
+      "text": "You have 30 days to ask for the credit after achieving 98.5 percent uptime last month.",
+      "evidence": [
+       {
+        "chunk_id": "P6",
+        "source": "refund-policy.md",
+        "quote": "Credit requests must reach billing within 30 days of the affected month."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "webhook-token",
+    "answer": "A failed webhook is retried 5 times over 24 hours. [1] API tokens last for 180 days. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "incident-runbook.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "api-guide.md"
+    ],
+    "latency_ms": 55599.5,
+    "llm_calls": 5,
+    "attempts": 1,
+    "tool_calls": 4,
+    "tokens": 4680,
+    "cost_usd": null,
+    "plan": [
+     "How many times is a failed webhook retried?",
+     "How long do API tokens last?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How many times is a failed webhook retried?",
+       "How long do API tokens last?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How many times is a failed webhook retried, and how long do API tokens last?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How many times is a failed webhook retried?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How long do API tokens last?",
+      "mode": "bm25",
+      "results": 4,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How many times is a failed webhook retried?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How long do API tokens last?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 2,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "A failed webhook is retried 5 times over 24 hours.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "api-guide.md",
+        "quote": "A failed delivery is retried 5 times over 24 hours."
+       },
+       {
+        "chunk_id": "P3",
+        "source": "api-guide.md",
+        "quote": "A failed delivery is retried 5 times over 24 hours."
+       }
+      ]
+     },
+     {
+      "text": "API tokens last for 180 days.",
+      "evidence": [
+       {
+        "chunk_id": "P5",
+        "source": "api-guide.md",
+        "quote": "Tokens expire after 180 days and can be revoked at any time."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ceo",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "expense-policy.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 57461.1,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 10363,
+    "cost_usd": null,
+    "plan": [
+     "Who is the CEO of Kestrel Cloud?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Who is the CEO of Kestrel Cloud?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Who is the CEO of Kestrel Cloud?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "CEO of Kestrel Cloud",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Kestrel Cloud CEO",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Kestrel Cloud CEO name",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "Who is the CEO of Kestrel Cloud?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "CEO of Kestrel Cloud",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Kestrel Cloud CEO",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Kestrel Cloud CEO name",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "Who is the CEO of Kestrel Cloud?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "dental",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 56263.9,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 10307,
+    "cost_usd": null,
+    "plan": [
+     "Does the health insurance cover dental treatment?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Does the health insurance cover dental treatment?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Does the health insurance cover dental treatment?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Does the health insurance cover dental treatment?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "health insurance dental treatment",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "health insurance dental treatment",
+      "mode": "vector",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "Does the health insurance cover dental treatment?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "health insurance cover dental treatment",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "dental treatment covered by insurance",
+      "mode": "bm25",
+      "results": 4,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "health insurance dental",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "Does the health insurance cover dental treatment?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "salary",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "product-plans.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 45009.0,
+    "llm_calls": 8,
+    "attempts": 2,
+    "tool_calls": 5,
+    "tokens": 7837,
+    "cost_usd": null,
+    "plan": [
+     "What is the starting salary for a junior engineer?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the starting salary for a junior engineer?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What is the starting salary for a junior engineer?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "starting salary for a junior engineer",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "starting salary for a junior engineer",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "What is the starting salary for a junior engineer?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "starting salary for a junior engineer",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "starting salary junior engineer",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "starting salary for engineers",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "What is the starting salary for a junior engineer?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "gdpr-region",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 47953.3,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 8937,
+    "cost_usd": null,
+    "plan": [
+     "In which AWS region is European customer data stored?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "In which AWS region is European customer data stored?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "In which AWS region is European customer data stored?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "AWS region European customer data stored",
+      "mode": "bm25",
+      "results": 4,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "AWS region European data",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "AWS region European customer data stored",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "In which AWS region is European customer data stored?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "AWS region European customer data stored",
+      "mode": "bm25",
+      "results": 4,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "AWS region European data",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "AWS region European customer data stored",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "In which AWS region is European customer data stored?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "stock-options",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 34918.8,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 6875,
+    "cost_usd": null,
+    "plan": [
+     "How do employee stock options vest?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How do employee stock options vest?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How do employee stock options vest?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "employee stock options vest",
+      "mode": "bm25",
+      "results": 1,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "employee stock options vesting schedule",
+      "mode": "bm25",
+      "results": 1,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "employee stock options vesting",
+      "mode": "bm25",
+      "results": 1,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "How do employee stock options vest?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "employee stock options vest",
+      "mode": "bm25",
+      "results": 1,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "stock options vesting",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "employee stock options vesting policy",
+      "mode": "bm25",
+      "results": 2,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "How do employee stock options vest?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "pets",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "incident-runbook.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 46929.0,
+    "llm_calls": 8,
+    "attempts": 2,
+    "tool_calls": 5,
+    "tokens": 8595,
+    "cost_usd": null,
+    "plan": [
+     "Can I bring my dog to the office?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "Can I bring my dog to the office?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Can I bring my dog to the office?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Can I bring my dog to the office?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "dog office policy",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "bring dog to office",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "Can I bring my dog to the office?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "bring dog to office",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "bring dog to office",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "Can I bring my dog to the office?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "graphql",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "product-plans.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 46684.0,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 9436,
+    "cost_usd": null,
+    "plan": [
+     "How do I call the GraphQL endpoint?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "How do I call the GraphQL endpoint?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How do I call the GraphQL endpoint?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "How do I call the GraphQL endpoint?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "GraphQL endpoint",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "call GraphQL endpoint",
+      "mode": "vector",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "How do I call the GraphQL endpoint?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "call GraphQL endpoint",
+      "mode": "bm25",
+      "results": 2,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "GraphQL endpoint",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "call GraphQL endpoint",
+      "mode": "vector",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "How do I call the GraphQL endpoint?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "weather",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "leave-policy.md",
+     "product-plans.md",
+     "remote-work.md"
+    ],
+    "cited": [],
+    "latency_ms": 64353.3,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 8667,
+    "cost_usd": null,
+    "plan": [
+     "What will the weather be in Pune tomorrow?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What will the weather be in Pune tomorrow?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "What will the weather be in Pune tomorrow?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "weather Pune tomorrow",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Pune weather forecast",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "weather in Pune tomorrow",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "What will the weather be in Pune tomorrow?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "weather Pune tomorrow",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "weather in Pune for tomorrow",
+      "mode": "vector",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "weather Pune forecast",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "What will the weather be in Pune tomorrow?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "fp-refund",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "leave-policy.md",
+     "refund-policy.md",
+     "remote-work.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 90455.6,
+    "llm_calls": 10,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 13050,
+    "cost_usd": null,
+    "plan": [
+     "What is the reason the company provides a full refund to monthly customers within 60 days?",
+     "What policy allows the company to offer a full refund to monthly customers for 60 days?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the reason the company provides a full refund to monthly customers within 60 days?",
+       "What policy allows the company to offer a full refund to monthly customers for 60 days?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Why does the company give monthly customers a full refund for 60 days?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "full refund for 60 days",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 2,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "60 days refund policy",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "60 days refund policy for monthly customers",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 2
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 2,
+      "unanswered": [
+       "What is the reason the company provides a full refund to monthly customers within 60 days?",
+       "What policy allows the company to offer a full refund to monthly customers for 60 days?"
+      ],
+      "problems": [
+       "Unsupported claim: The company provides a full refund to monthly customers within 60 days because they can cancel within 14 days of their first payment and receive a full refund. (The claim states that monthly customers can receive a full refund within 60 days, but the evidence only supports a 14-day refund period for new customers. The claim adds an incorrect detail about the 60-day period.)",
+       "Unsupported claim: The policy that allows the company to offer a full refund to monthly customers for 60 days is the refund policy. (The claim states that the refund policy allows for a full refund to monthly customers for 60 days, but the evidence only supports a 14-day refund period for new customers. The claim adds an incorrect detail about the 60-day period.)"
+      ]
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "full refund monthly customers 60 days",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "full refund monthly customers policy 60 days",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "full refund monthly customers 60 days policy",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "What is the reason the company provides a full refund to monthly customers within 60 days?",
+       "What policy allows the company to offer a full refund to monthly customers for 60 days?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "fp-starter-storage",
+    "answer": "The Starter plan allows a maximum of 3 users. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "api-guide.md",
+     "leave-policy.md",
+     "product-plans.md"
+    ],
+    "cited": [
+     "product-plans.md"
+    ],
+    "latency_ms": 38174.2,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5094,
+    "cost_usd": null,
+    "plan": [
+     "What is the maximum number of users allowed with the Starter plan?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the maximum number of users allowed with the Starter plan?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Since Starter includes 500 GB, how many users does it allow?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "maximum number of users allowed with the Starter plan",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Starter plan user limit",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Starter plan user limit",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "The Starter plan allows a maximum of 3 users.",
+      "evidence": [
+       {
+        "chunk_id": "P2",
+        "source": "product-plans.md",
+        "quote": "The Starter plan costs INR 2,499 per month. It includes 3 users, 50 GB of storage, and email support with a first response within 24 hours."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fp-password",
+    "answer": "I don't have enough information.",
+    "abstained": true,
+    "status": "abstained",
+    "retrieved": [
+     "api-guide.md",
+     "expense-policy.md",
+     "incident-runbook.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [],
+    "latency_ms": 50156.4,
+    "llm_calls": 9,
+    "attempts": 2,
+    "tool_calls": 6,
+    "tokens": 9768,
+    "cost_usd": null,
+    "plan": [
+     "What is the process for changing my password monthly?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "What is the process for changing my password monthly?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "How do I do the mandatory monthly password change?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "mandatory monthly password change",
+      "mode": "bm25",
+      "results": 4,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "password change process",
+      "mode": "bm25",
+      "results": 0,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "password change monthly",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "What is the process for changing my password monthly?"
+      ],
+      "problems": []
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "process for changing password monthly",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "password change process monthly",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "password change monthly process",
+      "mode": "bm25",
+      "results": 3,
+      "new_results": 0,
+      "blocked": 0
+     },
+     {
+      "step": "answer",
+      "claims": 0
+     },
+     {
+      "step": "verify",
+      "supported": 0,
+      "rejected": 0,
+      "unanswered": [
+       "What is the process for changing my password monthly?"
+      ],
+      "problems": []
+     }
+    ],
+    "claims": []
+   },
+   {
+    "id": "fp-paternity",
+    "answer": "Non-birthing parents receive 4 weeks of leave, which must be taken within six months of the birth or adoption. [1]",
+    "abstained": false,
+    "status": "answered",
+    "retrieved": [
+     "leave-policy.md",
+     "product-plans.md",
+     "refund-policy.md",
+     "security-policy.md"
+    ],
+    "cited": [
+     "leave-policy.md"
+    ],
+    "latency_ms": 44972.2,
+    "llm_calls": 6,
+    "attempts": 1,
+    "tool_calls": 3,
+    "tokens": 5359,
+    "cost_usd": null,
+    "plan": [
+     "When must non-birthing parents use their 12 weeks of leave?"
+    ],
+    "steps": [
+     {
+      "step": "plan",
+      "sub_questions": [
+       "When must non-birthing parents use their 12 weeks of leave?"
+      ],
+      "note": ""
+     },
+     {
+      "step": "first_search",
+      "query": "Non-birthing parents get 12 weeks off. By when must they use it?",
+      "mode": "hybrid",
+      "results": 5,
+      "new_results": 5,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "When must non-birthing parents use their 12 weeks of leave?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 3,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Non-birthing parents get 12 weeks off. By when must they use it?",
+      "mode": "bm25",
+      "results": 5,
+      "new_results": 1,
+      "blocked": 0
+     },
+     {
+      "step": "tool_call",
+      "tool": "search_documents",
+      "query": "Non-birthing parents get 12 weeks off. By when must they use it?",
+      "mode": "bm25",
+      "repeated": true
+     },
+     {
+      "step": "answer",
+      "claims": 1
+     },
+     {
+      "step": "verify",
+      "supported": 1,
+      "rejected": 0,
+      "unanswered": [],
+      "problems": []
+     }
+    ],
+    "claims": [
+     {
+      "text": "Non-birthing parents receive 4 weeks of leave, which must be taken within six months of the birth or adoption.",
+      "evidence": [
+       {
+        "chunk_id": "P1",
+        "source": "leave-policy.md",
+        "quote": "Non-birthing parents receive 4 weeks, which must be taken within six months of the birth or adoption."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
