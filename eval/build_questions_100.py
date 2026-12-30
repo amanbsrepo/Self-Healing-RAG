@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Build eval/questions_100.json: 25 original + 45 paraphrased in-scope + 30 out-of-scope."""
 import json
-import sys
 from pathlib import Path
 
-root = Path(sys.argv[1])
+root = Path(__file__).resolve().parents[1]
 base = json.loads((root / "eval" / "questions.json").read_text(encoding="utf-8"))["questions"]
 orig_in = [q for q in base if q["scope"] == "in_scope"]
 orig_out = [q for q in base if q["scope"] == "out_of_scope"]
